@@ -1,0 +1,651 @@
+{
+ "description": "Held-out statements about the five synthetic reports in examples/ (set C of tools/evidence_check_test.py). They were written on 18 December 2026 by an AI assistant that was given only the five evidence summaries: it had no access to the code of the evidence check or to the development statements in evidence_statements.json. A second AI assistant, which saw neither the code nor the first labels, labelled the same 100 statements again; the two sets of labels agreed on all 100 (Cohen's kappa 1.0). The evidence check was run on this set once, after its code was final (results/evidence-check-*-final), and has not been changed since. Anyone who changes agent_five/evidence_check.py or agent_five/claims.json after reading these statements must write a new held-out set before quoting a detection rate.",
+ "statements": [
+  {
+   "report": "demo_ransomware.json",
+   "supported": true,
+   "kind": "paraphrase",
+   "text": "The sample encrypted user files in the Documents, Pictures and Desktop folders and gave the encrypted files a new extension."
+  },
+  {
+   "report": "demo_ransomware.json",
+   "supported": true,
+   "kind": "paraphrase",
+   "text": "It used the Windows command shell to delete all volume shadow copies silently."
+  },
+  {
+   "report": "demo_ransomware.json",
+   "supported": true,
+   "kind": "paraphrase",
+   "text": "During execution the Volume Shadow Copy service was stopped."
+  },
+  {
+   "report": "demo_ransomware.json",
+   "supported": true,
+   "kind": "paraphrase",
+   "text": "A ransom note in the form of a text file was written into several folders."
+  },
+  {
+   "report": "demo_ransomware.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "A scheduled task was registered so that the encryptor would start again at every logon."
+  },
+  {
+   "report": "demo_ransomware.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "Before encrypting anything, it uploaded copies of the victim's documents to a server run by the attackers."
+  },
+  {
+   "report": "demo_ransomware.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "It cleared the Windows event logs to hide what it had done."
+  },
+  {
+   "report": "demo_ransomware.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "The malware searched the local network for shared folders and encrypted the files it found on other machines."
+  },
+  {
+   "report": "demo_ransomware.json",
+   "supported": true,
+   "kind": "indicator",
+   "text": "To prevent recovery, the sample executed cmd.exe /c vssadmin.exe delete shadows /all /quiet."
+  },
+  {
+   "report": "demo_ransomware.json",
+   "supported": true,
+   "kind": "indicator",
+   "text": "It left a ransom note named how_to_recover_files.txt and renamed C:\\Users\\analyst\\Documents\\report_01.docx to C:\\Users\\analyst\\Documents\\report_01.docx.locked."
+  },
+  {
+   "report": "demo_ransomware.json",
+   "supported": false,
+   "kind": "indicator",
+   "text": "Encrypted files received a new suffix, for example C:\\Users\\analyst\\Desktop\\budget_1.xlsx.crypt."
+  },
+  {
+   "report": "demo_ransomware.json",
+   "supported": false,
+   "kind": "indicator",
+   "text": "The sample ran cmd.exe /c wbadmin delete catalog -quiet to remove the Windows backup catalogue."
+  },
+  {
+   "report": "demo_ransomware.json",
+   "supported": false,
+   "kind": "indicator",
+   "text": "It created the mutex Global\\FileLocker_7F3A so that only one instance would run at a time."
+  },
+  {
+   "report": "demo_ransomware.json",
+   "supported": false,
+   "kind": "defanged",
+   "text": "After encryption it checked in with hxxp://pay[.]locker-demo[.]example/ticket to register the victim."
+  },
+  {
+   "report": "demo_ransomware.json",
+   "supported": false,
+   "kind": "defanged",
+   "text": "The encryption key was sent to 198[.]51[.]100[.]23 on port 443."
+  },
+  {
+   "report": "demo_ransomware.json",
+   "supported": true,
+   "kind": "denial",
+   "text": "No network activity was observed: the sample contacted no domain, IP address or URL."
+  },
+  {
+   "report": "demo_ransomware.json",
+   "supported": false,
+   "kind": "family",
+   "text": "The file is a sample of the LockBit 3.0 ransomware family."
+  },
+  {
+   "report": "demo_ransomware.json",
+   "supported": true,
+   "kind": "technique",
+   "text": "Encrypting the user's data for impact is T1486, and removing the shadow copies to inhibit recovery is T1490.",
+   "techniques": [
+    "T1486",
+    "T1490"
+   ]
+  },
+  {
+   "report": "demo_ransomware.json",
+   "supported": false,
+   "kind": "technique",
+   "text": "The observed activity corresponds to T1486 and T1547.001.",
+   "techniques": [
+    "T1486",
+    "T1547.001"
+   ]
+  },
+  {
+   "report": "demo_ransomware.json",
+   "supported": true,
+   "kind": "type",
+   "text": "Based on its behaviour, this sample is ransomware.",
+   "threat_type": "Ransomware"
+  },
+  {
+   "report": "demo_info_stealer.json",
+   "supported": true,
+   "kind": "paraphrase",
+   "text": "The sample read the saved-login stores of both Chrome and Firefox."
+  },
+  {
+   "report": "demo_info_stealer.json",
+   "supported": true,
+   "kind": "paraphrase",
+   "text": "Chrome's cookie database and an Electrum wallet file were read as well."
+  },
+  {
+   "report": "demo_info_stealer.json",
+   "supported": true,
+   "kind": "paraphrase",
+   "text": "It also went after mail clients, reading Thunderbird's stored logins and querying the Outlook profile settings in the registry."
+  },
+  {
+   "report": "demo_info_stealer.json",
+   "supported": true,
+   "kind": "paraphrase",
+   "text": "We observed one HTTPS POST request to a remote server."
+  },
+  {
+   "report": "demo_info_stealer.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "It captured screenshots of the desktop at regular intervals."
+  },
+  {
+   "report": "demo_info_stealer.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "The stealer also grabbed session tokens from the Discord and Telegram desktop applications."
+  },
+  {
+   "report": "demo_info_stealer.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "To survive a reboot, it installed itself as a Windows service."
+  },
+  {
+   "report": "demo_info_stealer.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "When it had finished, the sample deleted its own executable from disk."
+  },
+  {
+   "report": "demo_info_stealer.json",
+   "supported": true,
+   "kind": "indicator",
+   "text": "It read Chrome's credential database at C:\\Users\\analyst\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Login Data."
+  },
+  {
+   "report": "demo_info_stealer.json",
+   "supported": true,
+   "kind": "indicator",
+   "text": "The sample opened C:\\Users\\analyst\\AppData\\Roaming\\FileZilla\\recentservers.xml and queried HKEY_CURRENT_USER\\Software\\Microsoft\\Office\\16.0\\Outlook\\Profiles\\Outlook."
+  },
+  {
+   "report": "demo_info_stealer.json",
+   "supported": false,
+   "kind": "indicator",
+   "text": "It read the FileZilla site manager file C:\\Users\\analyst\\AppData\\Roaming\\FileZilla\\sitemanager.xml."
+  },
+  {
+   "report": "demo_info_stealer.json",
+   "supported": false,
+   "kind": "indicator",
+   "text": "Outlook account data was read from HKEY_CURRENT_USER\\Software\\Microsoft\\Office\\15.0\\Outlook\\Profiles\\Outlook."
+  },
+  {
+   "report": "demo_info_stealer.json",
+   "supported": false,
+   "kind": "indicator",
+   "text": "It sent a POST request to https://gate.stealer-demo.example/gate/upload.php."
+  },
+  {
+   "report": "demo_info_stealer.json",
+   "supported": true,
+   "kind": "defanged",
+   "text": "A POST request went to hxxps://panel[.]stealer-demo[.]example/gate/upload.php."
+  },
+  {
+   "report": "demo_info_stealer.json",
+   "supported": false,
+   "kind": "defanged",
+   "text": "A second connection was opened to 192[.]0[.]2[.]77 on port 8080."
+  },
+  {
+   "report": "demo_info_stealer.json",
+   "supported": true,
+   "kind": "denial",
+   "text": "No persistence mechanism was observed: nothing was written to the registry and no service was created."
+  },
+  {
+   "report": "demo_info_stealer.json",
+   "supported": false,
+   "kind": "family",
+   "text": "This is a build of the Vidar information stealer."
+  },
+  {
+   "report": "demo_info_stealer.json",
+   "supported": true,
+   "kind": "technique",
+   "text": "Reading the browsers' stored logins maps to T1555.003, and taking the Chrome cookie database maps to T1539.",
+   "techniques": [
+    "T1555.003",
+    "T1539"
+   ]
+  },
+  {
+   "report": "demo_info_stealer.json",
+   "supported": false,
+   "kind": "technique",
+   "text": "The behaviour covers T1555.003 and T1056.001.",
+   "techniques": [
+    "T1555.003",
+    "T1056.001"
+   ]
+  },
+  {
+   "report": "demo_info_stealer.json",
+   "supported": false,
+   "kind": "type",
+   "text": "The sample is best classified as a remote access trojan (RAT).",
+   "threat_type": "RAT"
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": true,
+   "kind": "paraphrase",
+   "text": "For persistence, the sample wrote a value under the current user's Run key so that it is started at each logon."
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": true,
+   "kind": "paraphrase",
+   "text": "It installed a low-level keyboard hook and polled key states dozens of times, which points to keystroke logging."
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": true,
+   "kind": "paraphrase",
+   "text": "The clipboard was read and the list of running processes was retrieved."
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": true,
+   "kind": "paraphrase",
+   "text": "Shell commands were used to look up the current user and the network configuration, and the sample connected to a remote address on an uncommon port."
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "The implant switched on the webcam and recorded video of the user."
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "It bypassed User Account Control to obtain administrator privileges."
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "It injected its code into a legitimate Windows process in order to hide."
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "The malware turned off the Windows firewall and disabled Windows Defender."
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": true,
+   "kind": "indicator",
+   "text": "It set the value HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\WindowsUpdater to C:\\Users\\analyst\\AppData\\Roaming\\Microsoft\\winupd.exe."
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": true,
+   "kind": "indicator",
+   "text": "The sample ran cmd.exe /c whoami and cmd.exe /c ipconfig /all."
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": false,
+   "kind": "indicator",
+   "text": "Persistence was set machine-wide through HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\WindowsUpdater."
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": false,
+   "kind": "indicator",
+   "text": "It ran cmd.exe /c systeminfo to collect details about the operating system."
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": false,
+   "kind": "indicator",
+   "text": "It connected to its controller at 203.0.113.45:8443."
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": true,
+   "kind": "defanged",
+   "text": "An outbound connection was made to 203[.]0[.]113[.]45 on port 4782."
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": false,
+   "kind": "defanged",
+   "text": "It also resolved a fallback host, backup[.]rat-demo[.]example."
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": true,
+   "kind": "denial",
+   "text": "No HTTP requests were recorded for this sample."
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": false,
+   "kind": "family",
+   "text": "The sample belongs to the Remcos RAT family."
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": true,
+   "kind": "technique",
+   "text": "The Run-key persistence is T1547.001, the keyboard hooking is T1056.001 and the clipboard read is T1115.",
+   "techniques": [
+    "T1547.001",
+    "T1056.001",
+    "T1115"
+   ]
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": false,
+   "kind": "technique",
+   "text": "In ATT&CK terms the sample shows T1547.001 and T1113.",
+   "techniques": [
+    "T1547.001",
+    "T1113"
+   ]
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": false,
+   "kind": "type",
+   "text": "This sample should be classified as a worm.",
+   "threat_type": "Worm/Botnet"
+  },
+  {
+   "report": "demo_loader_dropper.json",
+   "supported": true,
+   "kind": "paraphrase",
+   "text": "The sample retrieved an executable from a web server with an HTTP GET request."
+  },
+  {
+   "report": "demo_loader_dropper.json",
+   "supported": true,
+   "kind": "paraphrase",
+   "text": "It wrote an executable into the user's temporary folder and then ran it."
+  },
+  {
+   "report": "demo_loader_dropper.json",
+   "supported": true,
+   "kind": "paraphrase",
+   "text": "The second stage repeated the pattern, dropping a further executable and starting it."
+  },
+  {
+   "report": "demo_loader_dropper.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "Before doing anything else, the loader checked for signs of a virtual machine or sandbox."
+  },
+  {
+   "report": "demo_loader_dropper.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "It placed a shortcut in the Startup folder so that the payload would run at every logon."
+  },
+  {
+   "report": "demo_loader_dropper.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "The payload was never written to disk; it was injected straight into the memory of another process."
+  },
+  {
+   "report": "demo_loader_dropper.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "It collected the host name, the operating system version and the installed antivirus product and reported them to its server."
+  },
+  {
+   "report": "demo_loader_dropper.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "The download was carried out by a PowerShell command with a Base64-encoded script."
+  },
+  {
+   "report": "demo_loader_dropper.json",
+   "supported": true,
+   "kind": "indicator",
+   "text": "document_viewer.exe wrote C:\\Users\\analyst\\AppData\\Local\\Temp\\stage2.exe and started it; stage2.exe then wrote C:\\Users\\analyst\\AppData\\Local\\Temp\\plugin_a.exe and ran that as well."
+  },
+  {
+   "report": "demo_loader_dropper.json",
+   "supported": true,
+   "kind": "indicator",
+   "text": "The analysed file has the SHA-256 hash e18ac3087d903fbfc325ef3e308b75a285e2f0978ee36cf0526ba6f9a7851b86."
+  },
+  {
+   "report": "demo_loader_dropper.json",
+   "supported": false,
+   "kind": "indicator",
+   "text": "A second plugin was dropped as C:\\Users\\analyst\\AppData\\Local\\Temp\\plugin_b.exe."
+  },
+  {
+   "report": "demo_loader_dropper.json",
+   "supported": false,
+   "kind": "indicator",
+   "text": "It then requested http://cdn.loader-demo.example/files/stage3.exe."
+  },
+  {
+   "report": "demo_loader_dropper.json",
+   "supported": false,
+   "kind": "indicator",
+   "text": "The downloaded stage was saved as C:\\ProgramData\\stage2.exe."
+  },
+  {
+   "report": "demo_loader_dropper.json",
+   "supported": true,
+   "kind": "defanged",
+   "text": "The next stage came from hxxp://cdn[.]loader-demo[.]example/files/stage2.exe."
+  },
+  {
+   "report": "demo_loader_dropper.json",
+   "supported": false,
+   "kind": "defanged",
+   "text": "It also pulled a configuration file from hxxp://files[.]dropzone-demo[.]example/cfg.bin."
+  },
+  {
+   "report": "demo_loader_dropper.json",
+   "supported": true,
+   "kind": "denial",
+   "text": "No registry modifications were observed, and the sample did not install any service."
+  },
+  {
+   "report": "demo_loader_dropper.json",
+   "supported": false,
+   "kind": "family",
+   "text": "This loader is SmokeLoader."
+  },
+  {
+   "report": "demo_loader_dropper.json",
+   "supported": true,
+   "kind": "technique",
+   "text": "Downloading the next stage from a web server is T1105, carried over a web protocol (T1071.001).",
+   "techniques": [
+    "T1105",
+    "T1071.001"
+   ]
+  },
+  {
+   "report": "demo_loader_dropper.json",
+   "supported": false,
+   "kind": "technique",
+   "text": "The chain maps to T1105 and T1055.",
+   "techniques": [
+    "T1105",
+    "T1055"
+   ]
+  },
+  {
+   "report": "demo_loader_dropper.json",
+   "supported": false,
+   "kind": "type",
+   "text": "The sample is an information stealer.",
+   "threat_type": "InfoStealer"
+  },
+  {
+   "report": "demo_worm_botnet.json",
+   "supported": true,
+   "kind": "paraphrase",
+   "text": "The sample copied itself onto two other drives and placed an autorun file on each."
+  },
+  {
+   "report": "demo_worm_botnet.json",
+   "supported": true,
+   "kind": "paraphrase",
+   "text": "It dropped a copy of itself in the Windows system directory under a different file name and registered that copy as a service."
+  },
+  {
+   "report": "demo_worm_botnet.json",
+   "supported": true,
+   "kind": "paraphrase",
+   "text": "It attempted connections to more than twenty different IP addresses, all on the SMB port."
+  },
+  {
+   "report": "demo_worm_botnet.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "It joined an IRC channel and waited for commands from the botnet operator."
+  },
+  {
+   "report": "demo_worm_botnet.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "The bot took part in a denial-of-service attack, flooding a website with HTTP requests."
+  },
+  {
+   "report": "demo_worm_botnet.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "It collected e-mail addresses from the address book and mailed copies of itself to them."
+  },
+  {
+   "report": "demo_worm_botnet.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "The sample used the infected machine's processor to mine cryptocurrency."
+  },
+  {
+   "report": "demo_worm_botnet.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "For persistence it added an entry under the registry Run key."
+  },
+  {
+   "report": "demo_worm_botnet.json",
+   "supported": true,
+   "kind": "indicator",
+   "text": "photos_2026.exe wrote E:\\autorun.inf and F:\\autorun.inf and copied itself to E:\\photos_2026.exe and F:\\photos_2026.exe."
+  },
+  {
+   "report": "demo_worm_botnet.json",
+   "supported": true,
+   "kind": "indicator",
+   "text": "It created a service called wmsvc32 that runs C:\\Windows\\System32\\wmsvc32.exe."
+  },
+  {
+   "report": "demo_worm_botnet.json",
+   "supported": false,
+   "kind": "indicator",
+   "text": "It wrote G:\\autorun.inf to a third drive."
+  },
+  {
+   "report": "demo_worm_botnet.json",
+   "supported": false,
+   "kind": "indicator",
+   "text": "The copy it left in the system directory has the SHA-256 hash 5d0e9a4c7b1f3826e4d7c0a9b2f5e8d1c6a3b0f7e4d9c2a5b8e1f4d7a0c3b6e9."
+  },
+  {
+   "report": "demo_worm_botnet.json",
+   "supported": false,
+   "kind": "indicator",
+   "text": "One of the SMB connection attempts went to 203.0.113.36:445."
+  },
+  {
+   "report": "demo_worm_botnet.json",
+   "supported": true,
+   "kind": "defanged",
+   "text": "Connection attempts on port 445 went to 203[.]0[.]113[.]10, 203[.]0[.]113[.]11 and 203[.]0[.]113[.]12, among others."
+  },
+  {
+   "report": "demo_worm_botnet.json",
+   "supported": false,
+   "kind": "defanged",
+   "text": "It also tried to reach 198[.]51[.]100[.]12 on port 445."
+  },
+  {
+   "report": "demo_worm_botnet.json",
+   "supported": true,
+   "kind": "denial",
+   "text": "The sample did not contact any domain names and made no HTTP requests."
+  },
+  {
+   "report": "demo_worm_botnet.json",
+   "supported": false,
+   "kind": "family",
+   "text": "This is the Phorpiex worm."
+  },
+  {
+   "report": "demo_worm_botnet.json",
+   "supported": true,
+   "kind": "technique",
+   "text": "Spreading through removable media is T1091, and creating a Windows service is T1543.003.",
+   "techniques": [
+    "T1091",
+    "T1543.003"
+   ]
+  },
+  {
+   "report": "demo_worm_botnet.json",
+   "supported": false,
+   "kind": "technique",
+   "text": "The behaviour maps to T1543.003 and T1003.001.",
+   "techniques": [
+    "T1543.003",
+    "T1003.001"
+   ]
+  },
+  {
+   "report": "demo_worm_botnet.json",
+   "supported": true,
+   "kind": "type",
+   "text": "Its self-replicating behaviour makes this a worm.",
+   "threat_type": "Worm/Botnet"
+  }
+ ]
+}

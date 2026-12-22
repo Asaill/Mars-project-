@@ -1,0 +1,570 @@
+{
+ "synthetic": true,
+ "info": {
+  "version": "synthetic",
+  "package": "exe"
+ },
+ "target": {
+  "file": {
+   "name": "photos_2026.exe",
+   "sha256": "b3d8f1b6c464a74c78a397043d8e3ef945f089a53eb4329955dbfa20fe3feb0a"
+  }
+ },
+ "behavior": {
+  "processes": [
+   {
+    "process_id": 6100,
+    "process_name": "photos_2026.exe",
+    "parent_id": 4,
+    "module_path": "C:\\Users\\analyst\\Downloads\\photos_2026.exe",
+    "first_seen": "2026-01-01 10:00:00,000",
+    "calls": [
+     {
+      "timestamp": "2026-01-01 10:00:00,000",
+      "category": "filesystem",
+      "api": "CopyFileExW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ExistingFileName",
+        "value": "C:\\Users\\analyst\\Downloads\\photos_2026.exe"
+       },
+       {
+        "name": "NewFileName",
+        "value": "E:\\photos_2026.exe"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,001",
+      "category": "filesystem",
+      "api": "CopyFileExW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ExistingFileName",
+        "value": "C:\\Users\\analyst\\Downloads\\photos_2026.exe"
+       },
+       {
+        "name": "NewFileName",
+        "value": "F:\\photos_2026.exe"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,002",
+      "category": "filesystem",
+      "api": "CopyFileExW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ExistingFileName",
+        "value": "C:\\Users\\analyst\\Downloads\\photos_2026.exe"
+       },
+       {
+        "name": "NewFileName",
+        "value": "C:\\Windows\\System32\\wmsvc32.exe"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,003",
+      "category": "filesystem",
+      "api": "NtWriteFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "E:\\autorun.inf"
+       },
+       {
+        "name": "Buffer",
+        "value": "[autorun]\\r\\nopen=photos_2026.exe"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,004",
+      "category": "filesystem",
+      "api": "NtWriteFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "F:\\autorun.inf"
+       },
+       {
+        "name": "Buffer",
+        "value": "[autorun]\\r\\nopen=photos_2026.exe"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,005",
+      "category": "system",
+      "api": "CreateServiceW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ServiceName",
+        "value": "wmsvc32"
+       },
+       {
+        "name": "BinaryPathName",
+        "value": "C:\\Windows\\System32\\wmsvc32.exe"
+       },
+       {
+        "name": "StartType",
+        "value": "SERVICE_AUTO_START"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,006",
+      "category": "network",
+      "api": "WSAConnect",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ip",
+        "value": "203.0.113.10"
+       },
+       {
+        "name": "port",
+        "value": "445"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,007",
+      "category": "network",
+      "api": "WSAConnect",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ip",
+        "value": "203.0.113.11"
+       },
+       {
+        "name": "port",
+        "value": "445"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,008",
+      "category": "network",
+      "api": "WSAConnect",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ip",
+        "value": "203.0.113.12"
+       },
+       {
+        "name": "port",
+        "value": "445"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,009",
+      "category": "network",
+      "api": "WSAConnect",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ip",
+        "value": "203.0.113.13"
+       },
+       {
+        "name": "port",
+        "value": "445"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,010",
+      "category": "network",
+      "api": "WSAConnect",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ip",
+        "value": "203.0.113.14"
+       },
+       {
+        "name": "port",
+        "value": "445"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,011",
+      "category": "network",
+      "api": "WSAConnect",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ip",
+        "value": "203.0.113.15"
+       },
+       {
+        "name": "port",
+        "value": "445"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,012",
+      "category": "network",
+      "api": "WSAConnect",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ip",
+        "value": "203.0.113.16"
+       },
+       {
+        "name": "port",
+        "value": "445"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,013",
+      "category": "network",
+      "api": "WSAConnect",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ip",
+        "value": "203.0.113.17"
+       },
+       {
+        "name": "port",
+        "value": "445"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,014",
+      "category": "network",
+      "api": "WSAConnect",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ip",
+        "value": "203.0.113.18"
+       },
+       {
+        "name": "port",
+        "value": "445"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,015",
+      "category": "network",
+      "api": "WSAConnect",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ip",
+        "value": "203.0.113.19"
+       },
+       {
+        "name": "port",
+        "value": "445"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,016",
+      "category": "network",
+      "api": "WSAConnect",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ip",
+        "value": "203.0.113.20"
+       },
+       {
+        "name": "port",
+        "value": "445"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,017",
+      "category": "network",
+      "api": "WSAConnect",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ip",
+        "value": "203.0.113.21"
+       },
+       {
+        "name": "port",
+        "value": "445"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,018",
+      "category": "network",
+      "api": "WSAConnect",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ip",
+        "value": "203.0.113.22"
+       },
+       {
+        "name": "port",
+        "value": "445"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,019",
+      "category": "network",
+      "api": "WSAConnect",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ip",
+        "value": "203.0.113.23"
+       },
+       {
+        "name": "port",
+        "value": "445"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,020",
+      "category": "network",
+      "api": "WSAConnect",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ip",
+        "value": "203.0.113.24"
+       },
+       {
+        "name": "port",
+        "value": "445"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,021",
+      "category": "network",
+      "api": "WSAConnect",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ip",
+        "value": "203.0.113.25"
+       },
+       {
+        "name": "port",
+        "value": "445"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,022",
+      "category": "network",
+      "api": "WSAConnect",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ip",
+        "value": "203.0.113.26"
+       },
+       {
+        "name": "port",
+        "value": "445"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,023",
+      "category": "network",
+      "api": "WSAConnect",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ip",
+        "value": "203.0.113.27"
+       },
+       {
+        "name": "port",
+        "value": "445"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,024",
+      "category": "network",
+      "api": "WSAConnect",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ip",
+        "value": "203.0.113.28"
+       },
+       {
+        "name": "port",
+        "value": "445"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,025",
+      "category": "network",
+      "api": "WSAConnect",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ip",
+        "value": "203.0.113.29"
+       },
+       {
+        "name": "port",
+        "value": "445"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,026",
+      "category": "network",
+      "api": "WSAConnect",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ip",
+        "value": "203.0.113.30"
+       },
+       {
+        "name": "port",
+        "value": "445"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,027",
+      "category": "network",
+      "api": "WSAConnect",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ip",
+        "value": "203.0.113.31"
+       },
+       {
+        "name": "port",
+        "value": "445"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,028",
+      "category": "network",
+      "api": "WSAConnect",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ip",
+        "value": "203.0.113.32"
+       },
+       {
+        "name": "port",
+        "value": "445"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,029",
+      "category": "network",
+      "api": "WSAConnect",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ip",
+        "value": "203.0.113.33"
+       },
+       {
+        "name": "port",
+        "value": "445"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,030",
+      "category": "network",
+      "api": "WSAConnect",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ip",
+        "value": "203.0.113.34"
+       },
+       {
+        "name": "port",
+        "value": "445"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,031",
+      "category": "network",
+      "api": "WSAConnect",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ip",
+        "value": "203.0.113.35"
+       },
+       {
+        "name": "port",
+        "value": "445"
+       }
+      ]
+     }
+    ],
+    "threads": [],
+    "environ": {
+     "CommandLine": "\"C:\\Users\\analyst\\Downloads\\photos_2026.exe\""
+    }
+   }
+  ],
+  "summary": {
+   "write_files": [
+    "E:\\photos_2026.exe",
+    "F:\\photos_2026.exe",
+    "C:\\Windows\\System32\\wmsvc32.exe",
+    "E:\\autorun.inf",
+    "F:\\autorun.inf"
+   ],
+   "created_services": [
+    "wmsvc32"
+   ]
+  }
+ },
+ "signatures": [
+  {
+   "name": "spreading_autoruninf",
+   "description": "Creates an autorun.inf file",
+   "severity": 3,
+   "data": [
+    {
+     "file": "E:\\autorun.inf"
+    }
+   ]
+  }
+ ]
+}

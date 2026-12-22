@@ -1,0 +1,101 @@
+{
+  "description": "Lists and limits used by the behaviour patterns in behaviours.py. Regular expressions are matched without regard to case.",
+
+  "limits": {
+    "mass_rename_files": 20,
+    "ransom_note_folders": 3,
+    "key_state_polls": 30,
+    "process_listing_calls": 10,
+    "long_sleep_seconds": 120,
+    "many_destinations": 20,
+    "repeated_self_copies": 3
+  },
+
+  "executable_extensions": [".exe", ".dll", ".scr", ".pif", ".com", ".sys", ".ocx", ".cpl", ".bat", ".cmd", ".vbs", ".vbe", ".js", ".jse", ".ps1", ".hta", ".lnk", ".msi"],
+
+  "startup_keys": [
+    "\\\\CurrentVersion\\\\Run(Once|OnceEx|Services|ServicesOnce)?(\\\\|$)",
+    "\\\\CurrentVersion\\\\Policies\\\\Explorer\\\\Run(\\\\|$)",
+    "\\\\CurrentVersion\\\\Explorer\\\\(User )?Shell Folders\\\\(Common )?Startup$",
+    "\\\\Windows NT\\\\CurrentVersion\\\\Winlogon\\\\(Shell|Userinit|Notify)(\\\\|$)",
+    "\\\\Windows NT\\\\CurrentVersion\\\\Windows\\\\(Load|Run)$",
+    "\\\\Active Setup\\\\Installed Components\\\\[^\\\\]+\\\\StubPath$",
+    "\\\\ShellServiceObjectDelayLoad(\\\\|$)"
+  ],
+  "startup_folder": "\\\\Start Menu\\\\Programs\\\\Startup\\\\[^\\\\]+$",
+  "ifeo_key": "\\\\Image File Execution Options\\\\[^\\\\]+\\\\(Debugger|GlobalFlag|VerifierDlls)$",
+
+  "security_settings_keys": [
+    "\\\\Policies\\\\Microsoft\\\\Windows Defender(\\\\|$)",
+    "\\\\Microsoft\\\\Windows Defender\\\\(Real-Time Protection|Features|Exclusions|Spynet|Reporting)(\\\\|$)",
+    "\\\\Microsoft\\\\Security Center(\\\\|$)",
+    "\\\\Policies\\\\Microsoft\\\\Windows\\\\WindowsUpdate(\\\\|$)",
+    "\\\\CurrentVersion\\\\WindowsUpdate\\\\Auto Update(\\\\|$)",
+    "\\\\Services\\\\(WinDefend|SecurityHealthService|wscsvc|Sense|WdNisSvc|WdFilter|WdBoot|wuauserv|UsoSvc|BITS)\\\\Start$",
+    "\\\\Policies\\\\Microsoft\\\\MRT(\\\\|$)",
+    "\\\\CurrentVersion\\\\Policies\\\\System\\\\(DisableTaskMgr|DisableRegistryTools|DisableCMD)$",
+    "\\\\Policies\\\\Microsoft\\\\Windows\\\\System\\\\DisableCMD$"
+  ],
+  "uac_keys": ["\\\\CurrentVersion\\\\Policies\\\\System\\\\(EnableLUA|ConsentPromptBehaviorAdmin|PromptOnSecureDesktop)$"],
+  "settings_keys": [
+    "\\\\CurrentVersion\\\\Internet Settings\\\\(ProxyEnable|ProxyServer|ProxyOverride|AutoConfigURL)$",
+    "\\\\CurrentVersion\\\\Explorer\\\\Advanced\\\\(Hidden|ShowSuperHidden|SuperHidden|HideFileExt)$",
+    "\\\\CurrentVersion\\\\Policies\\\\(Explorer|Associations|Attachments)\\\\",
+    "\\\\Microsoft\\\\Windows NT\\\\CurrentVersion\\\\SystemRestore(\\\\|$)",
+    "\\\\Control\\\\SafeBoot\\\\(Minimal|Network)\\\\"
+  ],
+
+  "security_services": ["windefend", "securityhealthservice", "wscsvc", "sense", "wdnissvc", "mpssvc", "wuauserv", "usosvc", "bits", "sharedaccess", "sophos", "mcshield", "avp", "ekrn", "avast", "avg", "defender", "msmpeng", "mbam", "antivirus", "kaspersky", "eset", "bitdefender", "norton", "symantec", "wdfilter"],
+  "backup_services": ["vss", "swprv", "sdrsvc", "wbengine", "sppsvc", "veeam", "backup", "sql"],
+
+  "commands": {
+    "command_shell": "(^|[\\\\\"\\s])cmd(\\.exe)?\"?\\s+/[ckrs]\\b",
+    "powershell": "(^|[\\\\\"\\s])(powershell|pwsh)(\\.exe)?\\b",
+    "scheduled_task": "schtasks(\\.exe)?\"?\\s.*?/create\\b|Register-ScheduledTask|New-ScheduledTask",
+    "service_create": "(^|[\\\\\"\\s])sc(\\.exe)?\"?\\s+create\\b|New-Service\\b|/installservice\\b",
+    "recovery_disabled": "vssadmin(\\.exe)?\"?\\s.*?delete\\s+shadows|vssadmin(\\.exe)?\"?\\s.*?resize\\s+shadowstorage|wmic(\\.exe)?\"?\\s.*?shadowcopy\\s+delete|bcdedit(\\.exe)?\"?\\s.*?(recoveryenabled\\s+no|bootstatuspolicy\\s+ignoreallfailures)|wbadmin(\\.exe)?\"?\\s.*?delete\\s+(catalog|systemstatebackup)|Win32_ShadowCopy.*?Delete",
+    "security_settings": "(Set|Add)-MpPreference\\b|MpCmdRun(\\.exe)?\"?\\s.*?-RemoveDefinitions|DisableAntiSpyware|DisableRealtimeMonitoring",
+    "firewall": "netsh(\\.exe)?\"?\\s+(adv)?firewall\\b",
+    "wifi_profiles": "netsh(\\.exe)?\"?\\s+wlan\\s+show\\s+(profile|networks)",
+    "file_permissions": "(^|[\\\\\"\\s|])(cacls|icacls|takeown)(\\.exe)?\"?\\s",
+    "hidden_attribute": "attrib(\\.exe)?\"?\\s.*?\\+[hs]\\b",
+    "delete_after_wait": "(ping(\\.exe)?\\s.*?-n\\s+\\d+|timeout(\\.exe)?\\s+(/t\\s+)?\\d+|choice(\\.exe)?\\s.*?/t\\s+\\d+).*?(&|&&)\\s*del\\b|(^|[\\\\\"\\s])cmd(\\.exe)?\"?\\s+/c\\s+\"?del\\b",
+    "system_information": "(^|[\\\\\"\\s|])(systeminfo|hostname|whoami|ipconfig|wmic\\s+(os|computersystem|bios|cpu))(\\.exe)?\\b"
+  },
+
+  "service_stop_commands": [
+    "(^|[\\\\\"\\s])net1?(\\.exe)?\"?\\s+stop\\s+\"?(?P<service>[^\"&|]+)",
+    "(^|[\\\\\"\\s])sc(\\.exe)?\"?\\s+(stop|delete)\\s+\"?(?P<service>[^\"&|\\s]+)",
+    "(^|[\\\\\"\\s])sc(\\.exe)?\"?\\s+config\\s+\"?(?P<service>[^\"&|\\s]+).*?start=\\s*disabled",
+    "Stop-Service\\s+(-Name\\s+)?\"?(?P<service>[^\"&|;\\s]+)",
+    "taskkill(\\.exe)?\"?\\s.*?/im\\s+\"?(?P<service>[^\"&|\\s]+)"
+  ],
+
+  "credential_stores": {
+    "Browser saved passwords": "\\\\(Login Data|Web Data|logins\\.json|key[34]\\.db|signons\\.sqlite|formhistory\\.sqlite|Local State)$|\\\\(Opera Software|BraveSoftware|Yandex\\\\YandexBrowser|Vivaldi|Chromium|Comodo\\\\Dragon|Epic Privacy Browser|CentBrowser|7Star|Torch|Orbitum|Sputnik|uCozMedia|Iridium|Amigo|Kometa)\\\\[^\\\\]*\\\\?User Data",
+    "Browser cookies": "\\\\(Cookies|Network\\\\Cookies|cookies\\.sqlite)$",
+    "FTP client settings": "\\\\(FileZilla\\\\(recentservers|sitemanager)\\.xml|WinSCP\\.ini|wcx_ftp\\.ini|FlashFXP|SmartFTP|CoreFTP|FTP Navigator|FTP Commander|FTPRush|CuteFTP|cftp|WS_FTP|Total Commander|GHISLER)(\\\\|$)|\\\\Ftplist\\.txt$",
+    "Mail client settings": "\\\\(Thunderbird\\\\Profiles|Foxmail|The Bat!|Pocomail|IncrediMail|Opera Mail|Mailbird|eM Client|Postbox|Claws-mail|PocoMail)(\\\\|$)|\\\\Mail\\\\[^\\\\]*\\.(eml|oeaccount)$|^C:\\\\Mail(\\\\|$)",
+    "Cryptocurrency wallets": "\\\\(wallet\\.dat|Electrum(-LTC)?\\\\wallets|Exodus\\\\exodus\\.wallet|Ethereum\\\\keystore|atomic\\\\Local Storage|Coinomi|Armory|Bytecoin|Jaxx|Zcash|Monero|Guarda|Litecoin|Dash|Bitcoin)(\\\\|$)",
+    "Messenger data": "\\\\(discord[^\\\\]*\\\\Local Storage|Telegram Desktop\\\\tdata|\\.purple\\\\accounts\\.xml|Pidgin|Psi\\+?\\\\profiles|Signal|Skype|Element)(\\\\|$)",
+    "VPN client settings": "\\\\(NordVPN|OpenVPN\\\\config|OpenVPN Connect|ProtonVPN|Private Internet Access|EarthVPN)(\\\\|$)|\\\\account\\.json$",
+    "Windows credential store": "\\\\Microsoft\\\\(Credentials|Vault)\\\\"
+  },
+  "credential_registry": {
+    "Mail client settings": "\\\\(Windows Messaging Subsystem\\\\Profiles|Office\\\\[0-9.]+\\\\Outlook\\\\Profiles|IncrediMail|Qualcomm\\\\Eudora|RimArts\\\\B2)(\\\\|$)",
+    "FTP client settings": "\\\\(Martin Prikryl\\\\WinSCP|SimonTatham\\\\PuTTY\\\\Sessions|FTPWare\\\\COREFTP|Ghisler\\\\Total Commander|FlashFXP|Far2?\\\\(Plugins\\\\FTP|SavedDialogHistory\\\\FTPHost))(\\\\|$)",
+    "Browser saved passwords": "\\\\Internet Explorer\\\\IntelliForms\\\\Storage2(\\\\|$)"
+  },
+
+  "ransom_note_name": "(read[ _-]?me|readme|decrypt|recover|restore|how[ _-]?to|help[ _-]?(me|decrypt)|ransom|instruction|unlock)[^\\\\]*\\.(txt|hta|html?|rtf|url)$",
+  "ordinary_new_extensions": [".tmp", ".bak", ".old", ".log", ".part", ".crdownload", ".download", ".dat", ".etl", ".lock", ".db", ".exe", ".dll"],
+
+  "web_ports": [80, 443, 8080, 8443],
+  "common_ports": [20, 21, 22, 25, 53, 80, 110, 123, 135, 137, 138, 139, 143, 389, 443, 445, 465, 587, 636, 993, 995, 3389, 8080, 8443],
+  "ip_lookup_domains": ["api.ipify.org", "ipify.org", "checkip.dyndns.org", "icanhazip.com", "ip-api.com", "ipinfo.io", "whatismyipaddress.com", "myexternalip.com", "wtfismyip.com", "ifconfig.me", "ipecho.net", "checkip.amazonaws.com", "api.myip.com", "freegeoip.app", "ident.me", "ipwho.is"],
+  "dynamic_dns_suffixes": ["duckdns.org", "ddns.net", "no-ip.org", "no-ip.biz", "no-ip.info", "hopto.org", "zapto.org", "sytes.net", "serveftp.com", "servebeer.com", "servegame.com", "myftp.biz", "myftp.org", "dynu.net", "dyndns.org", "publicvm.com", "freeddns.org", "mooo.com", "chickenkiller.com", "linkpc.net", "3utilities.com", "bounceme.net", "redirectme.net", "webhop.me", "ngrok.io", "portmap.io", "portmap.host", "zigg.me"],
+  "web_service_domains": ["api.telegram.org", "discord.com", "discordapp.com", "cdn.discordapp.com", "pastebin.com", "raw.githubusercontent.com", "gist.githubusercontent.com", "transfer.sh", "anonfiles.com", "api.dropboxapi.com", "docs.google.com", "drive.google.com", "onedrive.live.com", "bit.ly", "tinyurl.com"],
+
+  "windows_process_names": ["svchost.exe", "csrss.exe", "smss.exe", "lsass.exe", "services.exe", "winlogon.exe", "explorer.exe", "spoolsv.exe", "taskhost.exe", "taskhostw.exe", "dwm.exe", "wininit.exe", "conhost.exe", "rundll32.exe", "dllhost.exe", "ctfmon.exe"],
+  "windows_process_folders": "^C:\\\\Windows\\\\(System32|SysWOW64|sysnative)\\\\[^\\\\]+$|^C:\\\\Windows\\\\explorer\\.exe$"
+}

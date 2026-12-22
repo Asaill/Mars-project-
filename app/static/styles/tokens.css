@@ -1,0 +1,159 @@
+/* Design tokens: every colour, size and timing used by the page has its name here.
+   The other style sheets use these names only, so the light and the dark theme differ in this file alone. */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../vendor/fonts/archivo-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../vendor/fonts/jetbrains-mono-variable.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+/* Archivo draws "&" in an unusual way that is hard to read in "ATT&CK", so this one sign comes from a system font. */
+@font-face {
+  font-family: "Plain ampersand";
+  src: local("Helvetica Neue"), local("Segoe UI"), local("Roboto"), local("Arial");
+  unicode-range: U+26;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Type. One family in two widths: wide for titles and the verdict, normal for reading. */
+  --font-sans: "Plain ampersand", "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --text-xs: 0.78125rem; /* 12.5px */
+  --text-sm: 0.875rem; /* 14px */
+  --text-md: 0.9375rem; /* 15px, body */
+  --text-lg: 1.125rem; /* 18px */
+  --text-xl: 1.375rem; /* 22px */
+  --text-2xl: 1.875rem; /* 30px */
+  --text-3xl: 2.75rem; /* 44px */
+
+  /* Space, in steps of 4px. */
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.25rem;
+  --s6: 1.5rem;
+  --s8: 2rem;
+  --s10: 2.5rem;
+  --s12: 3rem;
+
+  /* Corners follow the rank of an element: the verdict is the roundest, a control the least. */
+  --r-control: 10px;
+  --r-card: 16px;
+  --r-hero: 26px;
+  --r-pill: 999px;
+
+  /* Surfaces and text (light theme). */
+  --bg: #f1f3fa; /* thin air */
+  --surface: #ffffff;
+  --surface-2: #f6f7fc;
+  --sunken: #e8ebf5;
+  --line: #dde1ee;
+  --line-strong: #c3c9de;
+  --ink: #14182b; /* basalt */
+  --ink-2: #454c69;
+  --ink-3: #666d8b;
+
+  /* Action colour and the brand sweep (the sky of a Mars evening: dust at the horizon, blue at the sun). */
+  --action: #3157f0; /* dusk blue */
+  --action-hover: #2443cf;
+  --action-ink: #ffffff;
+  --action-soft: #e7ecff;
+  --oxide: #f2542d;
+  --rose: #e23d7c;
+  --sweep: linear-gradient(115deg, var(--oxide), var(--rose) 48%, var(--action));
+
+  /* Severity: text colour, soft background, and the bright tone used on the dark verdict panel. */
+  --low: #08714f;
+  --low-soft: #d9f4e8;
+  --low-tone: #2bd4a0;
+  --medium: #8a5300;
+  --medium-soft: #fdeecb;
+  --medium-tone: #fbbf24;
+  --high: #b23c06;
+  --high-soft: #ffe3d3;
+  --high-tone: #ff8a3d;
+  --critical: #b3123c;
+  --critical-soft: #ffdde5;
+  --critical-tone: #ff4d6d;
+  --unknown: #454c69;
+  --unknown-soft: #e8ebf5;
+  --unknown-tone: #9aa3c7;
+
+  --ok: #08714f;
+  --ok-soft: #d9f4e8;
+  --warn: #8a5300;
+  --warn-soft: #fdf0d3;
+  --warn-line: #efcf86;
+  --danger: #b3123c;
+  --danger-soft: #ffe6eb;
+  --danger-line: #f5a9b9;
+
+  /* The verdict panel is dark in both themes. */
+  --night: #10142a;
+  --night-2: #1a2040;
+  --night-ink: #eef1fb;
+  --night-ink-2: #aab2d5;
+
+  --shadow-pop: 0 18px 40px -18px rgba(28, 38, 96, 0.35), 0 2px 6px rgba(28, 38, 96, 0.08);
+  --focus: 0 0 0 3px var(--bg), 0 0 0 5px var(--action);
+
+  /* Motion. */
+  --fast: 120ms;
+  --base: 200ms;
+  --slow: 480ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0e1c;
+  --surface: #141930;
+  --surface-2: #191f3a;
+  --sunken: #0f1326;
+  --line: #262d4d;
+  --line-strong: #39416a;
+  --ink: #e9ecf8;
+  --ink-2: #b4bbd9;
+  --ink-3: #8d95b8;
+
+  --action: #7c95ff;
+  --action-hover: #96aaff;
+  --action-ink: #0b0e1c;
+  --action-soft: #1d2650;
+
+  --low: #5fe0b4;
+  --low-soft: #0f3329;
+  --medium: #fcd34d;
+  --medium-soft: #3a2c08;
+  --high: #ffa366;
+  --high-soft: #3d200c;
+  --critical: #ff8098;
+  --critical-soft: #3f1220;
+  --unknown: #b4bbd9;
+  --unknown-soft: #1d2444;
+
+  --ok: #5fe0b4;
+  --ok-soft: #0f3329;
+  --warn: #fcd34d;
+  --warn-soft: #2e2408;
+  --warn-line: #6b5210;
+  --danger: #ff8098;
+  --danger-soft: #36101b;
+  --danger-line: #7a2136;
+
+  --night: #0f1430;
+  --night-2: #1b2350;
+
+  --shadow-pop: 0 18px 40px -18px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.35);
+}

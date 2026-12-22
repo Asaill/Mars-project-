@@ -1,0 +1,566 @@
+{
+ "synthetic": true,
+ "info": {
+  "version": "synthetic",
+  "package": "exe"
+ },
+ "target": {
+  "file": {
+   "name": "winupd.exe",
+   "sha256": "87a3032929f879dc46821ca4df0183aa6a1e92037fb1f7c008c2ee71c0049518"
+  }
+ },
+ "behavior": {
+  "processes": [
+   {
+    "process_id": 4100,
+    "process_name": "winupd.exe",
+    "parent_id": 4,
+    "module_path": "C:\\Users\\analyst\\AppData\\Roaming\\Microsoft\\winupd.exe",
+    "first_seen": "2026-01-01 10:00:00,000",
+    "calls": [
+     {
+      "timestamp": "2026-01-01 10:00:00,000",
+      "category": "registry",
+      "api": "RegSetValueExW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "FullName",
+        "value": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\WindowsUpdater"
+       },
+       {
+        "name": "ValueName",
+        "value": "WindowsUpdater"
+       },
+       {
+        "name": "Buffer",
+        "value": "C:\\Users\\analyst\\AppData\\Roaming\\Microsoft\\winupd.exe"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,001",
+      "category": "system",
+      "api": "SetWindowsHookExW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HookIdentifier",
+        "value": "WH_KEYBOARD_LL"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,002",
+      "category": "network",
+      "api": "GetAddrInfoW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "NodeName",
+        "value": "c2.rat-demo.example"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,003",
+      "category": "network",
+      "api": "WSAConnect",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ip",
+        "value": "203.0.113.45"
+       },
+       {
+        "name": "port",
+        "value": "4782"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,004",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,005",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,006",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,007",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,008",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,009",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,010",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,011",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,012",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,013",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,014",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,015",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,016",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,017",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,018",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,019",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,020",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,021",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,022",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,023",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,024",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,025",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,026",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,027",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,028",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,029",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,030",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,031",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,032",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,033",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,034",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,035",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,036",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,037",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,038",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,039",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,040",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,041",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,042",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,043",
+      "category": "system",
+      "api": "GetAsyncKeyState",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,044",
+      "category": "system",
+      "api": "CreateToolhelp32Snapshot",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,045",
+      "category": "system",
+      "api": "Process32NextW",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,046",
+      "category": "system",
+      "api": "Process32NextW",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,047",
+      "category": "system",
+      "api": "Process32NextW",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,048",
+      "category": "system",
+      "api": "Process32NextW",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,049",
+      "category": "system",
+      "api": "Process32NextW",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,050",
+      "category": "system",
+      "api": "Process32NextW",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,051",
+      "category": "system",
+      "api": "Process32NextW",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,052",
+      "category": "system",
+      "api": "Process32NextW",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,053",
+      "category": "system",
+      "api": "Process32NextW",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,054",
+      "category": "system",
+      "api": "Process32NextW",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,055",
+      "category": "system",
+      "api": "Process32NextW",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,056",
+      "category": "system",
+      "api": "Process32NextW",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,057",
+      "category": "system",
+      "api": "Process32NextW",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,058",
+      "category": "system",
+      "api": "Process32NextW",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,059",
+      "category": "system",
+      "api": "CreateProcessInternalW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ApplicationName",
+        "value": ""
+       },
+       {
+        "name": "CommandLine",
+        "value": "cmd.exe /c whoami"
+       },
+       {
+        "name": "CreationFlags",
+        "value": "0x08000000"
+       },
+       {
+        "name": "ProcessId",
+        "value": "4300"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,060",
+      "category": "system",
+      "api": "CreateProcessInternalW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ApplicationName",
+        "value": ""
+       },
+       {
+        "name": "CommandLine",
+        "value": "cmd.exe /c ipconfig /all"
+       },
+       {
+        "name": "CreationFlags",
+        "value": "0x08000000"
+       },
+       {
+        "name": "ProcessId",
+        "value": "4301"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,061",
+      "category": "system",
+      "api": "GetClipboardData",
+      "return": "0x00000000",
+      "arguments": []
+     }
+    ],
+    "threads": [],
+    "environ": {
+     "CommandLine": "\"C:\\Users\\analyst\\AppData\\Roaming\\Microsoft\\winupd.exe\""
+    }
+   }
+  ],
+  "summary": {
+   "write_keys": [
+    "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\WindowsUpdater"
+   ],
+   "executed_commands": [
+    "cmd.exe /c whoami",
+    "cmd.exe /c ipconfig /all"
+   ]
+  }
+ },
+ "signatures": [
+  {
+   "name": "infostealer_keylog",
+   "description": "Sniffs keystrokes",
+   "severity": 3,
+   "data": [
+    {
+     "type": "call",
+     "pid": 4100,
+     "cid": 1
+    }
+   ]
+  },
+  {
+   "name": "persistence_autorun",
+   "description": "Installs itself for autorun at Windows startup",
+   "severity": 3,
+   "data": [
+    {
+     "regkey": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\WindowsUpdater"
+    },
+    {
+     "data": "C:\\Users\\analyst\\AppData\\Roaming\\Microsoft\\winupd.exe"
+    }
+   ]
+  }
+ ]
+}

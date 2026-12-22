@@ -1,0 +1,348 @@
+{
+ "synthetic": true,
+ "info": {
+  "version": "synthetic",
+  "package": "exe"
+ },
+ "target": {
+  "file": {
+   "name": "setup_x64.exe",
+   "sha256": "f79ec2d7643520c5d722eecb0ef0d68f877b01f62f52b71c666fde86b1e45816"
+  }
+ },
+ "behavior": {
+  "processes": [
+   {
+    "process_id": 3100,
+    "process_name": "setup_x64.exe",
+    "parent_id": 4,
+    "module_path": "C:\\Users\\analyst\\AppData\\Local\\Temp\\setup_x64.exe",
+    "first_seen": "2026-01-01 10:00:00,000",
+    "calls": [
+     {
+      "timestamp": "2026-01-01 10:00:00,000",
+      "category": "filesystem",
+      "api": "NtCreateFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "FileName",
+        "value": "C:\\Users\\analyst\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Login Data"
+       },
+       {
+        "name": "DesiredAccess",
+        "value": "GENERIC_READ"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,001",
+      "category": "filesystem",
+      "api": "NtCreateFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "FileName",
+        "value": "C:\\Users\\analyst\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Network\\Cookies"
+       },
+       {
+        "name": "DesiredAccess",
+        "value": "GENERIC_READ"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,002",
+      "category": "filesystem",
+      "api": "NtCreateFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "FileName",
+        "value": "C:\\Users\\analyst\\AppData\\Roaming\\Mozilla\\Firefox\\Profiles\\k3x9.default-release\\logins.json"
+       },
+       {
+        "name": "DesiredAccess",
+        "value": "GENERIC_READ"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,003",
+      "category": "filesystem",
+      "api": "NtCreateFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "FileName",
+        "value": "C:\\Users\\analyst\\AppData\\Roaming\\Mozilla\\Firefox\\Profiles\\k3x9.default-release\\key4.db"
+       },
+       {
+        "name": "DesiredAccess",
+        "value": "GENERIC_READ"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,004",
+      "category": "filesystem",
+      "api": "NtCreateFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "FileName",
+        "value": "C:\\Users\\analyst\\AppData\\Roaming\\FileZilla\\recentservers.xml"
+       },
+       {
+        "name": "DesiredAccess",
+        "value": "GENERIC_READ"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,005",
+      "category": "filesystem",
+      "api": "NtCreateFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "FileName",
+        "value": "C:\\Users\\analyst\\AppData\\Roaming\\Thunderbird\\Profiles\\a1b2.default\\logins.json"
+       },
+       {
+        "name": "DesiredAccess",
+        "value": "GENERIC_READ"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,006",
+      "category": "filesystem",
+      "api": "NtCreateFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "FileName",
+        "value": "C:\\Users\\analyst\\AppData\\Roaming\\Electrum\\wallets\\default_wallet"
+       },
+       {
+        "name": "DesiredAccess",
+        "value": "GENERIC_READ"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,007",
+      "category": "filesystem",
+      "api": "NtReadFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Login Data"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,008",
+      "category": "filesystem",
+      "api": "NtReadFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Network\\Cookies"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,009",
+      "category": "filesystem",
+      "api": "NtReadFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\AppData\\Roaming\\Mozilla\\Firefox\\Profiles\\k3x9.default-release\\logins.json"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,010",
+      "category": "filesystem",
+      "api": "NtReadFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\AppData\\Roaming\\Mozilla\\Firefox\\Profiles\\k3x9.default-release\\key4.db"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,011",
+      "category": "filesystem",
+      "api": "NtReadFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\AppData\\Roaming\\FileZilla\\recentservers.xml"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,012",
+      "category": "filesystem",
+      "api": "NtReadFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\AppData\\Roaming\\Thunderbird\\Profiles\\a1b2.default\\logins.json"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,013",
+      "category": "filesystem",
+      "api": "NtReadFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\AppData\\Roaming\\Electrum\\wallets\\default_wallet"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,014",
+      "category": "registry",
+      "api": "RegOpenKeyExW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "FullName",
+        "value": "HKEY_CURRENT_USER\\Software\\Microsoft\\Office\\16.0\\Outlook\\Profiles\\Outlook"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,015",
+      "category": "crypto",
+      "api": "CryptUnprotectData",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,016",
+      "category": "network",
+      "api": "GetAddrInfoW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "NodeName",
+        "value": "panel.stealer-demo.example"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,017",
+      "category": "network",
+      "api": "InternetConnectW",
+      "return": "0x00cc0004",
+      "arguments": [
+       {
+        "name": "ServerName",
+        "value": "panel.stealer-demo.example"
+       },
+       {
+        "name": "ServerPort",
+        "value": "443"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,018",
+      "category": "network",
+      "api": "HttpOpenRequestW",
+      "return": "0x00cc0008",
+      "arguments": [
+       {
+        "name": "InternetHandle",
+        "value": "0x00cc0004"
+       },
+       {
+        "name": "Path",
+        "value": "/gate/upload.php"
+       },
+       {
+        "name": "Verb",
+        "value": "POST"
+       },
+       {
+        "name": "Flags",
+        "value": "0x00800000"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,019",
+      "category": "network",
+      "api": "HttpSendRequestW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "RequestHandle",
+        "value": "0x00cc0008"
+       }
+      ]
+     }
+    ],
+    "threads": [],
+    "environ": {
+     "CommandLine": "\"C:\\Users\\analyst\\AppData\\Local\\Temp\\setup_x64.exe\""
+    }
+   }
+  ],
+  "summary": {
+   "read_files": [
+    "C:\\Users\\analyst\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Login Data",
+    "C:\\Users\\analyst\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Network\\Cookies",
+    "C:\\Users\\analyst\\AppData\\Roaming\\Mozilla\\Firefox\\Profiles\\k3x9.default-release\\logins.json",
+    "C:\\Users\\analyst\\AppData\\Roaming\\Mozilla\\Firefox\\Profiles\\k3x9.default-release\\key4.db",
+    "C:\\Users\\analyst\\AppData\\Roaming\\FileZilla\\recentservers.xml",
+    "C:\\Users\\analyst\\AppData\\Roaming\\Thunderbird\\Profiles\\a1b2.default\\logins.json",
+    "C:\\Users\\analyst\\AppData\\Roaming\\Electrum\\wallets\\default_wallet"
+   ],
+   "read_keys": [
+    "HKEY_CURRENT_USER\\Software\\Microsoft\\Office\\16.0\\Outlook\\Profiles\\Outlook"
+   ]
+  }
+ },
+ "signatures": [
+  {
+   "name": "infostealer_browser",
+   "description": "Steals private information from local Internet browsers",
+   "severity": 3,
+   "data": [
+    {
+     "file": "C:\\Users\\analyst\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Login Data"
+    },
+    {
+     "file": "C:\\Users\\analyst\\AppData\\Roaming\\Mozilla\\Firefox\\Profiles\\k3x9.default-release\\logins.json"
+    }
+   ]
+  },
+  {
+   "name": "infostealer_ftp",
+   "description": "Harvests credentials from local FTP client softwares",
+   "severity": 3,
+   "data": [
+    {
+     "file": "C:\\Users\\analyst\\AppData\\Roaming\\FileZilla\\recentservers.xml"
+    }
+   ]
+  }
+ ]
+}

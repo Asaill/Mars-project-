@@ -1,0 +1,474 @@
+{
+ "description": "Behaviours that an explanation may name, the words that name them, and the evidence that supports them. A behaviour named in the text without any of its evidence is flagged as an unsupported claim. 'words' is a regular expression matched without regard to case. A claim is supported when a listed technique is supported by the evidence, a listed behaviour pattern was found, a sandbox signature matches a listed name (* stands for any text), a listed threat type is met in the scored table, or a listed part of the summary is not empty. A claim with no evidence listed can never be supported: MARS has no rule that could confirm it.",
+ "claims": [
+  {
+   "name": "persistence",
+   "words": "persist|auto-?start|run key|runonce|startup folder|start(?:s|ed|ing)? (?:itself )?(?:again |automatically )?(?:at|on|with|after) (?:every |each )?(?:boot|startup|start-up|sign-in|logon|login|reboot|restart|windows)|run(?:s|ning)? (?:again |automatically )?(?:at|on|after) (?:every |each )?(?:boot|startup|start-up|sign-in|logon|login|reboot|restart)|surviv\\w* (?:a |the |every )?(?:reboot|restart)",
+   "techniques": [
+    "T1547.001",
+    "T1053.005",
+    "T1543.003",
+    "T1546.012"
+   ],
+   "behaviours": [
+    "Startup registry entry",
+    "Startup folder entry",
+    "Scheduled task created",
+    "Service installed"
+   ]
+  },
+  {
+   "name": "startup registry entry",
+   "words": "run key|runonce|registry (?:run|autorun|autostart|startup)\\b",
+   "techniques": [
+    "T1547.001"
+   ],
+   "behaviours": [
+    "Startup registry entry"
+   ]
+  },
+  {
+   "name": "scheduled task",
+   "words": "scheduled task|task scheduler|schtasks",
+   "techniques": [
+    "T1053.005"
+   ],
+   "behaviours": [
+    "Scheduled task created"
+   ]
+  },
+  {
+   "name": "service or driver installed",
+   "words": "(?:install|creat|register|add)\\w* (?:itself as )?(?:a |an |its own )?(?:new )?(?:windows |system |kernel |malicious )?(?:service|driver)\\b",
+   "techniques": [
+    "T1543.003"
+   ],
+   "behaviours": [
+    "Service installed"
+   ],
+   "signatures": [
+    "*driver*"
+   ]
+  },
+  {
+   "name": "service stopped",
+   "words": "(?:stop|kill|terminat|disabl|shut\\w* down)\\w* (?:\\w+ ){0,3}services?\\b",
+   "techniques": [
+    "T1489",
+    "T1685",
+    "T1490"
+   ],
+   "behaviours": [
+    "Service stopped",
+    "Security service stopped",
+    "Backup service stopped"
+   ]
+  },
+  {
+   "name": "process injection",
+   "words": "inject|hollow|runpe|remote thread|into (?:another|a different|a legitimate|other|a running|a system) process",
+   "techniques": [
+    "T1055",
+    "T1055.012"
+   ]
+  },
+  {
+   "name": "file deletion",
+   "words": "delet|\\beras(?:e|es|ed|ing)\\b|remov\\w* (?:itself|its own|the original|its traces|traces)",
+   "techniques": [
+    "T1070.004",
+    "T1490"
+   ],
+   "behaviours": [
+    "Files deleted",
+    "Own executable deleted",
+    "Dropped file deleted",
+    "Delayed self-deletion command"
+   ],
+   "lists": [
+    "deleted_files"
+   ]
+  },
+  {
+   "name": "encryption",
+   "words": "encrypt|ransom|lock\\w* (?:the |your |all |user |victim'?s? )?(?:files|documents|data)",
+   "techniques": [
+    "T1486"
+   ],
+   "types": [
+    "Ransomware"
+   ]
+  },
+  {
+   "name": "backups removed",
+   "words": "shadow cop|vssadmin|system restore|restore point|(?:delet|remov|destroy|disabl|wip)\\w* (?:\\w+ ){0,3}(?:backups?|recovery)",
+   "techniques": [
+    "T1490"
+   ],
+   "behaviours": [
+    "Recovery features disabled",
+    "Backup service stopped"
+   ]
+  },
+  {
+   "name": "keylogging",
+   "words": "keylog|key ?log|keystroke|key ?press|(?:log|record|captur|monitor|sniff)\\w* (?:\\w+ ){0,3}(?:keys?\\b|keyboard|typing|typed)|keyboard (?:input|hook)",
+   "techniques": [
+    "T1056.001"
+   ]
+  },
+  {
+   "name": "network communication",
+   "words": "command and control|command-and-control|\\bc2\\b|\\bc&c\\b|beacon|exfiltrat|upload|remote (?:server|host|operator|attacker)|receiv\\w* (?:\\w+ ){0,2}(?:commands?|instructions?)|(?:phon|call)\\w* home|(?:contact|communicat|connect)\\w* (?:\\w+ ){0,4}(?:servers?|internet|hosts?|domains?|addresses)\\b|sen[dt]\\w* (?:\\w+ ){0,5}to (?:a |an |the |its )?(?:remote|external|attacker|operator|server|command)",
+   "techniques": [
+    "T1071.001",
+    "T1571",
+    "T1568",
+    "T1102",
+    "T1041",
+    "T1095",
+    "T1105",
+    "T1016"
+   ],
+   "behaviours": [
+    "Outbound connection",
+    "HTTP request"
+   ],
+   "signatures": [
+    "network_*"
+   ],
+   "lists": [
+    "connections",
+    "urls",
+    "domains",
+    "ips"
+   ]
+  },
+  {
+   "name": "credential theft",
+   "words": "steal|stole|credential|password|harvest|log-?in data",
+   "techniques": [
+    "T1555.003",
+    "T1539",
+    "T1552.001",
+    "T1555.004",
+    "T1056.001",
+    "T1005"
+   ],
+   "behaviours": [
+    "Wi-Fi profiles listed"
+   ],
+   "types": [
+    "InfoStealer"
+   ]
+  },
+  {
+   "name": "browser data",
+   "words": "(?:browsers?|chrome|chromium|firefox|edge|opera|brave)(?:'s)? (?:\\w+ ){0,5}(?:passwords?|credentials?|cookies?|logins?|history|autofill|data|profiles?)|(?:passwords?|credentials?|cookies?|logins?) (?:\\w+ ){0,5}(?:browsers?|chrome|chromium|firefox|edge|opera|brave)\\b",
+   "techniques": [
+    "T1555.003",
+    "T1539"
+   ],
+   "behaviours": [
+    "Browser saved passwords accessed",
+    "Browser cookies accessed"
+   ],
+   "signatures": [
+    "infostealer_browser*",
+    "infostealer_cookies",
+    "browser_*"
+   ]
+  },
+  {
+   "name": "Wi-Fi settings",
+   "words": "wi-?fi|wireless (?:network|profile)s?|\\bwlan\\b",
+   "techniques": [
+    "T1016.002"
+   ],
+   "behaviours": [
+    "Wi-Fi profiles listed"
+   ]
+  },
+  {
+   "name": "clipboard",
+   "words": "clipboard",
+   "techniques": [
+    "T1115"
+   ],
+   "behaviours": [
+    "Clipboard read"
+   ],
+   "signatures": [
+    "*clipboard*",
+    "*clipper*"
+   ]
+  },
+  {
+   "name": "cryptocurrency wallets",
+   "words": "wallet",
+   "techniques": [
+    "T1005"
+   ],
+   "behaviours": [
+    "Cryptocurrency wallets accessed"
+   ],
+   "signatures": [
+    "infostealer_bitcoin"
+   ]
+  },
+  {
+   "name": "client program settings",
+   "words": "(?:ftp|e-?mail|mail|outlook|thunderbird|filezilla|vpn|messenger|instant messag\\w+)(?: client| program| software| app)?s?(?:'s)? (?:\\w+ ){0,3}(?:passwords?|credentials?|accounts?|settings|data|sessions?|tokens?)",
+   "techniques": [
+    "T1552.001"
+   ],
+   "behaviours": [
+    "FTP client settings accessed",
+    "Mail client settings accessed",
+    "VPN client settings accessed",
+    "Messenger data accessed"
+   ]
+  },
+  {
+   "name": "spreading",
+   "words": "\\bworms?\\b|spread|propagat|lateral movement|self-replicat|replicat\\w* itself|botnet|(?:infect|reach|attack)\\w* (?:\\w+ ){0,3}(?:other|removable|usb|network|more) |scan\\w* (?:the )?(?:network|subnet|ports?)|(?:removable|usb|flash) (?:drive|media|device|stick)s?|network shares?",
+   "techniques": [
+    "T1091",
+    "T1095"
+   ],
+   "behaviours": [
+    "Repeated self-copy",
+    "Many destinations",
+    "Autorun.inf written"
+   ],
+   "types": [
+    "Worm/Botnet"
+   ]
+  },
+  {
+   "name": "screen capture",
+   "words": "screenshot|screen ?capture|screen ?grab|(?:captur|record|grab)\\w* (?:\\w+ ){0,2}(?:screen|desktop)\\b",
+   "techniques": [
+    "T1113"
+   ]
+  },
+  {
+   "name": "security tools disabled",
+   "words": "(?:disabl|turn\\w* off|switch\\w* off|shut\\w* down|stop|kill|terminat|bypass|weaken|impair|evad|circumvent|uninstall|remov)\\w* (?:\\w+ ){0,3}(?:antivirus|anti-virus|\\bav\\b|defender|security (?:software|tools?|products?|services?|settings?|features?)|firewall|protection|smartscreen|windows update)|tamper",
+   "techniques": [
+    "T1685",
+    "T1686"
+   ],
+   "behaviours": [
+    "Security settings changed",
+    "Security service stopped",
+    "Firewall settings changed"
+   ]
+  },
+  {
+   "name": "privilege escalation",
+   "words": "privilege escalation|(?:escalat|elevat|rais)\\w* (?:its |their |the )?(?:own )?privileges?|uac bypass|bypass\\w* (?:the )?(?:uac|user account control)|(?:administrator|admin|system)(?:-level)? (?:rights|privileges)",
+   "techniques": [
+    "T1548.002"
+   ],
+   "behaviours": [
+    "User Account Control setting changed"
+   ]
+  },
+  {
+   "name": "download",
+   "words": "download|(?:fetch|retriev|pull)\\w* (?:\\w+ ){0,3}(?:payloads?|modules?|stages?|files?|components?|malware|binar(?:y|ies)|executables?|plugins?)|(?:second|next|third|further|additional|more)[- ](?:stage|payload|module)s?",
+   "techniques": [
+    "T1105"
+   ],
+   "behaviours": [
+    "Executable download",
+    "Drop and execute"
+   ],
+   "types": [
+    "Loader/Dropper"
+   ]
+  },
+  {
+   "name": "analysis evasion",
+   "words": "anti-?analysis|anti-?debug|anti-?vm|anti-?sandbox|(?:sandbox|analysis|detection) evasion|evad\\w* (?:analysis|detection|sandbox\\w*)|(?:detect|check|test|look)\\w* (?:\\w+ ){0,6}(?:debugg\\w+|sandbox\\w*|virtual machines?|virtuali[sz]\\w+|\\bvm\\b|emulat\\w+|analysis (?:environment|tools?))|being (?:analy[sz]ed|debugged|monitored)|virtual machine",
+   "techniques": [
+    "T1622",
+    "T1497",
+    "T1518.001"
+   ],
+   "behaviours": [
+    "Debugger presence check",
+    "Long sleep",
+    "Thread hidden from debugger",
+    "Remote debugger check"
+   ]
+  },
+  {
+   "name": "system discovery",
+   "words": "(?:collect|gather|quer|enumerat|list|profil)\\w* (?:\\w+ ){0,4}(?:system information|hardware|operating system|computer name|user ?name|running (?:processes|programs)|process list|installed (?:software|programs|applications))|fingerprint|reconnaissance",
+   "techniques": [
+    "T1082",
+    "T1057",
+    "T1518.001",
+    "T1016"
+   ],
+   "behaviours": [
+    "Process listing",
+    "System information commands",
+    "External IP lookup"
+   ]
+  },
+  {
+   "name": "packing",
+   "words": "\\bpack(?:ed|er|ing)\\b|obfuscat|\\bupx\\b",
+   "techniques": [
+    "T1027.002"
+   ]
+  },
+  {
+   "name": "hiding or disguise",
+   "words": "masquerad|disguis|pretend\\w* to be|impersonat|pos(?:es|ing|ed) as|\\bhid(?:es|e|den|ing)?\\b|conceal",
+   "techniques": [
+    "T1036.005",
+    "T1564.001",
+    "T1622",
+    "T1027.002"
+   ],
+   "behaviours": [
+    "Windows process name in an unusual folder",
+    "File hidden",
+    "Thread hidden from debugger"
+   ],
+   "signatures": [
+    "stealth_*"
+   ]
+  },
+  {
+   "name": "PowerShell",
+   "words": "powershell",
+   "techniques": [
+    "T1059.001"
+   ],
+   "behaviours": [
+    "PowerShell used"
+   ],
+   "signatures": [
+    "powershell_*"
+   ]
+  },
+  {
+   "name": "remote control",
+   "words": "remote (?:access|control|desktop|shell|administration)|backdoor|reverse shell|\\brats?\\b|remotely control|control\\w* (?:\\w+ ){0,3}remotely",
+   "signatures": [
+    "uses_remote_desktop_session",
+    "persistence_rdp_*",
+    "rdptcp_key"
+   ],
+   "types": [
+    "RAT"
+   ]
+  },
+  {
+   "name": "cryptocurrency mining",
+   "words": "crypto ?min|coin ?min|\\bmin(?:e|es|ed|ing)\\b (?:\\w+ ){0,2}(?:crypto\\w*|bitcoin|monero|coins?)|\\bminer\\b|monero|xmrig",
+   "signatures": [
+    "cryptomining*"
+   ]
+  },
+  {
+   "name": "boot record or disk wiping",
+   "words": "master boot record|\\bmbr\\b|boot sector|bootkit|\\bwiper\\b|wip\\w* (?:\\w+ ){0,3}(?:disks?|drives?|boot|partitions?|system)\\b",
+   "signatures": [
+    "wiper_*",
+    "potential_overwrite_mbr",
+    "bootkit"
+   ]
+  },
+  {
+   "name": "data destruction",
+   "words": "(?:wip|overwrit|destroy|corrupt)\\w* (?:\\w+ ){0,3}(?:data|files|documents)\\b",
+   "techniques": [
+    "T1486"
+   ],
+   "signatures": [
+    "wiper_*"
+   ]
+  },
+  {
+   "name": "IRC",
+   "words": "\\birc\\b",
+   "signatures": [
+    "network_irc"
+   ]
+  },
+  {
+   "name": "denial of service",
+   "words": "ddos|denial[- ]of[- ]service|flood\\w*",
+   "signatures": [
+    "bot_*"
+   ]
+  },
+  {
+   "name": "audio or video capture",
+   "words": "webcam|microphone|\\bcamera\\b|record\\w* (?:audio|sound|video)|audio recording"
+  },
+  {
+   "name": "mail sending",
+   "words": "\\bspam|mass[- ]mail\\w*|send\\w* (?:\\w+ ){0,2}e-?mails?",
+   "signatures": [
+    "network_smtp",
+    "network_cnc_smtps_*"
+   ]
+  },
+  {
+   "name": "Tor",
+   "words": "\\btor\\b|\\.onion|onion (?:service|address|site)",
+   "signatures": [
+    "network_tor"
+   ]
+  },
+  {
+   "name": "account creation",
+   "words": "(?:creat|add)\\w* (?:a |an )?(?:new )?(?:\\w+ )?(?:user|admin\\w*) accounts?",
+   "signatures": [
+    "adds_admin_user",
+    "overwrites_admin_password"
+   ]
+  }
+ ],
+ "utilities_description": "Windows programs that an explanation may say were run. A name in the text must occur somewhere in the evidence summary.",
+ "utilities": [
+  "netsh",
+  "vssadmin",
+  "schtasks",
+  "wmic",
+  "bcdedit",
+  "wbadmin",
+  "taskkill",
+  "tasklist",
+  "icacls",
+  "cacls",
+  "attrib",
+  "whoami",
+  "ipconfig",
+  "systeminfo",
+  "nslookup",
+  "rundll32",
+  "regsvr32",
+  "mshta",
+  "certutil",
+  "bitsadmin",
+  "wscript",
+  "cscript",
+  "wevtutil",
+  "fsutil",
+  "msiexec",
+  "findstr",
+  "chcp",
+  "psexec",
+  "sdelete",
+  "cipher.exe",
+  "regedit"
+ ]
+}

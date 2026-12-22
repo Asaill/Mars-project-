@@ -1,0 +1,89 @@
+{
+  "description": "Scored evidence table for the threat type. Every line that is present adds its points once. A type is a candidate when its total reaches 'points' and the lines that fired come from at least 'groups' different groups. The candidate with the most points wins; the order of this file breaks a tie. 'behaviours' are Agent 2 pattern names, 'signatures' are CAPE signature names (* is a wildcard) and 'findings' are words looked for in the findings list. Family names, family YARA rules and the cape_detected_threat signature are never used.",
+  "types": {
+    "Ransomware": {
+      "needs": {"points": 4, "groups": 2},
+      "evidence": [
+        {"points": 3, "group": "file rename", "behaviours": ["Mass file rename"], "why": "Many files were renamed to one new extension"},
+        {"points": 3, "group": "ransom note", "behaviours": ["Ransom note dropped"], "signatures": ["mass_ransom_note_drop", "ransomware_message"], "why": "The same note was written in many folders"},
+        {"points": 2, "group": "recovery", "behaviours": ["Recovery features disabled", "Backup service stopped"], "signatures": ["deletes_shadow_copies", "disables_backups", "deletes_system_state_backup"], "why": "Backups or recovery features were removed"},
+        {"points": 2, "group": "CAPE signature", "signatures": ["ransomware_extensions_known", "ransomware_files", "mass_data_encryption", "ransomware_extension_hijack", "ransomware_iocp_asynchronous_encryption", "ransomware_revil_regkey"], "why": "CAPE recognised ransomware file activity"},
+        {"points": 1, "group": "CAPE signature (broad)", "signatures": ["ransomware_file_modifications", "ransomware_extensions_generic", "ransomware_attribute_stripping"], "why": "CAPE saw many file changes; this signature also fires on other malware"}
+      ]
+    },
+    "InfoStealer": {
+      "needs": {"points": 4, "groups": 2},
+      "evidence": [
+        {"points": 2, "group": "browser passwords", "behaviours": ["Browser saved passwords accessed"], "signatures": ["infostealer_browser", "infostealer_browser_password", "infostealer_browser_dpapi"], "why": "Browser password stores were opened"},
+        {"points": 1, "group": "browser cookies", "behaviours": ["Browser cookies accessed"], "why": "Browser cookie stores were opened"},
+        {"points": 2, "group": "FTP clients", "behaviours": ["FTP client settings accessed"], "signatures": ["infostealer_ftp"], "why": "FTP client settings were searched"},
+        {"points": 2, "group": "mail clients", "behaviours": ["Mail client settings accessed"], "signatures": ["infostealer_mail"], "why": "Mail client settings were searched"},
+        {"points": 1, "group": "wallets", "behaviours": ["Cryptocurrency wallets accessed"], "signatures": ["infostealer_bitcoin"], "why": "Cryptocurrency wallets were searched"},
+        {"points": 1, "group": "messengers", "behaviours": ["Messenger data accessed"], "signatures": ["infostealer_im"], "why": "Chat program data was searched"},
+        {"points": 1, "group": "VPN clients", "behaviours": ["VPN client settings accessed"], "why": "VPN client settings were searched"},
+        {"points": 1, "group": "Windows credentials", "behaviours": ["Windows credential store accessed"], "why": "The Windows credential store was opened"},
+        {"points": 1, "group": "Wi-Fi", "behaviours": ["Wi-Fi profiles listed"], "why": "Saved Wi-Fi networks were listed"}
+      ]
+    },
+    "RAT": {
+      "needs": {"points": 4, "groups": 3},
+      "evidence": [
+        {"points": 2, "group": "keyboard", "behaviours": ["Keyboard hook", "Key state polling"], "signatures": ["infostealer_keylog"], "why": "Keystrokes were captured"},
+        {"points": 2, "group": "screen", "signatures": ["captures_screenshot", "uses_remote_desktop_session"], "why": "The screen was captured or a remote desktop session was used"},
+        {"points": 2, "group": "control channel", "behaviours": ["Connection on an uncommon port", "Dynamic DNS domain"], "signatures": ["network_dyndns"], "why": "A control server was reached on an uncommon port or through a dynamic DNS name"},
+        {"points": 1, "group": "web service channel", "behaviours": ["Web service contacted"], "why": "A public web service was used as a channel"},
+        {"points": 1, "group": "process listing", "behaviours": ["Process listing"], "signatures": ["enumerates_running_processes"], "why": "Running programs were listed"},
+        {"points": 1, "group": "commands", "behaviours": ["Command shell used", "PowerShell used"], "why": "Commands were run through a shell"},
+        {"points": 1, "group": "persistence", "behaviours": ["Startup registry entry", "Startup folder entry", "Scheduled task created"], "why": "It set itself to start again"},
+        {"points": 1, "group": "clipboard", "behaviours": ["Clipboard read"], "signatures": ["get_clipboard_data"], "why": "The clipboard was read"}
+      ]
+    },
+    "Worm/Botnet": {
+      "needs": {"points": 4, "groups": 2},
+      "evidence": [
+        {"points": 3, "group": "removable media", "behaviours": ["Autorun.inf written"], "signatures": ["spreading_autoruninf"], "why": "An autorun.inf file was written"},
+        {"points": 2, "group": "copies of itself", "behaviours": ["Repeated self-copy"], "why": "It copied itself to several places"},
+        {"points": 1, "group": "one copy of itself", "behaviours": ["Self-copy"], "why": "It copied itself"},
+        {"points": 2, "group": "scanning", "behaviours": ["Many destinations", "ICMP traffic"], "signatures": ["network_icmp"], "why": "Many addresses were contacted or pinged"},
+        {"points": 2, "group": "file infection", "signatures": ["virus"], "why": "CAPE saw an existing program file being modified"},
+        {"points": 2, "group": "botnet channel", "signatures": ["network_irc", "network_p2p", "bot_*"], "why": "CAPE recognised an IRC, peer-to-peer or bot channel"},
+        {"points": 1, "group": "service", "behaviours": ["Service installed"], "why": "It installed itself as a service"},
+        {"points": 1, "group": "disguise", "behaviours": ["Windows process name in an unusual folder"], "why": "It used a Windows program name in the wrong folder"}
+      ]
+    },
+    "Loader/Dropper": {
+      "needs": {"points": 4, "groups": 2},
+      "evidence": [
+        {"points": 2, "group": "drop and run", "behaviours": ["Drop and execute"], "signatures": ["dropper"], "why": "It wrote a program file and started it"},
+        {"points": 1, "group": "several stages", "behaviours": ["Drop and execute"], "times": 2, "why": "More than one program was dropped and started"},
+        {"points": 2, "group": "download", "behaviours": ["Executable download"], "signatures": ["network_downloader_exe", "internet_dropper", "powershell_download"], "why": "A program was downloaded"},
+        {"points": 1, "group": "installer", "findings": ["Self-extracting installer"], "why": "It is a self-extracting package that unpacks several programs"},
+        {"points": 1, "group": "check-in", "signatures": ["recon_beacon"], "why": "It reported the computer's details to a server"},
+        {"points": 1, "group": "defences", "behaviours": ["Security settings changed", "Security service stopped"], "signatures": ["disables_windows_defender*", "antiav_servicestop"], "why": "It weakened security software before starting the next stage"}
+      ]
+    },
+    "Trojan": {
+      "needs": {"points": 3, "groups": 2},
+      "evidence": [
+        {"points": 2, "group": "code injection", "behaviours": ["Process injection", "Process hollowing"], "signatures": ["injection_runpe", "injection_process_hollowing", "injection_inter_process", "injection_createremotethread"], "why": "It ran its code inside another program"},
+        {"points": 2, "group": "persistence", "behaviours": ["Startup registry entry", "Startup folder entry", "Scheduled task created", "Service installed", "Debugger set for another program"], "signatures": ["persistence_autorun", "persistence_autorun_tasks", "persistence_service", "persistence_ifeo"], "why": "It set itself to start again"},
+        {"points": 2, "group": "defences", "behaviours": ["Security settings changed", "Security service stopped", "Firewall settings changed", "User Account Control setting changed"], "signatures": ["disables_windows_defender*", "antiav_servicestop", "disables_uac", "disables_windowsupdate"], "why": "It weakened security settings"},
+        {"points": 1, "group": "disguise", "behaviours": ["Windows process name in an unusual folder"], "signatures": ["spoofs_procname"], "findings": ["System32 and SysWOW64", "DLL search-order"], "why": "It disguised its files"},
+        {"points": 1, "group": "trace removal", "behaviours": ["Own executable deleted", "Dropped file deleted"], "signatures": ["deletes_self", "deletes_executed_files"], "why": "It deleted its own files"},
+        {"points": 1, "group": "analysis checks", "behaviours": ["Thread hidden from debugger", "Remote debugger check"], "signatures": ["antivm_generic_*", "antidebug_ntsetinformationthread"], "why": "It checked for analysis tools"},
+        {"points": 1, "group": "network", "behaviours": ["Outbound connection"], "signatures": ["network_multiple_direct_ip_connections", "dead_connect"], "why": "It contacted the internet"},
+        {"points": 1, "group": "drop and run", "behaviours": ["Drop and execute"], "signatures": ["dropper"], "why": "It wrote a program file and started it"}
+      ]
+    }
+  },
+  "plain": {
+    "Ransomware": "This sample behaves like ransomware: it makes files unusable and asks for payment.",
+    "InfoStealer": "This sample behaves like an information stealer: it collects saved passwords and similar data.",
+    "RAT": "This sample behaves like a remote access trojan: it lets someone else watch or control the computer.",
+    "Worm/Botnet": "This sample behaves like a worm or bot: it copies itself and tries to reach other computers.",
+    "Loader/Dropper": "This sample behaves like a loader: its main job is to bring in and start other programs.",
+    "Trojan": "This sample shows malicious behaviour, but not enough of one kind to name a more specific type.",
+    "Benign": "No malicious behaviour was found in this trace. This does not prove that the file is safe.",
+    "Unknown": "The trace gives too little evidence to name a threat type."
+  }
+}

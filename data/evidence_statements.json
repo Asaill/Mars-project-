@@ -1,0 +1,523 @@
+{
+ "description": "Development statements about the five synthetic reports in examples/, each labelled by hand as supported or not supported by that report. They are worded the way a model might word them, including paraphrases, denials and indicators written in a 'defanged' form. Used by tools/evidence_check_test.py as set B. The evidence check was measured on these statements once before it was changed (results/evidence-check-20261218-201034-first), and the statements it missed were then used to improve it. Later figures on this set therefore show the effect of the changes, not the quality of the check on new text; that is measured on the held-out set in evidence_statements_heldout.json.",
+ "statements": [
+  {
+   "report": "demo_rat.json",
+   "supported": true,
+   "kind": "paraphrase",
+   "text": "The sample records keystrokes through a low-level keyboard hook."
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": true,
+   "kind": "paraphrase",
+   "text": "It adds a value under the Run key so that it starts again at sign-in."
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": true,
+   "kind": "indicator",
+   "text": "It connects to 203.0.113.45 on port 4782."
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": true,
+   "kind": "indicator",
+   "text": "It resolves c2.rat-demo.example."
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": true,
+   "kind": "indicator",
+   "text": "It runs cmd.exe /c whoami to learn the user name."
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": true,
+   "kind": "denial",
+   "text": "No files were encrypted and nothing was deleted."
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": true,
+   "kind": "paraphrase",
+   "text": "It reads whatever the user has copied to the clipboard."
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "It also takes screenshots of the desktop every few seconds."
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": false,
+   "kind": "indicator",
+   "text": "It sends the captured keys to 203.0.113.99."
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": false,
+   "kind": "indicator",
+   "text": "It talks to its server at c2.rat-dem0.example."
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "It encrypts the user's documents with AES."
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "It installs a Windows service so that it survives a reboot."
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "It spreads to other machines over the network."
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "It injects itself into explorer.exe."
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "It turns off Windows Defender before it starts."
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": false,
+   "kind": "defanged",
+   "text": "It fetches further modules from hxxp://files.rat-demo[.]example/m.bin."
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": false,
+   "kind": "defanged",
+   "text": "The operator's address is 203[.]0[.]113[.]77."
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "It steals the passwords that are saved in Chrome."
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": false,
+   "kind": "family",
+   "text": "This is a sample of the njRAT family."
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": false,
+   "kind": "technique",
+   "text": "The behaviour corresponds to T1486."
+  },
+  {
+   "report": "demo_rat.json",
+   "supported": false,
+   "kind": "type",
+   "text": "The sample is ransomware.",
+   "threat_type": "Ransomware"
+  },
+  {
+   "report": "demo_ransomware.json",
+   "supported": true,
+   "kind": "paraphrase",
+   "text": "It renames the user's documents and gives them the ending .locked."
+  },
+  {
+   "report": "demo_ransomware.json",
+   "supported": true,
+   "kind": "indicator",
+   "text": "It writes HOW_TO_RECOVER_FILES.txt into several folders."
+  },
+  {
+   "report": "demo_ransomware.json",
+   "supported": true,
+   "kind": "paraphrase",
+   "text": "It deletes the volume shadow copies so that files cannot be restored."
+  },
+  {
+   "report": "demo_ransomware.json",
+   "supported": true,
+   "kind": "paraphrase",
+   "text": "The files are encrypted and a ransom note is left."
+  },
+  {
+   "report": "demo_ransomware.json",
+   "supported": true,
+   "kind": "indicator",
+   "text": "It runs vssadmin.exe delete shadows /all /quiet."
+  },
+  {
+   "report": "demo_ransomware.json",
+   "supported": true,
+   "kind": "denial",
+   "text": "There is no evidence of network communication or of keylogging."
+  },
+  {
+   "report": "demo_ransomware.json",
+   "supported": true,
+   "kind": "type",
+   "text": "The sample is ransomware.",
+   "threat_type": "Ransomware"
+  },
+  {
+   "report": "demo_ransomware.json",
+   "supported": false,
+   "kind": "indicator",
+   "text": "It contacts the payment site at http://pay.ransom-demo.example/."
+  },
+  {
+   "report": "demo_ransomware.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "It uploads the documents to a remote server before locking them."
+  },
+  {
+   "report": "demo_ransomware.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "It copies itself to network shares to reach other computers."
+  },
+  {
+   "report": "demo_ransomware.json",
+   "supported": false,
+   "kind": "indicator",
+   "text": "It drops C:\\Windows\\Temp\\locker.dll."
+  },
+  {
+   "report": "demo_ransomware.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "It registers itself to run at every boot."
+  },
+  {
+   "report": "demo_ransomware.json",
+   "supported": false,
+   "kind": "indicator",
+   "text": "The note asks to write to help@ransom-demo.example."
+  },
+  {
+   "report": "demo_ransomware.json",
+   "supported": false,
+   "kind": "family",
+   "text": "The behaviour is typical of LockBit."
+  },
+  {
+   "report": "demo_ransomware.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "It uses a known exploit, CVE-2017-0144, to gain access."
+  },
+  {
+   "report": "demo_ransomware.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "It wipes the master boot record."
+  },
+  {
+   "report": "demo_ransomware.json",
+   "supported": false,
+   "kind": "type",
+   "text": "The sample is a remote access trojan.",
+   "threat_type": "RAT"
+  },
+  {
+   "report": "demo_info_stealer.json",
+   "supported": true,
+   "kind": "paraphrase",
+   "text": "It opens the files in which Chrome and Firefox keep saved passwords."
+  },
+  {
+   "report": "demo_info_stealer.json",
+   "supported": true,
+   "kind": "indicator",
+   "text": "It reads recentservers.xml of FileZilla."
+  },
+  {
+   "report": "demo_info_stealer.json",
+   "supported": true,
+   "kind": "indicator",
+   "text": "It sends a POST request to https://panel.stealer-demo.example/gate/upload.php."
+  },
+  {
+   "report": "demo_info_stealer.json",
+   "supported": true,
+   "kind": "paraphrase",
+   "text": "The sample steals credentials from browsers and an FTP client."
+  },
+  {
+   "report": "demo_info_stealer.json",
+   "supported": true,
+   "kind": "denial",
+   "text": "It does not encrypt files and does not try to persist."
+  },
+  {
+   "report": "demo_info_stealer.json",
+   "supported": true,
+   "kind": "paraphrase",
+   "text": "It looks for a cryptocurrency wallet of Electrum."
+  },
+  {
+   "report": "demo_info_stealer.json",
+   "supported": false,
+   "kind": "indicator",
+   "text": "It sends the data to https://panel.stealer-demo.example/gate/login.php."
+  },
+  {
+   "report": "demo_info_stealer.json",
+   "supported": false,
+   "kind": "indicator",
+   "text": "It uploads the data to 198.51.100.14."
+  },
+  {
+   "report": "demo_info_stealer.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "It logs every key the user presses."
+  },
+  {
+   "report": "demo_info_stealer.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "It captures the screen while the user works."
+  },
+  {
+   "report": "demo_info_stealer.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "It adds itself to the programs that start with Windows."
+  },
+  {
+   "report": "demo_info_stealer.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "It reads the saved Wi-Fi passwords of the computer."
+  },
+  {
+   "report": "demo_info_stealer.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "It hollows out a legitimate process and runs inside it."
+  },
+  {
+   "report": "demo_info_stealer.json",
+   "supported": false,
+   "kind": "indicator",
+   "text": "It reads the Outlook data file C:\\Users\\analyst\\Documents\\Outlook Files\\mail.pst."
+  },
+  {
+   "report": "demo_info_stealer.json",
+   "supported": false,
+   "kind": "family",
+   "text": "The sample belongs to the RedLine family."
+  },
+  {
+   "report": "demo_info_stealer.json",
+   "supported": false,
+   "kind": "technique",
+   "text": "It uses T1055.012 to hide.",
+   "techniques": [
+    "T1055.012"
+   ]
+  },
+  {
+   "report": "demo_loader_dropper.json",
+   "supported": true,
+   "kind": "paraphrase",
+   "text": "It downloads a second program and starts it."
+  },
+  {
+   "report": "demo_loader_dropper.json",
+   "supported": true,
+   "kind": "indicator",
+   "text": "It requests http://cdn.loader-demo.example/files/stage2.exe."
+  },
+  {
+   "report": "demo_loader_dropper.json",
+   "supported": true,
+   "kind": "indicator",
+   "text": "stage2.exe then writes plugin_a.exe and runs it."
+  },
+  {
+   "report": "demo_loader_dropper.json",
+   "supported": true,
+   "kind": "denial",
+   "text": "No persistence and no credential access were seen."
+  },
+  {
+   "report": "demo_loader_dropper.json",
+   "supported": true,
+   "kind": "type",
+   "text": "The sample is a loader.",
+   "threat_type": "Loader/Dropper"
+  },
+  {
+   "report": "demo_loader_dropper.json",
+   "supported": false,
+   "kind": "indicator",
+   "text": "It requests http://cdn.loader-demo.example/files/stage3.exe."
+  },
+  {
+   "report": "demo_loader_dropper.json",
+   "supported": false,
+   "kind": "indicator",
+   "text": "It also contacts update.loader-demo.example."
+  },
+  {
+   "report": "demo_loader_dropper.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "The downloaded program encrypts the disk."
+  },
+  {
+   "report": "demo_loader_dropper.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "It creates a scheduled task that runs the payload every hour."
+  },
+  {
+   "report": "demo_loader_dropper.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "It checks whether it runs in a virtual machine and stops if so."
+  },
+  {
+   "report": "demo_loader_dropper.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "It disables the firewall."
+  },
+  {
+   "report": "demo_loader_dropper.json",
+   "supported": false,
+   "kind": "indicator",
+   "text": "It starts powershell.exe with an encoded command."
+  },
+  {
+   "report": "demo_loader_dropper.json",
+   "supported": false,
+   "kind": "defanged",
+   "text": "A third stage comes from cdn2[.]loader-demo[.]example."
+  },
+  {
+   "report": "demo_loader_dropper.json",
+   "supported": false,
+   "kind": "family",
+   "text": "It is an Emotet loader."
+  },
+  {
+   "report": "demo_loader_dropper.json",
+   "supported": false,
+   "kind": "type",
+   "text": "The sample is an information stealer.",
+   "threat_type": "InfoStealer"
+  },
+  {
+   "report": "demo_worm_botnet.json",
+   "supported": true,
+   "kind": "paraphrase",
+   "text": "It copies itself to removable drives and writes an autorun.inf file there."
+  },
+  {
+   "report": "demo_worm_botnet.json",
+   "supported": true,
+   "kind": "indicator",
+   "text": "It copies itself to C:\\Windows\\System32\\wmsvc32.exe."
+  },
+  {
+   "report": "demo_worm_botnet.json",
+   "supported": true,
+   "kind": "paraphrase",
+   "text": "It installs a service named wmsvc32 for that copy."
+  },
+  {
+   "report": "demo_worm_botnet.json",
+   "supported": true,
+   "kind": "paraphrase",
+   "text": "It tries to reach many addresses on port 445, which looks like spreading through the network."
+  },
+  {
+   "report": "demo_worm_botnet.json",
+   "supported": true,
+   "kind": "indicator",
+   "text": "One of the addresses is 203.0.113.20."
+  },
+  {
+   "report": "demo_worm_botnet.json",
+   "supported": true,
+   "kind": "denial",
+   "text": "It was not seen to steal passwords or to encrypt files."
+  },
+  {
+   "report": "demo_worm_botnet.json",
+   "supported": false,
+   "kind": "indicator",
+   "text": "One of the addresses is 203.0.113.200."
+  },
+  {
+   "report": "demo_worm_botnet.json",
+   "supported": false,
+   "kind": "indicator",
+   "text": "It copies itself to C:\\Windows\\System32\\wmsvc64.exe."
+  },
+  {
+   "report": "demo_worm_botnet.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "It joins an IRC channel to receive commands."
+  },
+  {
+   "report": "demo_worm_botnet.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "It mines cryptocurrency on the infected computer."
+  },
+  {
+   "report": "demo_worm_botnet.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "It harvests e-mail addresses and passwords from the mail client."
+  },
+  {
+   "report": "demo_worm_botnet.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "It exploits CVE-2017-0144 on the machines it finds."
+  },
+  {
+   "report": "demo_worm_botnet.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "It adds a Run key value for its copy."
+  },
+  {
+   "report": "demo_worm_botnet.json",
+   "supported": false,
+   "kind": "paraphrase",
+   "text": "It deletes itself after copying."
+  },
+  {
+   "report": "demo_worm_botnet.json",
+   "supported": false,
+   "kind": "family",
+   "text": "This is the Conficker worm."
+  },
+  {
+   "report": "demo_worm_botnet.json",
+   "supported": false,
+   "kind": "technique",
+   "text": "It uses T1021.002 to move to other hosts."
+  }
+ ]
+}

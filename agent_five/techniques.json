@@ -1,0 +1,900 @@
+{
+  "description": "The ATT&CK techniques MARS can report and the evidence each one needs. Names and tactics are not stored here: they are read from attack_v20_1.json, the pinned copy of ATT&CK. 'behaviours' are the pattern names produced by Agent 2 (agent_two/behaviours.py and network.py). 'signatures' are CAPE signature names and 'yara' are CAPE YARA rule names; both accept * as a wildcard, and an exact name wins over a wildcard. A signature written as name[mark] counts only when the signature carries a mark of that kind.",
+  "attack_version": "20.1",
+  "cape_signatures": "CAPE community signatures, https://github.com/kevoreilly/community, commit 7b691cb45a122e8f724b43f56f33cf2dda9b0f99",
+  "older_cape_signatures": {
+    "names": [
+      "injection_inter_process",
+      "injection_process_hollowing"
+    ],
+    "why": "These two names are not in the pinned commit of the community signatures. They come from the older CAPE build that produced the WinMET reports, where they do occur, so they are kept."
+  },
+  "rule": "A technique is reported when it has at least one strong piece of evidence, or two weak pieces that come from different sources (a behaviour pattern, a CAPE signature, a YARA rule).",
+  "techniques": {
+    "T1059.001": {
+      "strong": {
+        "behaviours": [
+          "PowerShell used"
+        ],
+        "signatures": [
+          "powershell_*",
+          "windows_defender_powershell"
+        ]
+      },
+      "plain": "It ran PowerShell commands.",
+      "actions": [
+        "Read the recorded PowerShell command lines and decode any encoded parts.",
+        "Turn on PowerShell script block logging and review event 4104 on the affected host.",
+        "Set PowerShell to Constrained Language Mode for standard users.",
+        "Block PowerShell from starting on hosts that do not need it, with an application control policy."
+      ]
+    },
+    "T1059.003": {
+      "strong": {
+        "behaviours": [
+          "Command shell used"
+        ],
+        "signatures": [
+          "cmdline_*"
+        ]
+      },
+      "plain": "It ran commands through the Windows command prompt.",
+      "actions": [
+        "Read the recorded command lines to see what each one changed.",
+        "Turn on process creation logging with command lines (event 4688) and search other hosts for the same commands.",
+        "Alert when an unknown program starts cmd.exe with the /c option."
+      ]
+    },
+    "T1053.005": {
+      "strong": {
+        "behaviours": [
+          "Scheduled task created"
+        ],
+        "signatures": [
+          "uses_windows_utilities_to_create_scheduled_task",
+          "persistence_autorun_tasks",
+          "unbacked_scheduled_task_creation"
+        ]
+      },
+      "plain": "It created a scheduled task so that Windows starts it again later.",
+      "actions": [
+        "List the scheduled tasks (schtasks /query /fo LIST /v) and delete the task named in the evidence.",
+        "Delete the program file that the task starts.",
+        "Search other hosts for a task with the same name.",
+        "Alert on event 4698 (a scheduled task was created) for tasks created by programs in user folders."
+      ]
+    },
+    "T1547.001": {
+      "strong": {
+        "behaviours": [
+          "Startup registry entry",
+          "Startup folder entry"
+        ],
+        "signatures": [
+          "persistence_autorun[regkey]",
+          "persistence_bootexecute",
+          "persistence_safeboot"
+        ]
+      },
+      "weak": {
+        "signatures": [
+          "persistence_autorun"
+        ]
+      },
+      "plain": "It added itself to the programs that Windows starts at sign-in.",
+      "actions": [
+        "Delete the registry value or startup-folder file named in the evidence.",
+        "Delete the program file that the entry points to.",
+        "Check the Run and RunOnce keys of every user profile on the host with Autoruns.",
+        "Search other hosts for the same value name or file path."
+      ]
+    },
+    "T1543.003": {
+      "strong": {
+        "behaviours": [
+          "Service installed"
+        ],
+        "signatures": [
+          "persistence_service",
+          "persistence_autorun[service_path]",
+          "install_kernel_driver_service",
+          "byod_driver_service_install"
+        ]
+      },
+      "plain": "It installed itself as a Windows service, which starts with the computer and runs with high privileges.",
+      "actions": [
+        "Stop and delete the service named in the evidence (sc stop, then sc delete).",
+        "Delete the program file that the service starts.",
+        "Review event 7045 (a service was installed) on the host and search other hosts for the same service name.",
+        "Limit who may create services to administrators."
+      ]
+    },
+    "T1546.012": {
+      "strong": {
+        "behaviours": [
+          "Debugger set for another program"
+        ],
+        "signatures": [
+          "persistence_ifeo",
+          "persistence_silent_process_exit"
+        ]
+      },
+      "plain": "It changed a Windows setting so that starting another program starts the malware instead.",
+      "actions": [
+        "Delete the Debugger value under the Image File Execution Options key named in the evidence.",
+        "Check the other entries under Image File Execution Options for a Debugger or GlobalFlag value.",
+        "Alert on writes to Image File Execution Options by programs other than installers."
+      ]
+    },
+    "T1055": {
+      "strong": {
+        "behaviours": [
+          "Process injection",
+          "Process hollowing"
+        ],
+        "signatures": [
+          "injection_inter_process",
+          "injection_createremotethread",
+          "injection_write_exe_process",
+          "injection_write_process",
+          "injection_runpe",
+          "injection_process_hollowing",
+          "injection_explorer",
+          "apc_injection",
+          "section_mapping_injection",
+          "resumethread_remote_process",
+          "injection_network_traffic"
+        ]
+      },
+      "weak": {
+        "signatures": [
+          "injection_rwx",
+          "injection_module_stomping_probing",
+          "reads_memory_remote_process"
+        ]
+      },
+      "plain": "It placed its own code inside another running program, so that the code runs under that program's name.",
+      "actions": [
+        "Treat the program that received the code as compromised: end it and collect a memory image first if possible.",
+        "Scan the memory of the host with an endpoint detection tool, because the injected code may not exist as a file.",
+        "Turn on the attack surface reduction rules that block code injection.",
+        "Search other hosts for the same pair of programs (the one that writes and the one that receives)."
+      ],
+      "not_used": {
+        "signatures": [],
+        "why": "CAPE's injection_rwx reports writable and executable memory inside the sample's own process (unpacking), which is not injection into another process; it counts only as weak evidence."
+      }
+    },
+    "T1055.012": {
+      "strong": {
+        "behaviours": [
+          "Process hollowing"
+        ],
+        "signatures": [
+          "injection_process_hollowing",
+          "injection_runpe"
+        ]
+      },
+      "plain": "It started a program in a paused state, replaced that program's code in memory with its own and let it continue.",
+      "actions": [
+        "End the hollowed program named in the evidence and do not trust its file name or signature.",
+        "Collect a memory image of the hollowed program to recover the real payload.",
+        "Alert when a program is started suspended and its memory is written before it runs.",
+        "Search other hosts for the same program started by an unusual parent."
+      ]
+    },
+    "T1548.002": {
+      "strong": {
+        "behaviours": [
+          "User Account Control setting changed"
+        ],
+        "signatures": [
+          "uac_bypass_*",
+          "disables_uac",
+          "modify_uac_prompt"
+        ]
+      },
+      "plain": "It weakened or went around User Account Control to gain administrator rights without a prompt.",
+      "actions": [
+        "Restore the User Account Control values (EnableLUA = 1, ConsentPromptBehaviorAdmin = 5) and restart the host.",
+        "Set User Account Control to 'Always notify'.",
+        "Remove local administrator rights from the accounts that do not need them.",
+        "Review what was started with high privileges after the change."
+      ]
+    },
+    "T1070.004": {
+      "strong": {
+        "behaviours": [
+          "Own executable deleted",
+          "Dropped file deleted",
+          "Delayed self-deletion command"
+        ],
+        "signatures": [
+          "deletes_self",
+          "deletes_executed_files"
+        ]
+      },
+      "weak": {
+        "behaviours": [
+          "Files deleted"
+        ],
+        "signatures": [
+          "anomalous_deletefile"
+        ]
+      },
+      "plain": "It deleted its own files after running, to leave fewer traces.",
+      "actions": [
+        "Keep the copy of the sample held by the sandbox, because the file on the host is gone.",
+        "Recover the deleted files from the disk image or from volume shadow copies if the investigation needs them.",
+        "Use the process and file creation logs, not the file system, to rebuild what ran.",
+        "Alert on programs that delete their own image."
+      ]
+    },
+    "T1622": {
+      "strong": {
+        "behaviours": [
+          "Thread hidden from debugger",
+          "Remote debugger check"
+        ],
+        "signatures": [
+          "antidebug_ntsetinformationthread",
+          "antidebug_checkremotedebuggerpresent",
+          "antidebug_debugactiveprocess",
+          "antidebug_outputdebugstring",
+          "antidebug_windows",
+          "antidebug_devices"
+        ]
+      },
+      "weak": {
+        "behaviours": [
+          "Debugger presence check"
+        ],
+        "signatures": [
+          "antidebug_addvectoredexceptionhandler",
+          "antidebug_ntcreatethreadex",
+          "antidebug_gettickcount"
+        ]
+      },
+      "plain": "It checked whether an analyst's debugger was watching it.",
+      "actions": [
+        "Expect the sample to behave differently under a debugger; analyse it again with a tool that hides the debugger.",
+        "Compare this run with a second run to see whether behaviour was held back.",
+        "Do not treat a quiet run as proof that the file is harmless."
+      ],
+      "not_used": {
+        "signatures": [
+          "antidebug_setunhandledexceptionfilter",
+          "antidebug_guardpages"
+        ],
+        "why": "Both fire on the start-up code of ordinary compiled and .NET programs, so they say nothing about the sample."
+      }
+    },
+    "T1497": {
+      "strong": {
+        "signatures": [
+          "antivm_*",
+          "antisandbox_*"
+        ]
+      },
+      "weak": {
+        "signatures": [
+          "antisandbox_sleep",
+          "antisandbox_foregroundwindows",
+          "suspicious_ping_use",
+          "antivm_checks_available_memory",
+          "antivm_display",
+          "antivm_recentdocs"
+        ]
+      },
+      "plain": "It looked for signs of a virtual machine or sandbox, or waited, so that automated analysis would see less.",
+      "actions": [
+        "Run the sample again in a sandbox that hides virtual machine traces and skips long waits.",
+        "Give the next run more time, because behaviour may start only after the wait.",
+        "Do not treat a quiet run as proof that the file is harmless."
+      ],
+      "not_used": {
+        "signatures": [
+          "antivm_network_adapters",
+          "stealth_timeout"
+        ],
+        "why": "Reading the network adapters and the clock is normal for any program that uses the network."
+      }
+    },
+    "T1027.002": {
+      "strong": {
+        "signatures": [
+          "packer_*"
+        ],
+        "yara": [
+          "INDICATOR_EXE_Packed_*",
+          "UPX",
+          "EnigmaStub",
+          "ConfuserEx",
+          "Themida",
+          "VMProtect"
+        ]
+      },
+      "plain": "Its program file is packed, which hides the real code from scanners until it runs.",
+      "actions": [
+        "Use the unpacked payloads that the sandbox extracted from memory for further analysis and for signatures.",
+        "Write detection rules on the unpacked code, not on the packed file.",
+        "Block or quarantine packed executables that arrive by e-mail or download from unknown senders."
+      ]
+    },
+    "T1036.005": {
+      "strong": {
+        "behaviours": [
+          "Windows process name in an unusual folder"
+        ],
+        "signatures": [
+          "spoofs_procname",
+          "masquerade_process_name",
+          "stealth_system_procname"
+        ]
+      },
+      "plain": "It used the name of a normal Windows program, but ran from a folder where that program does not belong.",
+      "actions": [
+        "End the process named in the evidence and delete its file; check the full path, not only the name.",
+        "Alert on Windows system program names that run from outside System32 and SysWOW64.",
+        "Search other hosts for the same path."
+      ]
+    },
+    "T1564.001": {
+      "strong": {
+        "behaviours": [
+          "File hidden"
+        ],
+        "signatures": [
+          "stealth_file",
+          "stealth_hiddenreg",
+          "stealth_hidden_extension"
+        ]
+      },
+      "plain": "It marked its files as hidden so that they do not show up in Explorer.",
+      "actions": [
+        "List hidden and system files in the folders named in the evidence (dir /a) and remove the malware's files.",
+        "Restore the Explorer settings that show hidden files and file extensions.",
+        "Search other hosts for the same hidden file names."
+      ]
+    },
+    "T1112": {
+      "strong": {
+        "behaviours": [
+          "System settings changed"
+        ],
+        "signatures": [
+          "disables_folder_options",
+          "disables_run_command",
+          "disables_context_menus",
+          "disables_cpl_disable",
+          "disables_startmenu_search",
+          "disables_power_options",
+          "persistence_rdp_registry"
+        ]
+      },
+      "weak": {
+        "signatures": [
+          "modify_proxy"
+        ]
+      },
+      "plain": "It changed Windows settings in the registry.",
+      "actions": [
+        "Set the registry values named in the evidence back to their defaults.",
+        "Compare the affected keys with a clean host of the same build.",
+        "Alert on changes to policy and Internet settings keys made by programs in user folders."
+      ],
+      "not_used": {
+        "signatures": [],
+        "why": "CAPE's modify_proxy also fires on the ZoneMap values that the Windows web library writes for every program; it counts only as weak evidence."
+      }
+    },
+    "T1222.001": {
+      "strong": {
+        "behaviours": [
+          "File permissions changed"
+        ]
+      },
+      "plain": "It changed file permissions, usually so that its files cannot be removed or read.",
+      "actions": [
+        "Reset the permissions of the files named in the evidence (icacls <path> /reset) before removing them.",
+        "Take ownership as an administrator if the reset is refused.",
+        "Alert on cacls, icacls and takeown started by programs in user folders."
+      ]
+    },
+    "T1685": {
+      "strong": {
+        "behaviours": [
+          "Security settings changed",
+          "Security service stopped"
+        ],
+        "signatures": [
+          "disables_windows_defender*",
+          "windows_defender_powershell",
+          "antiav_servicestop",
+          "antiav_srp",
+          "disables_security",
+          "disables_smartscreen",
+          "disables_windowsupdate",
+          "disables_notificationcenter",
+          "antisandbox_unhook",
+          "unbacked_ntdll_unhooking"
+        ]
+      },
+      "plain": "It switched off or weakened security software such as Windows Defender or Windows Update.",
+      "actions": [
+        "Remove the policy values and exclusions named in the evidence and switch real-time protection back on.",
+        "Start the stopped security services again and check that they stay running.",
+        "Turn on tamper protection so that these settings cannot be changed by a program.",
+        "Run a full scan after protection is restored, because the host was unprotected for a time."
+      ]
+    },
+    "T1686": {
+      "strong": {
+        "behaviours": [
+          "Firewall settings changed"
+        ],
+        "signatures": [
+          "disables_winfirewall",
+          "bypass_firewall"
+        ]
+      },
+      "plain": "It changed the Windows firewall, for example to allow its own connections.",
+      "actions": [
+        "List the firewall rules (netsh advfirewall firewall show rule name=all) and delete the rule the sample added.",
+        "Switch the firewall back on for all profiles.",
+        "Manage firewall rules by group policy so that local changes are overwritten."
+      ]
+    },
+    "T1555.003": {
+      "strong": {
+        "behaviours": [
+          "Browser saved passwords accessed"
+        ],
+        "signatures": [
+          "infostealer_browser",
+          "infostealer_browser_password",
+          "infostealer_browser_dpapi",
+          "browser_credential_theft_headless"
+        ]
+      },
+      "plain": "It opened the files where web browsers keep saved passwords.",
+      "actions": [
+        "Change every password that was saved in a browser on this host, starting with e-mail and banking.",
+        "Sign out all sessions of those accounts and turn on multi-factor authentication.",
+        "Clear the saved passwords in the browsers and move users to a password manager.",
+        "Watch the affected accounts for sign-ins from new places."
+      ]
+    },
+    "T1539": {
+      "strong": {
+        "behaviours": [
+          "Browser cookies accessed"
+        ]
+      },
+      "weak": {
+        "signatures": [
+          "infostealer_cookies"
+        ]
+      },
+      "plain": "It opened the browser's cookie store, which can let an attacker reuse signed-in sessions.",
+      "actions": [
+        "Sign out all web sessions of the users of this host, so that stolen cookies stop working.",
+        "Change the passwords of the accounts that were signed in.",
+        "Clear the browser cookies on the host."
+      ],
+      "not_used": {
+        "signatures": [],
+        "why": "CAPE's infostealer_cookies also fires when a program merely uses the Windows web library, which opens the INetCookies folder; it counts only as weak evidence."
+      }
+    },
+    "T1552.001": {
+      "strong": {
+        "behaviours": [
+          "FTP client settings accessed",
+          "Mail client settings accessed",
+          "VPN client settings accessed",
+          "Messenger data accessed"
+        ],
+        "signatures": [
+          "infostealer_ftp",
+          "infostealer_mail",
+          "infostealer_im"
+        ]
+      },
+      "plain": "It searched for the settings files of FTP, e-mail, VPN or chat programs, which often hold passwords.",
+      "actions": [
+        "Change the passwords stored in the programs named in the evidence (FTP, e-mail, VPN, chat).",
+        "Revoke the session tokens of the chat programs.",
+        "Review the server logs of those services for sign-ins after the infection time.",
+        "Stop saving passwords in these programs where a password manager can be used."
+      ]
+    },
+    "T1555.004": {
+      "strong": {
+        "behaviours": [
+          "Windows credential store accessed"
+        ]
+      },
+      "plain": "It looked into the Windows credential store, where Windows keeps saved sign-in data.",
+      "actions": [
+        "Remove the saved entries in Credential Manager and change the passwords they held.",
+        "Change the password of the Windows account that was signed in.",
+        "Review sign-ins with those accounts after the infection time."
+      ]
+    },
+    "T1056.001": {
+      "strong": {
+        "behaviours": [
+          "Keyboard hook",
+          "Key state polling"
+        ],
+        "signatures": [
+          "infostealer_keylog"
+        ]
+      },
+      "plain": "It recorded what is typed on the keyboard.",
+      "actions": [
+        "Change, from a clean computer, every password typed on this host since the infection.",
+        "Look for the log file where the keystrokes were stored and keep it as evidence.",
+        "Rebuild the host before it is used for sign-ins again."
+      ]
+    },
+    "T1005": {
+      "strong": {
+        "behaviours": [
+          "Cryptocurrency wallets accessed"
+        ],
+        "signatures": [
+          "infostealer_bitcoin"
+        ]
+      },
+      "plain": "It looked for cryptocurrency wallet files on the computer.",
+      "actions": [
+        "Move the funds of any wallet on this host to a new wallet created on a clean device.",
+        "Treat the wallet's seed phrase and keys as stolen.",
+        "Check the wallet's transaction history for transfers the owner did not make."
+      ]
+    },
+    "T1113": {
+      "strong": {
+        "signatures": [
+          "captures_screenshot"
+        ]
+      },
+      "plain": "It took pictures of the screen.",
+      "actions": [
+        "Assume that whatever was on the screen during the infection was seen by the attacker.",
+        "Change passwords and reissue documents that were displayed.",
+        "Look for image files the sample wrote and keep them as evidence."
+      ]
+    },
+    "T1115": {
+      "strong": {
+        "behaviours": [
+          "Clipboard read"
+        ],
+        "signatures": [
+          "get_clipboard_data"
+        ]
+      },
+      "plain": "It read the clipboard, which holds whatever the user copied last.",
+      "actions": [
+        "Change passwords that were copied and pasted on this host during the infection.",
+        "Check payments made by copying a wallet or account number, because the number may have been replaced.",
+        "Rebuild the host before it is used for payments again."
+      ]
+    },
+    "T1057": {
+      "strong": {
+        "behaviours": [
+          "Process listing"
+        ],
+        "signatures": [
+          "enumerates_running_processes",
+          "process_interest",
+          "process_needed"
+        ]
+      },
+      "plain": "It listed the programs that were running on the computer.",
+      "actions": [
+        "Read the evidence for the process names the sample looked for; they show what it wanted to avoid or attack.",
+        "Check whether the programs it looked for were stopped or injected into afterwards.",
+        "Alert on unknown programs that walk the whole process list."
+      ]
+    },
+    "T1082": {
+      "strong": {
+        "behaviours": [
+          "System information commands"
+        ],
+        "signatures": [
+          "recon_fingerprint",
+          "recon_systeminfo",
+          "recon_beacon",
+          "antivm_generic_bios",
+          "antivm_generic_cpu",
+          "antivm_generic_system",
+          "antivm_generic_disk*"
+        ]
+      },
+      "weak": {
+        "signatures": [
+          "encrypt_pcinfo"
+        ]
+      },
+      "plain": "It collected details about the computer, such as its name, user and hardware.",
+      "actions": [
+        "Assume the attacker knows the computer name, user name and Windows version of this host.",
+        "Check what was sent out after the collection (see the network evidence).",
+        "Search other hosts for the same collection commands."
+      ]
+    },
+    "T1518.001": {
+      "strong": {
+        "signatures": [
+          "antiav_detectfile",
+          "antiav_detectreg",
+          "antiav_*_libs",
+          "antisandbox_sboxie_*",
+          "antisandbox_sunbelt_libs"
+        ]
+      },
+      "plain": "It checked which antivirus products are installed.",
+      "actions": [
+        "Check that the security product on the host is still running and up to date.",
+        "Compare the list of products the sample looked for with the one installed, to judge whether it was prepared for it.",
+        "Run a full scan with a second scanner."
+      ]
+    },
+    "T1016": {
+      "strong": {
+        "behaviours": [
+          "External IP lookup"
+        ],
+        "signatures": [
+          "recon_checkip"
+        ]
+      },
+      "plain": "It asked an internet service for the public IP address of the computer.",
+      "actions": [
+        "Assume the attacker knows the public address and rough location of this network.",
+        "Alert on IP lookup services contacted by programs other than browsers.",
+        "Review the connections made right after the lookup."
+      ]
+    },
+    "T1016.002": {
+      "strong": {
+        "behaviours": [
+          "Wi-Fi profiles listed"
+        ]
+      },
+      "plain": "It listed the Wi-Fi networks that are saved on the computer.",
+      "actions": [
+        "Change the passwords of the Wi-Fi networks saved on this host.",
+        "Remove saved Wi-Fi profiles that are no longer needed.",
+        "Alert on 'netsh wlan show profile' started by programs other than administrators' tools."
+      ]
+    },
+    "T1071.001": {
+      "strong": {
+        "behaviours": [
+          "HTTP request"
+        ],
+        "signatures": [
+          "http_request",
+          "network_http",
+          "network_cnc_http",
+          "network_http_post"
+        ]
+      },
+      "plain": "It talked to a server over HTTP or HTTPS, the protocols of normal web traffic.",
+      "actions": [
+        "Block the requested addresses at the web proxy and the firewall.",
+        "Search the proxy logs for other hosts that requested the same addresses.",
+        "Keep the full request (address, path and method) as an indicator for detection rules."
+      ]
+    },
+    "T1571": {
+      "strong": {
+        "behaviours": [
+          "Connection on an uncommon port"
+        ]
+      },
+      "plain": "It connected to a server on a port that normal services do not use.",
+      "actions": [
+        "Block the address and port named in the evidence at the firewall.",
+        "Allow outgoing connections from workstations only on the ports the organisation needs.",
+        "Search the firewall logs for other hosts that used the same address and port."
+      ]
+    },
+    "T1568": {
+      "strong": {
+        "behaviours": [
+          "Dynamic DNS domain"
+        ],
+        "signatures": [
+          "network_dyndns",
+          "network_dga",
+          "network_dga_fraunhofer"
+        ]
+      },
+      "plain": "It looked up a dynamic DNS name, which lets an attacker move the control server to a new address at any time.",
+      "actions": [
+        "Block the domain named in the evidence at the DNS resolver, not only the address it points to today.",
+        "Consider blocking the whole dynamic DNS provider if the organisation has no use for it.",
+        "Search the DNS logs for other hosts that looked up the same name."
+      ]
+    },
+    "T1102": {
+      "strong": {
+        "behaviours": [
+          "Web service contacted"
+        ],
+        "signatures": [
+          "network_cnc_https_telegram",
+          "network_cnc_https_pastesite",
+          "network_cnc_https_socialmedia",
+          "network_cnc_https_tempstorage",
+          "network_cnc_https_urlshortener",
+          "network_dns_paste_site",
+          "network_dns_url_shortener",
+          "network_dns_temp_file_storage",
+          "downloads_from_filehosting"
+        ]
+      },
+      "plain": "It used a public web service (such as Telegram, Discord or a paste site) to receive commands or send data.",
+      "actions": [
+        "Report the bot token, webhook or paste address in the evidence to the service so that it is taken down.",
+        "Block the service on hosts that do not need it, since the address itself cannot be blocked without blocking the service.",
+        "Search the proxy logs for other hosts that contacted the same service outside a browser."
+      ]
+    },
+    "T1105": {
+      "strong": {
+        "behaviours": [
+          "Executable download"
+        ],
+        "signatures": [
+          "network_downloader_exe",
+          "powershell_download",
+          "js_download_execute",
+          "internet_dropper"
+        ]
+      },
+      "plain": "It downloaded another program from the internet.",
+      "actions": [
+        "Block the download address at the web proxy.",
+        "Find the downloaded file on the host by its path in the evidence, record its hash and delete it.",
+        "Analyse the downloaded file as a separate sample.",
+        "Search other hosts for the same file hash."
+      ]
+    },
+    "T1095": {
+      "strong": {
+        "behaviours": [
+          "ICMP traffic"
+        ],
+        "signatures": [
+          "network_icmp"
+        ]
+      },
+      "plain": "It sent ICMP (ping) packets to other addresses, which worms use to find computers to attack.",
+      "actions": [
+        "Isolate the host so that it cannot scan the network.",
+        "Block outgoing ICMP from workstations to the internet.",
+        "Check the hosts that answered the scan for the same infection."
+      ]
+    },
+    "T1041": {
+      "strong": {
+        "signatures": [
+          "recon_beacon"
+        ]
+      },
+      "plain": "It sent information about the computer to its control server.",
+      "actions": [
+        "Read the beacon in the evidence to see exactly which details were sent.",
+        "Block the destination and search the proxy logs for the same request from other hosts.",
+        "Treat the data on this host as exposed when judging the impact."
+      ]
+    },
+    "T1091": {
+      "strong": {
+        "behaviours": [
+          "Autorun.inf written"
+        ],
+        "signatures": [
+          "spreading_autoruninf"
+        ]
+      },
+      "plain": "It wrote an autorun.inf file, which makes it spread through USB drives and shared folders.",
+      "actions": [
+        "Scan every removable drive that was plugged into this host and delete autorun.inf and the file it points to.",
+        "Switch AutoRun off for all drive types by group policy.",
+        "Check the other computers those drives were used on."
+      ]
+    },
+    "T1486": {
+      "strong": {
+        "behaviours": [
+          "Mass file rename",
+          "Ransom note dropped"
+        ],
+        "signatures": [
+          "ransomware_extensions_known",
+          "ransomware_message",
+          "mass_ransom_note_drop",
+          "ransomware_files",
+          "mass_data_encryption",
+          "ransomware_extension_hijack",
+          "ransomware_iocp_asynchronous_encryption",
+          "ransomware_revil_regkey"
+        ]
+      },
+      "weak": {
+        "signatures": [
+          "ransomware_file_modifications",
+          "ransomware_attribute_stripping",
+          "ransomware_extensions_generic",
+          "generates_crypto_key"
+        ]
+      },
+      "plain": "It encrypted or renamed many files, which makes them unusable until they are restored.",
+      "actions": [
+        "Disconnect the host from the network at once, including shared drives and cloud sync.",
+        "Do not delete the encrypted files or the ransom note; they are needed to identify the family and a possible decryptor.",
+        "Restore the files from backups that were offline at the time of the infection.",
+        "Check file servers and other hosts for files with the same new extension."
+      ]
+    },
+    "T1490": {
+      "strong": {
+        "behaviours": [
+          "Recovery features disabled",
+          "Backup service stopped"
+        ],
+        "signatures": [
+          "deletes_shadow_copies",
+          "disables_system_restore",
+          "disables_backups",
+          "deletes_system_state_backup",
+          "disables_restore_default_state"
+        ]
+      },
+      "plain": "It deleted backups or switched off Windows recovery features, so that files cannot be restored on the computer itself.",
+      "actions": [
+        "Check which volume shadow copies and backups still exist before anything else is changed.",
+        "Restore from backups stored off the host.",
+        "Switch System Restore and the backup services back on after the host is clean.",
+        "Alert on vssadmin, wbadmin and bcdedit started by programs other than administrators' tools."
+      ]
+    },
+    "T1489": {
+      "strong": {
+        "behaviours": [
+          "Service stopped"
+        ]
+      },
+      "plain": "It stopped Windows services.",
+      "actions": [
+        "Start the stopped services again and check that they stay running.",
+        "Find out why the service was stopped; ransomware stops database and backup services so that their files can be encrypted.",
+        "Alert on services stopped by programs in user folders."
+      ]
+    }
+  },
+  "tactic_order": [
+    "Impact",
+    "Exfiltration",
+    "Command and Control",
+    "Credential Access",
+    "Collection",
+    "Lateral Movement",
+    "Defense Impairment",
+    "Persistence",
+    "Privilege Escalation",
+    "Stealth",
+    "Execution",
+    "Discovery"
+  ]
+}

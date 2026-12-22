@@ -1,0 +1,5760 @@
+{
+"source": "CAPE community signatures, https://github.com/kevoreilly/community",
+"commit": "7b691cb45a122e8f724b43f56f33cf2dda9b0f99",
+"note": "Name, declared ATT&CK ids (ttps) and description of every signature in that commit. Used to check that the signature names in techniques.json and threat_rules.json exist, and to compare CAPE's own ATT&CK ids with the MARS mapping (docs/technique_mapping.md).",
+"signatures": {
+"Evade_Execute_Via_DeviceCredentialDeployment": {
+"ttps": [
+"T1218"
+],
+"description": "Attempts to hide Windows Command Console Window via DeviceCredentialDeployment"
+},
+"Evade_Execution_Via_ASPNet_Compiler": {
+"ttps": [
+"T1218.004"
+],
+"description": "Attempts to execute C# code via ASPNET Compiler"
+},
+"Evade_Execution_Via_Filter_Manager_Control": {
+"ttps": [
+"T1562.001"
+],
+"description": "Attempts to unload a security driver via Filter Manager Control"
+},
+"Evade_Execution_Via_Intel_GFXDownloadWrapper": {
+"ttps": [
+"T1218"
+],
+"description": "Attempts to load a DLL or download remote file using legitimate application shipped by Intel"
+},
+"Execute_Binary_Via_OpenSSH": {
+"ttps": [
+"T1218"
+],
+"description": "Attempts to execute a binary through a Windows OpenSSH Client"
+},
+"Execute_Binary_Via_PesterPSModule": {
+"ttps": [
+"T1218"
+],
+"description": "Attempts to execute a binary through a legitimate PowerShell Module (Pester)"
+},
+"Execute_Binary_Via_ScriptRunner": {
+"ttps": [
+"T1218"
+],
+"description": "Attempts to execute malicious binaries via ScriptRunner"
+},
+"Execute_Binary_Via_VisualStudioLiveShare": {
+"ttps": [
+"T1218"
+],
+"description": "Attempts to execute a binary through Visual Studio Live Share"
+},
+"Execute_Msiexec_Via_Explorer": {
+"ttps": [
+"T1218"
+],
+"description": "Attempts to execute malicious Msiexec installer via Explorer in quite mode"
+},
+"Indirect_Command_Execution_Via_ConsoleWindowHost": {
+"ttps": [
+"T1218"
+],
+"description": "Abuses conhost.exe to execute an arbitrary executable"
+},
+"Perform_Malicious_Activities_Via_Headless_Browser": {
+"ttps": [
+"T1105"
+],
+"description": "Attempts to execute/download malicious files via web browsers"
+},
+"Potential_Lateral_Movement_Via_SMBEXEC": {
+"ttps": [
+"T1059"
+],
+"description": "Attempts to execute a service via Windows Command Shell which may indicate lateral movement attempt"
+},
+"Register_DLL_Via_CertOC": {
+"ttps": [
+"T1218"
+],
+"description": "Attempts to load suspicious DLL via CertOC"
+},
+"Register_DLL_Via_MSIEXEC": {
+"ttps": [
+"T1059"
+],
+"description": "Attempts to load suspicious DLL via Msiexec"
+},
+"Register_DLL_Via_Odbcconf": {
+"ttps": [
+"T1218"
+],
+"description": "Attempts to load suspicious DLL via Odbcconf"
+},
+"Scriptlet_Proxy_Execution_Via_Pubprn": {
+"ttps": [
+"T1059"
+],
+"description": "Attempts to execute malicious processes via trusted PubPrn script"
+},
+"Suspicious_Execution_Via_MicrosoftExchangeTransportAgent": {
+"ttps": [
+"T1505.002"
+],
+"description": ""
+},
+"Suspicious_Scheduled_Task_Creation_Via_Masqueraded_XML_File": {
+"ttps": [
+"T1053.005"
+],
+"description": "Attempts to schedule tasks using an XML files that doesn't have .xml extensions"
+},
+"access_auto_logons_via_registry": {
+"ttps": [
+"T1552",
+"T1552.001"
+],
+"description": "Attempts to access AutoLogons credentials via registry value query"
+},
+"access_boot_key_via_registry": {
+"ttps": [
+"T1003.002",
+"T1003.004"
+],
+"description": ""
+},
+"access_windows_passwords_vault": {
+"ttps": [
+"T1059"
+],
+"description": "Attempts to access Vault passwords via PowerShell"
+},
+"accesses_ai_agent_config": {
+"ttps": [
+"T1005"
+],
+"description": "Accesses local AI-agent, MCP, or LLM-provider config or credential artefacts"
+},
+"accesses_local_llm_assets": {
+"ttps": [
+"T1005"
+],
+"description": "Accesses local LLM model files or Hugging Face model-cache artefacts"
+},
+"accesses_mailslot": {
+"ttps": [
+"T1082"
+],
+"description": "Performs a Mailslot ping, possibly used to get Domain Controller information"
+},
+"accesses_netlogon_regkey": {
+"ttps": [
+"T1012",
+"T1082"
+],
+"description": "Accesses the NetLogon registry key, potentially used for discovery or tampering"
+},
+"accesses_office_username": {
+"ttps": [],
+"description": "Accesses the UserInfo registry key, potentially used for discovery"
+},
+"accesses_public_folder": {
+"ttps": [
+"T1548",
+"T1078",
+"T1036"
+],
+"description": "A file was accessed within the Public folder."
+},
+"accesses_recyclebin": {
+"ttps": [
+"T1074"
+],
+"description": "Manipulates data from or to the Recycle Bin"
+},
+"accesses_sysvol": {
+"ttps": [
+"T1081"
+],
+"description": "Accesses or reads files from the SYSVOL folder, possibly to dump passwords"
+},
+"add_windows_defender_exclusions": {
+"ttps": [
+"T1562.001"
+],
+"description": "Attempts to add Windows Defender Exclusions for specific file types by extension"
+},
+"adds_admin_user": {
+"ttps": [
+"T1136"
+],
+"description": "Adds a new user to the Administrators group"
+},
+"adds_user": {
+"ttps": [
+"T1136"
+],
+"description": "Adds a new user to the system"
+},
+"adfind_domain_enumeration": {
+"ttps": [
+"T1482"
+],
+"description": "Uses Adfind tool for domain enumeration"
+},
+"allaple_mutexes": {
+"ttps": [],
+"description": "Creates known Allaple worm mutexes"
+},
+"allocated_memory_protection_noaccess": {
+"ttps": [
+"T1027",
+"T1055"
+],
+"description": "Allocated memory and changed its protection to PAGE_NOACCESS, may be used to hide payloads from memory scanners or to trigger an access violation for exception-driven execution"
+},
+"alphacrypt_behavior": {
+"ttps": [
+"T1486"
+],
+"description": "Exhibits behavior characteristic of Alphacrypt/Teslacrypt ransomware"
+},
+"alters_windows_utility": {
+"ttps": [
+"T1036"
+],
+"description": "Attempts to move, copy or rename a command line or scripting utility likely for evasion"
+},
+"amsi_bypass_via_com_registry": {
+"ttps": [
+"T1562"
+],
+"description": "Attempts to disable the Microsoft Antimalware Scan Interface via registry"
+},
+"amsi_enumeration": {
+"ttps": [
+"T1518",
+"T1562"
+],
+"description": "Enumerated Anti-Malware Scan Interface (AMSI) providers, a potential precursor to AMSI bypass or EDR unhooking"
+},
+"andromeda_behavior": {
+"ttps": [
+"T1082"
+],
+"description": "Exhibits behavior characteristic of Andromeda/Gamarue malware"
+},
+"andromut_mutexes": {
+"ttps": [],
+"description": "Creates known Andromut mutexes"
+},
+"angler_js": {
+"ttps": [
+"T1064"
+],
+"description": "Executes obfuscated JavaScript indicative of Angler Exploit Kit"
+},
+"anomalous_deletefile": {
+"ttps": [
+"T1485"
+],
+"description": "Anomalous file deletion behavior detected (10+)"
+},
+"antianalysis_detectfile": {
+"ttps": [
+"T1063"
+],
+"description": "Attempts to identify installed analysis tools by a known file location"
+},
+"antianalysis_detectreg": {
+"ttps": [
+"T1063"
+],
+"description": "Attempts to identify installed analysis tools by registry key"
+},
+"antianalysis_tls_section": {
+"ttps": [
+"T1055"
+],
+"description": "Contains .tls (Thread Local Storage) section"
+},
+"antiav_360_libs": {
+"ttps": [
+"T1063"
+],
+"description": "Detects Qihoo 360 Antivirus through the presence of a library"
+},
+"antiav_ahnlab_libs": {
+"ttps": [
+"T1063"
+],
+"description": "Detects AhnLab Antivirus through the presence of a library"
+},
+"antiav_apioverride_libs": {
+"ttps": [
+"T1063"
+],
+"description": "Detects APIOverride through the presence of a library"
+},
+"antiav_avast_libs": {
+"ttps": [
+"T1063"
+],
+"description": "Detects Avast Antivirus through the presence of a library"
+},
+"antiav_bitdefender_libs": {
+"ttps": [
+"T1063"
+],
+"description": "Detects Bitdefender Antivirus through the presence of a library"
+},
+"antiav_bullguard_libs": {
+"ttps": [
+"T1063"
+],
+"description": "Detects BullGuard Antivirus through the presence of a library"
+},
+"antiav_detectfile": {
+"ttps": [
+"T1063"
+],
+"description": "Attempts to identify installed AV products by installation directory"
+},
+"antiav_detectreg": {
+"ttps": [
+"T1063"
+],
+"description": "Attempts to identify installed AV products by registry key"
+},
+"antiav_emsisoft_libs": {
+"ttps": [
+"T1063"
+],
+"description": "Detects Emsisoft Antivirus through the presence of a library"
+},
+"antiav_nthookengine_libs": {
+"ttps": [
+"T1063"
+],
+"description": "Detects NtHookEngine through the presence of a library"
+},
+"antiav_qurb_libs": {
+"ttps": [
+"T1063"
+],
+"description": "Detects Qurb Antivirus through the presence of a library"
+},
+"antiav_servicestop": {
+"ttps": [
+"T1031",
+"T1089"
+],
+"description": "Attempts to stop active services"
+},
+"antiav_srp": {
+"ttps": [
+"T1089"
+],
+"description": "Modifies Software Restriction Policies likely to cripple AV"
+},
+"antiav_whitespace": {
+"ttps": [
+"T1027"
+],
+"description": "Additional whitespace added to commands to avoid string detection"
+},
+"antidebug_addvectoredexceptionhandler": {
+"ttps": [
+"T1106"
+],
+"description": "AddVectoredExceptionHandler detected (possible anti-debug)"
+},
+"antidebug_checkremotedebuggerpresent": {
+"ttps": [
+"T1106"
+],
+"description": "CheckRemoteDebuggerPresent detected (possible anti-debug)"
+},
+"antidebug_debugactiveprocess": {
+"ttps": [
+"T1106"
+],
+"description": "DebugActiveProcess detected (possible anti-debug)"
+},
+"antidebug_devices": {
+"ttps": [
+"T1057",
+"T1083"
+],
+"description": "Checks for the presence of known devices from debuggers and forensic tools"
+},
+"antidebug_gettickcount": {
+"ttps": [
+"T1497"
+],
+"description": "GetTickCount detected (possible anti-debug)"
+},
+"antidebug_guardpages": {
+"ttps": [
+"T1106"
+],
+"description": "Guard pages use detected - possible anti-debugging."
+},
+"antidebug_ntcreatethreadex": {
+"ttps": [
+"T1106"
+],
+"description": "NtCreateThreadEx: newly created thread hidden from debugger"
+},
+"antidebug_ntsetinformationthread": {
+"ttps": [
+"T1106"
+],
+"description": "NtSetInformationThread: attempt to hide thread from debugger"
+},
+"antidebug_outputdebugstring": {
+"ttps": [
+"T1106"
+],
+"description": "OutputDebugString detected (possible anti-debug)"
+},
+"antidebug_setunhandledexceptionfilter": {
+"ttps": [
+"T1106"
+],
+"description": "SetUnhandledExceptionFilter detected (possible anti-debug)"
+},
+"antidebug_windows": {
+"ttps": [
+"T1010",
+"T1057"
+],
+"description": "Checks for the presence of known windows from debuggers and forensic tools"
+},
+"antiemu_windefend": {
+"ttps": [
+"T1057",
+"T1083",
+"T1497",
+"T1518"
+],
+"description": "Detects the presence of Windows Defender AV emulator via files"
+},
+"antiemu_wine_func": {
+"ttps": [
+"T1063"
+],
+"description": "Detects the presence of Wine emulator via function name"
+},
+"antiemu_wine_reg": {
+"ttps": [
+"T1012",
+"T1057",
+"T1518"
+],
+"description": "Detects the presence of Wine emulator via registry key"
+},
+"antisandbox_check_userdomain": {
+"ttps": [
+"T1082",
+"T1497"
+],
+"description": "Checks userdomain environment variable using VBE environ function"
+},
+"antisandbox_cuckoo": {
+"ttps": [],
+"description": "Employs AntiCuckoo detection techniques"
+},
+"antisandbox_cuckoo_files": {
+"ttps": [
+"T1057",
+"T1083",
+"T1497"
+],
+"description": "Attempts to detect Cuckoo Sandbox through the presence of a file"
+},
+"antisandbox_cuckoocrash": {
+"ttps": [],
+"description": "Crashed cuckoomon during analysis.  Report this error to the Github repo."
+},
+"antisandbox_foregroundwindows": {
+"ttps": [],
+"description": ""
+},
+"antisandbox_fortinet_files": {
+"ttps": [
+"T1057",
+"T1083",
+"T1497"
+],
+"description": "Attempts to detect Fortinet Sandbox through the presence of a file"
+},
+"antisandbox_joe_anubis_files": {
+"ttps": [
+"T1057",
+"T1083",
+"T1497"
+],
+"description": "Detects Joe or Anubis Sandboxes through the presence of a file"
+},
+"antisandbox_mouse_hook": {
+"ttps": [
+"T1056",
+"T1497"
+],
+"description": "Installs an hook procedure to monitor for mouse events"
+},
+"antisandbox_restart": {
+"ttps": [
+"T1106",
+"T1529"
+],
+"description": "Attempts to restart the guest VM"
+},
+"antisandbox_sboxie_libs": {
+"ttps": [
+"T1063"
+],
+"description": "Detects Sandboxie through the presence of a library"
+},
+"antisandbox_sboxie_mutex": {
+"ttps": [
+"T1063"
+],
+"description": "Detects Sandboxie using a known mutex"
+},
+"antisandbox_sboxie_objects": {
+"ttps": [
+"T1063"
+],
+"description": "The sample enumerated a known Sandboxie device object."
+},
+"antisandbox_script_timer": {
+"ttps": [
+"T1497"
+],
+"description": "Detected script timer window indicative of sleep style evasion"
+},
+"antisandbox_sleep": {
+"ttps": [],
+"description": "A process attempted to delay the analysis task."
+},
+"antisandbox_sunbelt_files": {
+"ttps": [
+"T1057",
+"T1083",
+"T1497"
+],
+"description": "Detects Sunbelt Sandbox through the presence of a file"
+},
+"antisandbox_sunbelt_libs": {
+"ttps": [
+"T1063"
+],
+"description": "Detects SunBelt Sandbox through the presence of a library"
+},
+"antisandbox_suspend": {
+"ttps": [
+"T1057",
+"T1083",
+"T1106"
+],
+"description": "Tries to suspend Cuckoo threads to prevent logging of malicious activity"
+},
+"antisandbox_system_parameters_info": {
+"ttps": [
+"T1497.001",
+"T1082"
+],
+"description": "Queries or modifies system parameters associated with user presence detection or sandbox evasion"
+},
+"antisandbox_threattrack_files": {
+"ttps": [
+"T1057",
+"T1083",
+"T1497"
+],
+"description": "Attempts to detect ThreatTrack/GFI/CW Sandbox through the presence of a file"
+},
+"antisandbox_unhook": {
+"ttps": [
+"T1089"
+],
+"description": "Tries to unhook or modify Windows functions monitored by CAPE"
+},
+"antisandbox_windows_activation": {
+"ttps": [
+"T1082",
+"T1497"
+],
+"description": ""
+},
+"antivirus_clamav": {
+"ttps": [],
+"description": "Clamav Hits in Target/Dropped/SuriExtracted"
+},
+"antivirus_virustotal": {
+"ttps": [],
+"description": " has been identified by one Antivirus on VirusTotal as malicious"
+},
+"antivm_bochs_keys": {
+"ttps": [
+"T1012",
+"T1057"
+],
+"description": "Detects Bochs through the presence of a registry key"
+},
+"antivm_checks_available_memory": {
+"ttps": [
+"T1082"
+],
+"description": "Checks available memory"
+},
+"antivm_directory_objects": {
+"ttps": [
+"T1083"
+],
+"description": "Enumerates directory objects, possibly probing for Virtual Machine objects."
+},
+"antivm_display": {
+"ttps": [
+"T1082"
+],
+"description": ""
+},
+"antivm_generic_bios": {
+"ttps": [
+"T1012",
+"T1057",
+"T1082",
+"T1497"
+],
+"description": "Checks the version of Bios, possibly for anti-virtualization"
+},
+"antivm_generic_cpu": {
+"ttps": [
+"T1012",
+"T1057",
+"T1082",
+"T1497"
+],
+"description": "Checks the CPU name from registry, possibly for anti-virtualization"
+},
+"antivm_generic_disk": {
+"ttps": [
+"T1082",
+"T1106",
+"T1497"
+],
+"description": "Queries information on disks, possibly for anti-virtualization"
+},
+"antivm_generic_disk_setupapi": {
+"ttps": [
+"T1082",
+"T1497"
+],
+"description": "Queries information on disks for anti-virtualization via Device Information APIs"
+},
+"antivm_generic_diskreg": {
+"ttps": [
+"T1012",
+"T1057",
+"T1082",
+"T1497"
+],
+"description": "Checks the presence of disk drives in the registry, possibly for anti-virtualization"
+},
+"antivm_generic_scsi": {
+"ttps": [
+"T1012",
+"T1057",
+"T1082",
+"T1497"
+],
+"description": "Detects virtualization software with SCSI Disk Identifier trick"
+},
+"antivm_generic_services": {
+"ttps": [
+"T1007",
+"T1012",
+"T1497"
+],
+"description": "Enumerates services, possibly for anti-virtualization"
+},
+"antivm_generic_system": {
+"ttps": [
+"T1012",
+"T1057",
+"T1082",
+"T1497"
+],
+"description": "Checks the system manufacturer, likely for anti-virtualization"
+},
+"antivm_hyperv_keys": {
+"ttps": [
+"T1012",
+"T1057",
+"T1082",
+"T1497"
+],
+"description": "Detects Hyper-V through the presence of a registry key"
+},
+"antivm_network_adapters": {
+"ttps": [],
+"description": "Checks adapter addresses which can be used to detect virtual network interfaces"
+},
+"antivm_parallels_keys": {
+"ttps": [
+"T1012",
+"T1057",
+"T1082",
+"T1497"
+],
+"description": "Detects Parallels through the presence of a registry key"
+},
+"antivm_recentdocs": {
+"ttps": [
+"T1012"
+],
+"description": "Queries the RecentDocs registry key."
+},
+"antivm_vbox_devices": {
+"ttps": [
+"T1012",
+"T1057",
+"T1083",
+"T1497"
+],
+"description": "Detects VirtualBox through the presence of a device"
+},
+"antivm_vbox_files": {
+"ttps": [
+"T1057",
+"T1083",
+"T1497"
+],
+"description": "Detects VirtualBox through the presence of a file"
+},
+"antivm_vbox_keys": {
+"ttps": [
+"T1012",
+"T1057",
+"T1497"
+],
+"description": "Detects VirtualBox through the presence of a registry key"
+},
+"antivm_vbox_libs": {
+"ttps": [
+"T1057",
+"T1083",
+"T1497"
+],
+"description": "Detects VirtualBox through the presence of a library"
+},
+"antivm_vbox_provname": {
+"ttps": [
+"T1016",
+"T1497"
+],
+"description": "Detects VirtualBox using WNetGetProviderName trick"
+},
+"antivm_vbox_window": {
+"ttps": [
+"T1010",
+"T1497"
+],
+"description": "Detects VirtualBox through the presence of a window"
+},
+"antivm_vmware_devices": {
+"ttps": [
+"T1083",
+"T1497"
+],
+"description": "Detects VMware through the presence of a device"
+},
+"antivm_vmware_events": {
+"ttps": [
+"T1083",
+"T1106",
+"T1497"
+],
+"description": "Detects VMware through Opening/Creating VMware specific events"
+},
+"antivm_vmware_files": {
+"ttps": [
+"T1057",
+"T1083",
+"T1497"
+],
+"description": "Detects VMware through the presence of a file"
+},
+"antivm_vmware_keys": {
+"ttps": [
+"T1012",
+"T1057",
+"T1497"
+],
+"description": "Detects VMware through the presence of a registry key"
+},
+"antivm_vmware_libs": {
+"ttps": [
+"T1083"
+],
+"description": "Detects VMware through the presence of a library"
+},
+"antivm_vmware_mutexes": {
+"ttps": [
+"T1057",
+"T1497"
+],
+"description": "Attempts to detect VMware using known mutexes"
+},
+"antivm_vpc_files": {
+"ttps": [
+"T1083",
+"T1497"
+],
+"description": "Detects Virtual PC through the presence of a file"
+},
+"antivm_vpc_keys": {
+"ttps": [
+"T1012",
+"T1057",
+"T1497"
+],
+"description": "Detects Virtual PC through the presence of a registry key"
+},
+"antivm_vpc_mutex": {
+"ttps": [
+"T1057",
+"T1497"
+],
+"description": "Detects Virtual PC using a known mutex"
+},
+"antivm_wmi": {
+"ttps": [
+"T1497",
+"T1082",
+"T1047"
+],
+"description": "Executes WMI queries that can be used for anti-virtualization"
+},
+"antivm_xen_keys": {
+"ttps": [
+"T1012",
+"T1057",
+"T1497"
+],
+"description": "Detects Xen through the presence of a registry key"
+},
+"apc_injection": {
+"ttps": [
+"T1055",
+"T1055.004"
+],
+"description": "Queues an Asynchronous Procedure Call (APC) to a thread, indicative of injection"
+},
+"api_spamming": {
+"ttps": [
+"T1497"
+],
+"description": "Attempts to repeatedly call a single API many times in order to delay analysis time"
+},
+"api_uuidfromstringa": {
+"ttps": [],
+"description": "Potential malicious use of UuidFromStringA"
+},
+"apocalypse_stealer_file_behavior": {
+"ttps": [
+"T1503"
+],
+"description": "Apocalypse infostealer file modification behavior detected"
+},
+"arkei_files": {
+"ttps": [],
+"description": "Creates Arkei infostealer directories and/or files"
+},
+"asyncrat_mutex": {
+"ttps": [
+"T1219"
+],
+"description": "Creates known AsyncRat mutex"
+},
+"azorult_mutexes": {
+"ttps": [],
+"description": "Creates Azorult infostealer mutexes"
+},
+"bad_certs": {
+"ttps": [
+"T1036"
+],
+"description": "The executable used a known stolen/malicious Authenticode signature"
+},
+"bad_ssl_certs": {
+"ttps": [
+"T1587",
+"T1587.003"
+],
+"description": "A known bad/malicious SSL cert was accessed"
+},
+"banker_cridex": {
+"ttps": [],
+"description": "Cridex banking trojan"
+},
+"banker_prinimalka": {
+"ttps": [],
+"description": "Detected Prinimalka banking trojan"
+},
+"banker_spyeye_mutexes": {
+"ttps": [],
+"description": "Creates known SpyEye mutexes"
+},
+"banker_zeus_mutex": {
+"ttps": [],
+"description": "Creates Zeus (Banking Trojan) mutexes"
+},
+"banker_zeus_p2p": {
+"ttps": [],
+"description": "Zeus P2P (Banking Trojan)"
+},
+"banker_zeus_url": {
+"ttps": [
+"T1071"
+],
+"description": "Contacts C&C server HTTP check-in (Banking Trojan)"
+},
+"bcdedit_command": {
+"ttps": [
+"T1059"
+],
+"description": "Modifies boot configuration settings"
+},
+"betabot_behavior": {
+"ttps": [
+"T1071"
+],
+"description": "Exhibits behavior characteristics of BetaBot / Neurevt malware"
+},
+"binary_yara": {
+"ttps": [],
+"description": "Binary file triggered YARA rule"
+},
+"bitcoin_opencl": {
+"ttps": [],
+"description": "Installs OpenCL library, probably to mine Bitcoins"
+},
+"blacknet_mutexes": {
+"ttps": [],
+"description": "BlackNET RAT mutex detected"
+},
+"blackrat_apis": {
+"ttps": [
+"T1219"
+],
+"description": "Exhibits behavior characteristics of BlackRemote/BlackRAT RAT"
+},
+"blackrat_mutexes": {
+"ttps": [
+"T1219"
+],
+"description": "Creates BlackRemote/BlackRAT RAT mutexes"
+},
+"blackrat_network_activity": {
+"ttps": [
+"T1219"
+],
+"description": "Establishes BlackRemote/BlackRAT RAT network activity"
+},
+"blackrat_registry_keys": {
+"ttps": [
+"T1112",
+"T1219"
+],
+"description": "Creates or accesses BlackRemote/BlackRAT RAT registry keys"
+},
+"bootkit": {
+"ttps": [
+"T1067"
+],
+"description": "Likely installs a bootkit via raw harddisk modifications"
+},
+"bot_athenahttp": {
+"ttps": [
+"T1071"
+],
+"description": "Recognized to be an Athena HTTP bot"
+},
+"bot_dirtjumper": {
+"ttps": [
+"T1071"
+],
+"description": "Recognized to be a DirtJumper bot"
+},
+"bot_drive": {
+"ttps": [
+"T1071"
+],
+"description": "Recognized to be a Drive bot"
+},
+"bot_drive2": {
+"ttps": [
+"T1071"
+],
+"description": "Recognized to be a Drive2 bot"
+},
+"bot_kraken_mutexes": {
+"ttps": [],
+"description": "Creates known Kraken mutexes"
+},
+"bot_madness": {
+"ttps": [
+"T1071"
+],
+"description": "Recognized to be an Madness bot"
+},
+"bot_russkill": {
+"ttps": [],
+"description": "Creates known Ruskill mutexes"
+},
+"browser_addon": {
+"ttps": [
+"T1112",
+"T1176"
+],
+"description": "Installs a browser addon or extension"
+},
+"browser_credential_theft_headless": {
+"ttps": [
+"T1555.003",
+"T1185"
+],
+"description": ""
+},
+"browser_helper_object": {
+"ttps": [
+"T1112",
+"T1176"
+],
+"description": "Attempts to create or modify a Browser Helper Object"
+},
+"browser_local_tls_interception": {
+"ttps": [
+"T1112",
+"T1557"
+],
+"description": "Installs a trusted root certificate and configures a browser or system proxy"
+},
+"browser_needed": {
+"ttps": [
+"T1010"
+],
+"description": "Repeatedly searches for a not-found browser, may want to run with startbrowser=1 option"
+},
+"browser_scanbox": {
+"ttps": [
+"T1056",
+"T1082",
+"T1119"
+],
+"description": "Scanbox Activity in Browser"
+},
+"browser_security": {
+"ttps": [
+"T1089",
+"T1112"
+],
+"description": "Attempts to modify browser security settings"
+},
+"browser_startpage": {
+"ttps": [
+"T1112"
+],
+"description": "Attempts to modify Internet Explorer's start page"
+},
+"byod_driver_service_install": {
+"ttps": [
+"T1543.003",
+"T1068"
+],
+"description": "Sample-attributed kernel-mode driver service install — possible BYOD setup"
+},
+"byod_loldrivers_match": {
+"ttps": [
+"T1068",
+"T1014",
+"T1562.001"
+],
+"description": "Sample loaded a known vulnerable or malicious driver from the LOLDrivers catalog"
+},
+"byod_novel_driver": {
+"ttps": [
+"T1068",
+"T1014"
+],
+"description": "Sample loaded an unsigned/non-system driver — possible novel BYOD"
+},
+"byod_post_load_exploitation": {
+"ttps": [
+"T1562",
+"T1562.001",
+"T1562.004",
+"T1068"
+],
+"description": "Driver load was followed by termination of EDR/AV/sandbox tooling"
+},
+"bypass_chromium_protection": {
+"ttps": [],
+"description": "Attempts to bypass Chromium's cookie data protection"
+},
+"bypass_firewall": {
+"ttps": [
+"T1031"
+],
+"description": "Operates on local firewall's policies and settings"
+},
+"cape_extracted_content": {
+"ttps": [
+"T1185"
+],
+"description": "CAPE detected injection into a browser process, likely for Man-In-Browser (MITB) infostealing"
+},
+"cape_shellcode_confirmed": {
+"ttps": [
+"T1055",
+"T1620"
+],
+"description": "CAPE extracted payload statically confirmed as shellcode"
+},
+"cape_shellcode_encoder": {
+"ttps": [
+"T1027"
+],
+"description": "CAPE extracted shellcode containing a known encoder"
+},
+"cape_shellcode_evasive_technique": {
+"ttps": [
+"T1106"
+],
+"description": "CAPE extracted shellcode that uses evasion techniques"
+},
+"cape_shellcode_framework": {
+"ttps": [
+"T1620"
+],
+"description": "CAPE extracted shellcode produced by a known framework"
+},
+"cape_shellcode_likely": {
+"ttps": [],
+"description": "CAPE extracted a payload with possible shellcode traits (unconfirmed)"
+},
+"cape_shellcode_network_iocs": {
+"ttps": [
+"T1071"
+],
+"description": "CAPE extracted shellcode carries network indicators"
+},
+"cape_shellcode_pe_loader": {
+"ttps": [
+"T1620"
+],
+"description": "CAPE extracted shellcode that maps or carries a PE image"
+},
+"captures_screenshot": {
+"ttps": [
+"T1113"
+],
+"description": "Captures screenshot data to disk or memory"
+},
+"carberp_mutex": {
+"ttps": [],
+"description": "Attempts to create a known Carberp/Rovnix mutex."
+},
+"cerber_behavior": {
+"ttps": [],
+"description": "Exhibits behavior characteristic of Cerber ransomware"
+},
+"changes_trust_center_settings": {
+"ttps": [],
+"description": "Makes changes to the Microsoft Office Trust Center, potentially enabling all macros to run."
+},
+"checks_uac_status": {
+"ttps": [
+"T1548"
+],
+"description": "Checks if UAC (User Access Control) is enabled"
+},
+"chimera_behavior": {
+"ttps": [],
+"description": "Exhibits behavior characteristic of Chimera ransomware"
+},
+"chromium_browser_extension_directory": {
+"ttps": [
+"T1176"
+],
+"description": "Loads Chromium browser extension from directory"
+},
+"clears_logs": {
+"ttps": [
+"T1485",
+"T1070"
+],
+"description": "Clears Windows events or logs"
+},
+"clickfraud_cookies": {
+"ttps": [],
+"description": "Overrides system cookie policy, indicative of click fraud"
+},
+"clickfraud_volume": {
+"ttps": [],
+"description": "Attempts to disable browser navigation sounds, indicative of click fraud"
+},
+"cmdline_forfiles_wildcard": {
+"ttps": [
+"T1059"
+],
+"description": "Possible use of forfiles utility with wildcard to potentially launch a utility"
+},
+"cmdline_http_link": {
+"ttps": [
+"T1059",
+"T1071"
+],
+"description": "A HTTP/S link was seen in a script or command line"
+},
+"cmdline_long_string": {
+"ttps": [
+"T1059"
+],
+"description": "A script or command line contains a long continuous string indicative of obfuscation"
+},
+"cmdline_obfuscation": {
+"ttps": [
+"T1027",
+"T1059"
+],
+"description": "Appears to use command line obfuscation"
+},
+"cmdline_process_discovery": {
+"ttps": [
+"T1057"
+],
+"description": "Uses Windows utilities to enumerate running processes"
+},
+"cmdline_reversed_http_link": {
+"ttps": [
+"T1059",
+"T1071",
+"T1132"
+],
+"description": "A reversed HTTP/S link was seen in a script or command line"
+},
+"cmdline_switches": {
+"ttps": [
+"T1059"
+],
+"description": "Executed a command line with /V argument which modifies variable behaviour and whitespace allowing for increased obfuscation options"
+},
+"cmdline_terminate": {
+"ttps": [
+"T1059"
+],
+"description": "Executed a command line with /C or /R argument to terminate command shell on completion which can be used to hide execution"
+},
+"cng_large_decryption": {
+"ttps": [
+"T1027",
+"T1140"
+],
+"description": "Uses Windows Cryptography APIs (CNG/CryptoAPI) to decrypt a large chunk of data, may be used to decrypt a secondary payload or shellcode into memory"
+},
+"codelux_behavior": {
+"ttps": [],
+"description": "Exhibits behavior characteristic of CodeLux Keylogger"
+},
+"com_spawned_process": {
+"ttps": [
+"T1559.001",
+"T1218.005"
+],
+"description": ""
+},
+"comsvcs_credentialdump": {
+"ttps": [
+"T1003"
+],
+"description": "Dumps process memory using comsvcs (likely credential dump of LSASS process)"
+},
+"contains_pe_overlay": {
+"ttps": [],
+"description": "The PE file contains an overlay"
+},
+"copies_self": {
+"ttps": [],
+"description": "Creates a copy of itself"
+},
+"crat_mutexes": {
+"ttps": [],
+"description": "CRAT RAT mutex detected"
+},
+"create_suspicious_lnk_files": {
+"ttps": [
+"T1204.001",
+"T1204.002"
+],
+"description": "Attempts to create suspicious LNK files"
+},
+"creates_exe": {
+"ttps": [],
+"description": "Creates a Windows executable on the filesystem"
+},
+"creates_largekey": {
+"ttps": [
+"T1112"
+],
+"description": "Creates or sets a registry key to a long series of bytes, possibly to store a binary or malware config"
+},
+"creates_nullvalue": {
+"ttps": [
+"T1054"
+],
+"description": "Creates a registry key or value with NUL characters to avoid detection with regedit"
+},
+"creates_suspended_process": {
+"ttps": [
+"T1055"
+],
+"description": "Creates a process in a suspended state, likely for injection"
+},
+"createtoolhelp32snapshot_module_enumeration": {
+"ttps": [
+"T1057"
+],
+"description": "Enumerates the modules from a process (may be used to locate base addresses in process injection)"
+},
+"credential_access_via_windows_credential_history": {
+"ttps": [
+"T1555"
+],
+"description": "Attempts to access Users Windows Credential History File that is used by Microsoft's DPAPI"
+},
+"credential_access_windows_hello_ngc": {
+"ttps": [
+"T1555"
+],
+"description": "Accesses Windows Hello NGC container data and invokes DPAPI decryption"
+},
+"credwiz_credentialaccess": {
+"ttps": [
+"T1555"
+],
+"description": "Exports credentials using CredWiz"
+},
+"critical_process": {
+"ttps": [],
+"description": "A process was set to shut the system down when terminated"
+},
+"cryptbot_files": {
+"ttps": [],
+"description": "CryptBot file artifacts detected"
+},
+"cryptbot_network": {
+"ttps": [],
+"description": "CryptBot network artifacts detected"
+},
+"cryptomining_stratum_command": {
+"ttps": [
+"T1496"
+],
+"description": "A cryptomining command was executed"
+},
+"cryptomix_mutexes": {
+"ttps": [
+"T1486"
+],
+"description": "Creates known CryptoMix ransomware mutexes"
+},
+"cryptopool_domains": {
+"ttps": [
+"T1496"
+],
+"description": "Connects to crypto currency mining pool"
+},
+"cryptowall_behavior": {
+"ttps": [
+"T1486"
+],
+"description": "Exhibits behavior characteristic of Cryptowall ransomware"
+},
+"cve_2014_6332": {
+"ttps": [
+"T1203"
+],
+"description": "Executes obfuscated JavaScript Indicative of CVE 2014-6332 Exploit"
+},
+"cve_2015_2419_js": {
+"ttps": [
+"T1203",
+"T1499"
+],
+"description": "Executes obfuscated JavaScript containing CVE-2015-2419 Internet Explorer Jscript9 JSON.stringify double free memory corruption attempt"
+},
+"cve_2016-0189": {
+"ttps": [
+"T1203",
+"T1499"
+],
+"description": "Executes obfuscated JavaScript indicative of CVE 2016-0189 Exploit"
+},
+"cve_2016_7200": {
+"ttps": [
+"T1203",
+"T1499"
+],
+"description": "Executes obfuscated JavaScript Indicative of CVE 2016-7200 Microsoft Edge Exploit"
+},
+"cypherit_mutexes": {
+"ttps": [
+"T1045"
+],
+"description": "Creates known CypherIT/Frenchy Shellcode mutexes"
+},
+"darkcomet_regkeys": {
+"ttps": [],
+"description": "Interacts with known DarkComet registry keys"
+},
+"datop_loader": {
+"ttps": [],
+"description": "Exhibits indicators of DatopLoader, loader often used by Qakbot."
+},
+"dcrat_behavior": {
+"ttps": [
+"T1219"
+],
+"description": "Exhibits behavior characteristics of DCRat RAT"
+},
+"dcrat_files": {
+"ttps": [
+"T1219"
+],
+"description": "Creates DCRat RAT directories and/or files"
+},
+"dcrat_mutexes": {
+"ttps": [
+"T1219"
+],
+"description": "Creates DCRat RAT mutexes"
+},
+"dead_connect": {
+"ttps": [],
+"description": "Attempts to connect to a dead IP:Port ({0} unique times)"
+},
+"dead_link": {
+"ttps": [],
+"description": "Attempts to execute a binary from a dead or sinkholed URL"
+},
+"debugs_self": {
+"ttps": [],
+"description": "Debugs itself to thwart analysis"
+},
+"decompress_exe": {
+"ttps": [
+"T1027",
+"T1027.002",
+"T1620"
+],
+"description": "Decompresses an executable in memory, may be indicative of a packer or manual loader"
+},
+"decoy_document": {
+"ttps": [],
+"description": "A potential decoy document was displayed to the user"
+},
+"decoy_image": {
+"ttps": [],
+"description": "Executable displays a decoy image"
+},
+"deepfreeze_mutex": {
+"ttps": [],
+"description": "Checks for a known DeepFreeze Frozen State Mutex"
+},
+"deletes_consolehost_history": {
+"ttps": [
+"T1070.003"
+],
+"description": "Deletes PowerShell Console History to conceal the action undertaken during an intrusion"
+},
+"deletes_executed_files": {
+"ttps": [
+"T1070"
+],
+"description": "Deletes executed files from disk"
+},
+"deletes_files": {
+"ttps": [
+"T1107"
+],
+"description": "Deletes files from disk"
+},
+"deletes_self": {
+"ttps": [
+"T1107"
+],
+"description": "Deletes its original binary from disk"
+},
+"deletes_shadow_copies": {
+"ttps": [
+"T1490"
+],
+"description": "Attempts to delete or modify volume shadow copies"
+},
+"deletes_system_state_backup": {
+"ttps": [
+"T1490"
+],
+"description": "Attempts to delete system state backup"
+},
+"dep_bypass": {
+"ttps": [
+"T1089"
+],
+"description": "DEP was bypassed by marking part of the heap executable"
+},
+"dep_disable": {
+"ttps": [
+"T1089"
+],
+"description": "A process disabled DEP at runtime"
+},
+"detect_virtualization_via_recent_files": {
+"ttps": [
+"T1497",
+"T1083"
+],
+"description": "Detects virtualization via checking the last access time of recent files"
+},
+"dharma_mutexes": {
+"ttps": [
+"T1486"
+],
+"description": "Creates a known Dharma/Crysis ransomware variant mutex"
+},
+"direct_hdd_access": {
+"ttps": [
+"T1067"
+],
+"description": "Attempted to write to a harddisk volume"
+},
+"direct_syscall_evasion": {
+"ttps": [
+"T1055",
+"T1106"
+],
+"description": "Executes direct syscalls to evade EDR and user-land API hooks"
+},
+"disable_driver_via_blocklist": {
+"ttps": [
+"T1112"
+],
+"description": "Attempt to disable a driver Microsoft policy that prevents a blacklist of known vulnerable drivers"
+},
+"disable_driver_via_hvcidisallowedimages": {
+"ttps": [
+"T1112"
+],
+"description": "Attempt to disable a driver via HVCIDisallowedImages"
+},
+"disable_hypervisor_protected_code_integrity": {
+"ttps": [
+"T1112"
+],
+"description": "Attempt to disable Hypervisor-protected Code Integrity to load unsigned drivers"
+},
+"disables_app_launch": {
+"ttps": [
+"T1089"
+],
+"description": "Modifies system policies to prevent the launching of specific applications or executables"
+},
+"disables_appv_virtualization": {
+"ttps": [
+"T1112"
+],
+"description": "Disables AppV (process) virtualization"
+},
+"disables_auto_app_termination": {
+"ttps": [
+"T1112"
+],
+"description": "Disables automatic termination of applications that block or cancel shutdown"
+},
+"disables_backups": {
+"ttps": [
+"T1112",
+"T1490"
+],
+"description": "Disables backups, often seen in ransomware"
+},
+"disables_browser_warn": {
+"ttps": [
+"T1089"
+],
+"description": "Attempts to disable browser security warnings"
+},
+"disables_context_menus": {
+"ttps": [
+"T1112"
+],
+"description": "Disables host Context Menu in Taskbar and Start"
+},
+"disables_cpl_disable": {
+"ttps": [
+"T1112"
+],
+"description": "Disables displaying Control Panel"
+},
+"disables_crashdumps": {
+"ttps": [
+"T1070"
+],
+"description": "Attempts to disable crashdumps"
+},
+"disables_event_logging": {
+"ttps": [
+"T1112"
+],
+"description": "Disables Event Logging"
+},
+"disables_folder_options": {
+"ttps": [
+"T1112"
+],
+"description": "Attempts to disable or modify Explorer Folder Options"
+},
+"disables_mappeddrives_autodisconnect": {
+"ttps": [
+"T1059"
+],
+"description": "Attempts to disable or change the mapped dirves autodisconnect feature via command line"
+},
+"disables_notificationcenter": {
+"ttps": [
+"T1089"
+],
+"description": "Disables Windows Notification Center"
+},
+"disables_power_options": {
+"ttps": [
+"T1112"
+],
+"description": "Disables host Power options (shutdown, logoff, lock, change password)"
+},
+"disables_restore_default_state": {
+"ttps": [
+"T1112",
+"T1490"
+],
+"description": "Disables ability to restore system to default state"
+},
+"disables_run_command": {
+"ttps": [
+"T1112"
+],
+"description": ""
+},
+"disables_security": {
+"ttps": [
+"T1089",
+"T1112"
+],
+"description": "Disables Windows Security features"
+},
+"disables_smartscreen": {
+"ttps": [
+"T1089"
+],
+"description": "Modifies or disables Windows SmartScreen"
+},
+"disables_spdy": {
+"ttps": [],
+"description": "Attempts to disable SPDY support in Firefox to improve web infostealing capability"
+},
+"disables_startmenu_search": {
+"ttps": [
+"T1112"
+],
+"description": "Disables host Start Menu search"
+},
+"disables_system_restore": {
+"ttps": [
+"T1112",
+"T1490"
+],
+"description": "Attempts to disable System Restore"
+},
+"disables_uac": {
+"ttps": [
+"T1088"
+],
+"description": "Attempts to disable UAC"
+},
+"disables_vba_trust_access": {
+"ttps": [],
+"description": "Attempts to disable Microsoft Office VBA trust access, allowing to execute macros without notification."
+},
+"disables_wer": {
+"ttps": [
+"T1054"
+],
+"description": "Attempts to disable Windows Error Reporting"
+},
+"disables_wfp": {
+"ttps": [
+"T1089"
+],
+"description": "Attempts to disable Windows File Protection"
+},
+"disables_windows_defender": {
+"ttps": [
+"T1089"
+],
+"description": "Attempts to disable Windows Defender"
+},
+"disables_windows_defender_dism": {
+"ttps": [
+"T1089"
+],
+"description": "Disable Windows Defender via DISM"
+},
+"disables_windows_defender_logging": {
+"ttps": [
+"T1089"
+],
+"description": "Attempts to disable Windows Defender logging"
+},
+"disables_windows_file_protection": {
+"ttps": [],
+"description": "Attempts to disable Windows File Protection aka System File Checker."
+},
+"disables_windowsupdate": {
+"ttps": [
+"T1112"
+],
+"description": "Attempts to disable Windows Auto Updates"
+},
+"disables_winfirewall": {
+"ttps": [
+"T1089"
+],
+"description": "Disables Windows firewall"
+},
+"discover_registry_mount_points": {
+"ttps": [
+"T1082",
+"T1120"
+],
+"description": "Queries registry mount points to identify historical or connected removable/network drives"
+},
+"dll_archive_execution": {
+"ttps": [
+"T1553",
+"T1105"
+],
+"description": "Executes a DLL from within an archive file"
+},
+"dll_hijacking_via_microsoft_exchange": {
+"ttps": [
+"T1574"
+],
+"description": "Attempts to hijack a DLL via Microsoft Exchange"
+},
+"dll_hijacking_via_waas_medic_svc_com_typelib": {
+"ttps": [
+"T1546"
+],
+"description": "Attempts to load malicious DLL via WaaSMedicSvc COM TypeLib"
+},
+"dll_load_uncommon_file_types": {
+"ttps": [
+"T1574"
+],
+"description": "A file with an unusual extension was attempted to be loaded as a DLL."
+},
+"dllload_suspicious_directory": {
+"ttps": [
+"T1574"
+],
+"description": "A DLL was loaded from a suspicious directory"
+},
+"document_script_exe_drop": {
+"ttps": [
+"T1059"
+],
+"description": "A document or script wrote an executable file to disk"
+},
+"domain_enumeration_commands": {
+"ttps": [
+"T1482"
+],
+"description": "Attempts to enumerate domain controller/domain information"
+},
+"dotnet_clr_usagelog_regkeys": {
+"ttps": [],
+"description": "Modifies .NET CLR Usage Log output settings"
+},
+"dotnet_code_compile": {
+"ttps": [
+"T1500"
+],
+"description": "Compiles .NET code into an executable and executes it"
+},
+"dotnet_csc_build": {
+"ttps": [
+"T1500"
+],
+"description": "Uses csc.exe C# compiler to build and execute code"
+},
+"downloader_cabby": {
+"ttps": [],
+"description": "Suspicious downloader (Cabby)"
+},
+"downloads_from_filehosting": {
+"ttps": [
+"T1071"
+],
+"description": "Downloads probably next stage from public file hosting"
+},
+"dridex_behavior": {
+"ttps": [],
+"description": "Exhibits behavior characteristic of Dridex malware"
+},
+"driver_filtermanager": {
+"ttps": [
+"T1083"
+],
+"description": "Attempts to make use of the Filter Manager"
+},
+"driver_load": {
+"ttps": [
+"T1215"
+],
+"description": "Loads a driver"
+},
+"dropper": {
+"ttps": [
+"T1129"
+],
+"description": "Drops a binary and executes it"
+},
+"drops_files": {
+"ttps": [],
+"description": "Drops files onto disk"
+},
+"dump_lsa_via_windows_error_reporting": {
+"ttps": [
+"T1003"
+],
+"description": "Attempts to create LSASS crash dump via Windows Error Reporting process"
+},
+"dynamic_function_loading": {
+"ttps": [],
+"description": "Dynamic (imported) function loading detected"
+},
+"dyre_behavior": {
+"ttps": [],
+"description": "Exhibits behavior characteristic of Dyre malware"
+},
+"echelon_files": {
+"ttps": [
+"T1503"
+],
+"description": "Echelon infostealer file artifacts detected"
+},
+"enables_wdigest": {
+"ttps": [
+"T1003",
+"T1112"
+],
+"description": "Enables WDigest to store credentials in plaintext"
+},
+"encrypt_data_agenttesla_http": {
+"ttps": [
+"T1022"
+],
+"description": "AgentTesla HTTP variant keylogger detected encrypting data potentially prior to exfiltrating it"
+},
+"encrypt_data_agentteslat2_http": {
+"ttps": [
+"T1022"
+],
+"description": "AgentTesla v2 HTTP variant keylogger detected encrypting data potentially prior to exfiltrating it"
+},
+"encrypt_data_nanocore": {
+"ttps": [
+"T1022"
+],
+"description": "NanoCore keylogger detected encrypting data potentially prior to exfiltrating it"
+},
+"encrypt_pcinfo": {
+"ttps": [
+"T1022"
+],
+"description": "Collects and encrypts information about the computer likely to send to C2 server"
+},
+"encrypted_ioc": {
+"ttps": [],
+"description": "At least one IP Address, Domain, or File Name was found in a crypto call"
+},
+"enumerates_physical_drives": {
+"ttps": [
+"T1067"
+],
+"description": "Enumerates physical drives"
+},
+"enumerates_running_processes": {
+"ttps": [
+"T1057"
+],
+"description": "Enumerates running processes"
+},
+"escalate_privilege_via_named_pipe": {
+"ttps": [
+"T1134"
+],
+"description": "Attempts to escalate privilege via named pipe"
+},
+"escalate_privilege_via_ntlm_relay": {
+"ttps": [
+"T1068"
+],
+"description": "Attempts to coerce a local NTLM authentication via HTTP using Printer Spooler service as a target"
+},
+"etherhiding_smart_contract_call": {
+"ttps": [
+"T1102",
+"T1568"
+],
+"description": "Transmitted an Ethereum JSON-RPC command over the network, indicative of retrieving a payload/C2 from a smart contract using EtherHiding"
+},
+"excel4_macro_urls": {
+"ttps": [
+"T1137",
+"T1137.001"
+],
+"description": "URLs from Excel 4.0 XLM Macro(s)"
+},
+"exception_driven_execution": {
+"ttps": [
+"T1055",
+"T1622"
+],
+"description": "Registered a Vectored Exception Handler (VEH) and intentionally triggered exceptions or manipulated thread contexts. May be used to hijack the OS error dispatcher to execute a payload or shellcode"
+},
+"exe_dropper_js": {
+"ttps": [
+"T1064"
+],
+"description": "Executes obfuscated JavaScript which drops an executable file"
+},
+"exec_crash": {
+"ttps": [],
+"description": "At least one process apparently crashed during execution"
+},
+"execute_binary_via_appvlp": {
+"ttps": [
+"T1218"
+],
+"description": "Attempts to execute a binary via the Application Virtualization Utility"
+},
+"execute_binary_via_internet_explorer_exporter": {
+"ttps": [
+"T1218"
+],
+"description": "Attempts to load malicious DLLs via the Internet Explorer Exporter"
+},
+"execute_binary_via_pcalua": {
+"ttps": [
+"T1218"
+],
+"description": "Attempts to execute a binary using Microsoft Windows Debugging utility cdb.exe"
+},
+"execute_binary_via_run_exe_helper_utility": {
+"ttps": [
+"T1218"
+],
+"description": "Attempts to execute malicious binaries via RunExeHelper utility"
+},
+"execute_binary_via_ttdinject": {
+"ttps": [
+"T1218"
+],
+"description": "Attempts to execute a binary via the Time Traver Debugging Application Injector utility"
+},
+"execute_file_downloaded_via_openssh": {
+"ttps": [
+"T1059"
+],
+"description": "Attempts to execute suspicious file downloaded via OpenSSH"
+},
+"execute_ps_via_syncappvpublishingserver": {
+"ttps": [
+"T1059.003"
+],
+"description": "Attempts to execute a PowerShell commands via Microsoft signed Visual Basic script (Syncappvpublishingserver)"
+},
+"execute_remote_msi": {
+"ttps": [
+"T1218"
+],
+"description": "Attempts to download and execute a remote msi file via Visual Studio tool (devinit.exe)"
+},
+"execute_safe_mode_from_suspicious_process": {
+"ttps": [
+"T1059.001",
+"T1059.003"
+],
+"description": "Attempts to enter the safe mode using bcdedit.exe from suspicious process"
+},
+"execute_scripts_via_microsoft_management_console": {
+"ttps": [
+"T1059",
+"T1059.005",
+"T1059.007"
+],
+"description": "Attempts to execute suspicious scripts via abusing a known XSS injection vulnerability in the APDS.dll"
+},
+"execute_suspicious_powershell_via_runscripthelper": {
+"ttps": [
+"T1059",
+"T1218"
+],
+"description": "Attempts to execute a suspicious PowerShell commands via the RunScriptHelper utility"
+},
+"execute_suspicious_powershell_via_sqlps": {
+"ttps": [
+"T1059",
+"T1218"
+],
+"description": "Attempts to execute a suspicious PowerShell commands via the Microsoft SQL Powershell Helper Tools"
+},
+"execute_suspicious_processes_via_windows_mssql_service": {
+"ttps": [
+"T1059.001",
+"T1059.003"
+],
+"description": "Attempts to execute suspicious processes via Windows MSSQL service"
+},
+"executes_headless_browser": {
+"ttps": [
+"T1202",
+"T1564"
+],
+"description": "Executed a web browser in headless mode, possibly for C2 or evasion"
+},
+"execution_from_self_extracting_archive": {
+"ttps": [
+"T1204"
+],
+"description": "Attempts to execute a file from a password protected self-extracting archive"
+},
+"exploit_getbasekerneladdress": {
+"ttps": [
+"T1203"
+],
+"description": "Exploit detected: Get Kernel Base Memory Address (PsInitialSystemProcess)"
+},
+"exploit_gethaldispatchtable": {
+"ttps": [
+"T1203"
+],
+"description": "Exploit detected: Get Hardware Abstraction Layer Dispatch Table (HalDispatchTable)"
+},
+"exploit_heapspray": {
+"ttps": [
+"T1203"
+],
+"description": "A possible heap spray exploit has been detected"
+},
+"explorer_http": {
+"ttps": [
+"T1036",
+"T1055",
+"T1071"
+],
+"description": "Explorer.exe process established HTTP connections"
+},
+"family_proxyback": {
+"ttps": [],
+"description": "Exhibits behavior characteristic of Proxyback malware"
+},
+"file_credential_store_access": {
+"ttps": [
+"T1003"
+],
+"description": "Accessed credential storage files"
+},
+"file_credential_store_write": {
+"ttps": [
+"T1003"
+],
+"description": "Writes to or from credential storage files"
+},
+"file_ownership_takeover": {
+"ttps": [
+"T1222.001"
+],
+"description": "Attempts to take ownership of files or directories using system utilities, indicative of ransomware/wipers staging access to protected files before destruction or for information theft"
+},
+"firefox_disables_process_tab": {
+"ttps": [
+"T1185"
+],
+"description": "Disables Firefox creating a new process per tab, possbily for browser injection"
+},
+"flare_capa_antianalysis": {
+"ttps": [
+"T1497"
+],
+"description": "CAPA detected anti-analysis capabilities"
+},
+"flare_capa_collection": {
+"ttps": [
+"T0882"
+],
+"description": "CAPA detected data collection capabilities"
+},
+"flare_capa_communication": {
+"ttps": [
+"T1071"
+],
+"description": "CAPA detected network communication capabilities"
+},
+"flare_capa_compiler": {
+"ttps": [
+"T1071"
+],
+"description": "CAPA detected used compiler"
+},
+"flare_capa_datamanipulation": {
+"ttps": [
+"T1132"
+],
+"description": "CAPA detected data manipulation (encryption, encoding, hashing)"
+},
+"flare_capa_executable": {
+"ttps": [],
+"description": "CAPA detected executable content"
+},
+"flare_capa_hostinteraction": {
+"ttps": [],
+"description": "CAPA detected suspicious host interaction capabilities"
+},
+"flare_capa_impact": {
+"ttps": [
+"T1490",
+"T1486"
+],
+"description": "CAPA detected destructive/system recovery inhibiting code"
+},
+"flare_capa_lib": {
+"ttps": [],
+"description": "CAPA detected interesting code functions"
+},
+"flare_capa_linking": {
+"ttps": [
+"T1565"
+],
+"description": "CAPA detected runtime/static linked code"
+},
+"flare_capa_loadcode": {
+"ttps": [
+"T1027"
+],
+"description": "CAPA detected additional code loading/execution capabilities (unpacking, running payloads, scripts etc.)"
+},
+"flare_capa_malwarefamily": {
+"ttps": [],
+"description": "CAPA detected a known malware family"
+},
+"flare_capa_nursery": {
+"ttps": [],
+"description": "CAPA detected suspicious code"
+},
+"flare_capa_persistence": {
+"ttps": [
+"T1547"
+],
+"description": "CAPA detected persistence capabilities"
+},
+"flare_capa_runtime": {
+"ttps": [
+"T1565"
+],
+"description": "CAPA detected runtime code"
+},
+"flare_capa_targeting": {
+"ttps": [
+"T1480"
+],
+"description": "CAPA detected specific system targeting capabilities"
+},
+"fleercivet_mutex": {
+"ttps": [],
+"description": "Creates known FleerCivet mutexes"
+},
+"folder_enumeration": {
+"ttps": [
+"T1083"
+],
+"description": "Systematically searches multiple user directories using wildcards, common in ransomware/wipers/infostealers"
+},
+"fonix_mutexes": {
+"ttps": [
+"T1486"
+],
+"description": "Creates a known Fonix ransomware variant mutex"
+},
+"gandcrab_mutexes": {
+"ttps": [
+"T1486"
+],
+"description": "Creates known GandCrab ransomware mutexes"
+},
+"generates_crypto_key": {
+"ttps": [],
+"description": "Uses Windows APIs to generate a cryptographic key"
+},
+"generic_metrics": {
+"ttps": [],
+"description": "Uses GetSystemMetrics"
+},
+"generic_phish": {
+"ttps": [],
+"description": "Network activity contains generic phishing indicators indicative of a website clone."
+},
+"geodo_banking_trojan": {
+"ttps": [
+"T1060"
+],
+"description": "Geodo banker Trojan"
+},
+"germanwiper_mutexes": {
+"ttps": [
+"T1486"
+],
+"description": "Creates known GermanWiper ransomware mutexes"
+},
+"get_clipboard_data": {
+"ttps": [],
+"description": "Get clipboard data."
+},
+"gondad_js": {
+"ttps": [
+"T1064"
+],
+"description": "Executes obfuscated JavaScript indicative of Gondad Exploit Kit"
+},
+"gootkit_behavior": {
+"ttps": [],
+"description": "Exhibits behavior characteristic of Gootkit malware"
+},
+"guloader_apis": {
+"ttps": [],
+"description": "Exhibits behavior characteristics of GuLoader"
+},
+"gulpix_behavior": {
+"ttps": [],
+"description": "Gulpix backdoor artifacts detected"
+},
+"h1n1_behavior": {
+"ttps": [
+"T1071"
+],
+"description": "Exhibits behavior characteristic of H1N1 downloader"
+},
+"hancitor_behavior": {
+"ttps": [],
+"description": "Exhibits behavior characteristic of Hancitor downloader"
+},
+"hardware_id_profiling": {
+"ttps": [
+"T1082",
+"T1480"
+],
+"description": "Queries the Volume Serial Number or Physical Hardware ID, possibly for anti-sandbox, victim profiling or environmental keying"
+},
+"hawkeye_behavior": {
+"ttps": [
+"T1056"
+],
+"description": "Exhibits behavior characteristics of HawkEye keylogger."
+},
+"heapspray_js": {
+"ttps": [
+"T1064"
+],
+"description": ""
+},
+"hides_recycle_bin_icon": {
+"ttps": [
+"T1112"
+],
+"description": "Hides Recycle Bin icon"
+},
+"http_request": {
+"ttps": [
+"T1071"
+],
+"description": "Performs HTTP requests potentially not found in PCAP."
+},
+"ie_disables_process_tab": {
+"ttps": [
+"T1185"
+],
+"description": "Disables Interner Explorer creating a new process per tab, possibly for browser injection"
+},
+"ie_martian_children": {
+"ttps": [
+"T1059"
+],
+"description": "Martian Subprocess Started By IE"
+},
+"image_processing_harvesting": {
+"ttps": [
+"T1005",
+"T1119"
+],
+"description": "Reads multiple user image files and processes them through GDI+, potentially for sensitive-data harvesting"
+},
+"infostealer_bitcoin": {
+"ttps": [
+"T1005"
+],
+"description": "Attempts to access Bitcoin/ALTCoin/StableCoin wallets"
+},
+"infostealer_browser": {
+"ttps": [
+"T1081",
+"T1503"
+],
+"description": "Steals private information from local Internet browsers"
+},
+"infostealer_browser_dpapi": {
+"ttps": [
+"T1555",
+"T1555.003"
+],
+"description": "Non-browser process accessed browser credential via DPAPI, likely to steal credentials"
+},
+"infostealer_browser_password": {
+"ttps": [
+"T1081",
+"T1503"
+],
+"description": "A process attempted to collect browser passwords"
+},
+"infostealer_cookies": {
+"ttps": [
+"T1539"
+],
+"description": "Accesses a browser cookie store, possibly for information gathering"
+},
+"infostealer_ftp": {
+"ttps": [
+"T1081"
+],
+"description": "Harvests credentials from local FTP client softwares"
+},
+"infostealer_im": {
+"ttps": [
+"T1081"
+],
+"description": "Harvests information related to installed instant messenger clients"
+},
+"infostealer_keylog": {
+"ttps": [
+"T1081"
+],
+"description": "Sniffs keystrokes"
+},
+"infostealer_mail": {
+"ttps": [
+"T1081"
+],
+"description": "Harvests information related to installed mail clients"
+},
+"injection_createremotethread": {
+"ttps": [
+"T1055"
+],
+"description": "Code injection with CreateRemoteThread in a remote process"
+},
+"injection_explorer": {
+"ttps": [
+"T1055"
+],
+"description": "Injected into Explorer using shared memory and window message technique"
+},
+"injection_module_stomping_probing": {
+"ttps": [
+"T1055"
+],
+"description": "Executes loops of failed RWX memory allocations returning CONFLICTING_ADDRESSES in high-memory ranges, indicative of code cave hunting or module stomping"
+},
+"injection_needextension": {
+"ttps": [],
+"description": "Attempted to execute a copy of itself but requires an .exe extension to work"
+},
+"injection_network_traffic": {
+"ttps": [
+"T1071"
+],
+"description": "A system process is generating network traffic likely as a result of process injection"
+},
+"injection_runpe": {
+"ttps": [
+"T1055"
+],
+"description": "Executed a process and injected code into it, probably while unpacking"
+},
+"injection_rwx": {
+"ttps": [
+"T1055"
+],
+"description": "Creates RWX memory"
+},
+"injection_themeinitapihook": {
+"ttps": [],
+"description": "Possible ThemeInitApiHook Injection detected"
+},
+"injection_write_exe_process": {
+"ttps": [
+"T1055"
+],
+"description": "Writes an executable to the memory of another process"
+},
+"injection_write_process": {
+"ttps": [
+"T1055"
+],
+"description": "Writes to the memory another process"
+},
+"install_kernel_driver_service": {
+"ttps": [
+"T1543.003",
+"T1068",
+"T1547.006"
+],
+"description": ""
+},
+"internet_dropper": {
+"ttps": [
+"T1071"
+],
+"description": "Behavior consistent with a dropper attempting to download the next stage."
+},
+"interprocess_comms_mutex": {
+"ttps": [
+"T1559"
+],
+"description": "Inter-process synchronization via mutexes, possibly for routing local C2 traffic or injection"
+},
+"interprocess_comms_named_pipe": {
+"ttps": [
+"T1559"
+],
+"description": "Inter-process communication via named pipes, possibly to route local C2 traffic"
+},
+"interprocess_comms_shared_memory": {
+"ttps": [
+"T1559"
+],
+"description": ""
+},
+"invalid_authenticode_signature": {
+"ttps": [
+"T1116"
+],
+"description": "Authenticode signature is invalid"
+},
+"ip_address_discovery_via_trusted_program": {
+"ttps": [
+"T1016"
+],
+"description": "Attempts to perform IP discovery via a trusted Program"
+},
+"ipc_namedpipe": {
+"ttps": [],
+"description": "A named pipe was used for inter-process communication"
+},
+"java_js": {
+"ttps": [
+"T1064"
+],
+"description": "Executes obfuscated JavaScript containing a Java appplet indicative of an exploit attempt"
+},
+"javascript_timer": {
+"ttps": [],
+"description": "JavaScript timer detected to delay or measure execution time"
+},
+"js_credential_access": {
+"ttps": [
+"T1555.003",
+"T1539",
+"T1005",
+"T1074.001"
+],
+"description": "A Node.js, Bun or Deno script copied browser passwords or cookies, wallet files, or chat client data"
+},
+"js_discovery": {
+"ttps": [
+"T1082",
+"T1016",
+"T1033",
+"T1057",
+"T1049",
+"T1047",
+"T1087"
+],
+"description": "A Node.js, Bun or Deno script ran several system discovery commands"
+},
+"js_download_execute": {
+"ttps": [
+"T1059.007",
+"T1105"
+],
+"description": "A Node.js, Bun or Deno script received network data, wrote a file and then ran it"
+},
+"js_eval_downloaded_code": {
+"ttps": [
+"T1059.007",
+"T1105"
+],
+"description": "A Node.js, Bun or Deno script ran with eval() the same code it had just received over the network"
+},
+"js_eval_large_code": {
+"ttps": [
+"T1027",
+"T1059.007"
+],
+"description": "A Node.js, Bun or Deno script passed a large string to eval()"
+},
+"js_exfil_channel": {
+"ttps": [
+"T1567",
+"T1102",
+"T1572"
+],
+"description": "A Node.js, Bun or Deno script contacted a bot API, webhook, paste site, file-sharing site or tunnel"
+},
+"js_lolbin_spawn": {
+"ttps": [
+"T1218",
+"T1059.001",
+"T1059.005",
+"T1105",
+"T1140",
+"T1197"
+],
+"description": "A Node.js, Bun or Deno script ran a Windows tool or PowerShell in a way malware often uses to run or fetch code"
+},
+"js_persistence": {
+"ttps": [
+"T1547.001",
+"T1053.005",
+"T1546.003",
+"T1547.009"
+],
+"description": "A Node.js, Bun or Deno script added a startup entry, a scheduled task or a WMI event subscription"
+},
+"js_phish": {
+"ttps": [
+"T1064"
+],
+"description": "Executes JavaScript with known {0} related phishing lures."
+},
+"js_raw_tcp": {
+"ttps": [
+"T1095",
+"T1571"
+],
+"description": "A Node.js, Bun or Deno script sent data over TCP to a public IP address on an uncommon port"
+},
+"js_self_delete": {
+"ttps": [
+"T1070.004"
+],
+"description": "A Node.js, Bun or Deno script deleted the script it was started with"
+},
+"js_spawns_process": {
+"ttps": [
+"T1059.007"
+],
+"description": "A Node.js, Bun or Deno script started a process"
+},
+"js_suspicious_redirect": {
+"ttps": [
+"T1064"
+],
+"description": "Executes JavaScript that contains a suspicious redirect"
+},
+"karagany_files": {
+"ttps": [
+"T1219"
+],
+"description": "Creates files/directories associated with Karagany/xFrost RAT"
+},
+"karagany_system_event_objects": {
+"ttps": [
+"T1219"
+],
+"description": "Creates system event objects associated with Karagany/xFrost RAT"
+},
+"kazybot_behavior": {
+"ttps": [],
+"description": "Exhibits behavior characteristics of KazyBot RAT"
+},
+"kelihos_behavior": {
+"ttps": [],
+"description": "Exhibits behavior characteristic of Kelihos malware"
+},
+"kerberos_credential_access_via_rubeus": {
+"ttps": [
+"T1003"
+],
+"description": "Attempts to manipulate/abuse Kerberos Ticketing System via Rubeus toolset"
+},
+"kernel_crypto_driver_abuse": {
+"ttps": [
+"T1486",
+"T1562.001"
+],
+"description": "Excessive IOCTL calls to the Kernel Security Device Driver (KsecDD), indicative of ransomware/wiper hardware-accelerated mass encryption"
+},
+"ketrican_regkeys": {
+"ttps": [
+"T1012"
+],
+"description": "Interacts with a unique set of registry keys observed in malware"
+},
+"kibex_behavior": {
+"ttps": [
+"T1003",
+"T1056"
+],
+"description": "Exhibits behavior characteristic of Kibex Spyware/KeyBase Keylogger"
+},
+"koadic_apis": {
+"ttps": [],
+"description": "Exhibits behavior characteristics of Koadic post-exploitation framework"
+},
+"koadic_network_activity": {
+"ttps": [
+"T1071"
+],
+"description": "Establishes network traffic characteristics of Koadic post-exploitation framework"
+},
+"kovter_behavior": {
+"ttps": [],
+"description": "Exhibits behavior characteristic of Kovter malware"
+},
+"language_check_registry": {
+"ttps": [
+"T1614",
+"T1627"
+],
+"description": "Checks system language via registry key (possible geofencing)"
+},
+"legitimate_domain_abuse": {
+"ttps": [
+"T1102"
+],
+"description": "Connection to a legitimate domain from an unexpected process"
+},
+"limerat_mutexes": {
+"ttps": [
+"T1219"
+],
+"description": "Creates known LimeRAT RAT mutexes"
+},
+"limerat_regkeys": {
+"ttps": [
+"T1112",
+"T1219"
+],
+"description": "Creates known LimeRAT RAT registry keys"
+},
+"lnk_archive_execution": {
+"ttps": [
+"T1204",
+"T1553"
+],
+"description": "Executes a LNK file from within an archive file"
+},
+"load_dll_via_control_panel": {
+"ttps": [
+"T1218"
+],
+"description": "Attempts to load malicious DLL when Control Panel is executed"
+},
+"loader_alien": {
+"ttps": [
+"T1497.003",
+"T1564",
+"T1071.001"
+],
+"description": "Exhibits behavior characteristic of Alien Loader"
+},
+"locker_regedit": {
+"ttps": [
+"T1089"
+],
+"description": "Disables Windows' Registry Editor"
+},
+"locker_taskmgr": {
+"ttps": [
+"T1089"
+],
+"description": "Disables Windows' Task Manager"
+},
+"locky_behavior": {
+"ttps": [],
+"description": "Exhibits behavior characteristic of Locky ransomware"
+},
+"lodarat_file_behavior": {
+"ttps": [],
+"description": "LodaRAT file modification behavior detected"
+},
+"log4shell": {
+"ttps": [],
+"description": "Log4Shell"
+},
+"lokibot_mutexes": {
+"ttps": [],
+"description": "Creates Lokibot mutexes"
+},
+"long_commandline": {
+"ttps": [
+"T1059"
+],
+"description": "Executed a very long command line or script command which may be indicative of chained commands or obfuscation"
+},
+"lsa_tampering": {
+"ttps": [],
+"description": ""
+},
+"lsass_credential_dumping": {
+"ttps": [
+"T1003"
+],
+"description": "Requests access to read memory contents of lsass.exe potentially indicative of credential dumping"
+},
+"malformed_dll_loading": {
+"ttps": [
+"T1027"
+],
+"description": "Attempts to load a DLL with a heavily malformed name or decoded API name, indicative an error in the API hashing routine or anti-sandbox/emulation"
+},
+"malicious_dynamic_function_loading": {
+"ttps": [
+"T1073"
+],
+"description": "Possible malicious dynamic function loading detected"
+},
+"mapped_drives_uac": {
+"ttps": [],
+"description": "Attempts to ensure mapped drives are available from an elevated prompt or process with UAC enabled"
+},
+"masquerade_process_name": {
+"ttps": [
+"T1036"
+],
+"description": "Attempts to masquerade or mimic a legitimate process or file name"
+},
+"mass_data_encryption": {
+"ttps": [
+"T1486"
+],
+"description": ""
+},
+"mass_file_modification_access": {
+"ttps": [
+"T1486",
+"T1485"
+],
+"description": "Opens a large number of files requesting WRITE or DELETE access, indicative of ransomware/wipers"
+},
+"mass_ransom_note_drop": {
+"ttps": [
+"T1486"
+],
+"description": "Writes or copies the same ransom note filename across multiple directories"
+},
+"masslogger_artifacts": {
+"ttps": [],
+"description": "MassLogger infostealer artifacts detected"
+},
+"masslogger_files": {
+"ttps": [],
+"description": "Creates MassLogger infostealer files"
+},
+"masslogger_version": {
+"ttps": [],
+"description": "MassLogger infostealer version detected"
+},
+"mavinject_lolbin": {
+"ttps": [
+"T1218.013"
+],
+"description": "Uses mavinject to inject code"
+},
+"medusalocker_mutexes": {
+"ttps": [
+"T1486"
+],
+"description": "Creates known MedusaLocker ransomware mutexes"
+},
+"medusalocker_regkeys": {
+"ttps": [
+"T1112"
+],
+"description": "Creates known MedusaLocker ransomware registry keys"
+},
+"mimics_agent": {
+"ttps": [
+"T1036"
+],
+"description": "Mimics the system's user agent string for its own requests"
+},
+"mimics_extension": {
+"ttps": [
+"T1036"
+],
+"description": "Attempts to mimic the file extension of a {1} by having \" \"'{0}' in the file name."
+},
+"mimics_filetime": {
+"ttps": [
+"T1099"
+],
+"description": "Mimics the file times of a Windows system file"
+},
+"mimics_icon": {
+"ttps": [
+"T1036"
+],
+"description": "Mimics icon used for popular non-executable file format"
+},
+"mimikatz_modules": {
+"ttps": [
+"S0002"
+],
+"description": "Executed a potential Mimikatz module"
+},
+"mmc_dll_script_load": {
+"ttps": [
+"T1218"
+],
+"description": "Microsoft Management Console (MMC) loads scripting engine DLL"
+},
+"mmc_dotnet_load": {
+"ttps": [
+"T1218"
+],
+"description": "Microsoft Management Console (MMC) loads .NET assembly or DLL"
+},
+"modify_attachment_manager": {
+"ttps": [
+"T1089"
+],
+"description": ""
+},
+"modify_certs": {
+"ttps": [
+"T1112"
+],
+"description": "Attempts to create or modify system certificates"
+},
+"modify_desktop_wallpaper": {
+"ttps": [
+"T1491"
+],
+"description": "Attempts to modify desktop wallpaper"
+},
+"modify_hostfile": {
+"ttps": [],
+"description": "The sample wrote data to the system hosts file."
+},
+"modify_oem_information": {
+"ttps": [
+"T1112"
+],
+"description": "Modifies host OEM information"
+},
+"modify_proxy": {
+"ttps": [
+"T1112"
+],
+"description": "Attempts to modify proxy settings"
+},
+"modify_security_center_warnings": {
+"ttps": [
+"T1031",
+"T1050",
+"T1089"
+],
+"description": "Attempts to modify or disable Security Center warnings"
+},
+"modify_uac_prompt": {
+"ttps": [
+"T1088"
+],
+"description": "Attempts to modify UAC prompt behavior"
+},
+"modify_zoneid_ads": {
+"ttps": [
+"T1070",
+"T1096"
+],
+"description": "Modifies the ZoneTransfer.ZoneID in Zone.Identifier ADS, \" \"generally to disable security warnings"
+},
+"modirat_behavior": {
+"ttps": [],
+"description": "Exhibits behavioral characteristics of MoDiRAT"
+},
+"mount_copy_to_webdav_share": {
+"ttps": [
+"T1204.002"
+],
+"description": "Attempts to Mount a Remote WebDav Share"
+},
+"mountpoint_manager_access": {
+"ttps": [
+"T1082",
+"T1135"
+],
+"description": "Repeatedly opens the MountPointManager device to enumerate drive letters and resolve volume paths to discover all attached drives and network shares"
+},
+"mountpoints_volume_discovery": {
+"ttps": [
+"T1082",
+"T1120"
+],
+"description": "Queries the mount points and then resolves volume paths to enumerate storage devices"
+},
+"mouse_movement_detect": {
+"ttps": [
+"T1497"
+],
+"description": "Checks for mouse movement"
+},
+"move_file_on_reboot": {
+"ttps": [],
+"description": "Scheduled file move on reboot detected"
+},
+"ms_office_cmd_rce": {
+"ttps": [
+"T1189"
+],
+"description": "Attempts to execute arbitrary code via Microsoft OfficeCmd URL Handler"
+},
+"multiple_explorer_instances": {
+"ttps": [],
+"description": "Spawns another instance of explorer"
+},
+"multiple_useragents": {
+"ttps": [
+"T1071"
+],
+"description": "Network activity contains more than one unique useragent."
+},
+"nemty_mutexes": {
+"ttps": [
+"T1486"
+],
+"description": "Creates Nemty ransomware mutexes"
+},
+"nemty_network_activity": {
+"ttps": [
+"T1071"
+],
+"description": "Establishes Nemty ransomware network activity to look up external IP address"
+},
+"nemty_note": {
+"ttps": [
+"T1486"
+],
+"description": "Creates Nemty ransomware note"
+},
+"nemty_regkeys": {
+"ttps": [
+"T1112"
+],
+"description": "Creates Nemty ransomware registry keys"
+},
+"neshta_files": {
+"ttps": [],
+"description": "Creates known Neshta virus file artifacts"
+},
+"neshta_mutexes": {
+"ttps": [],
+"description": "Creates known Neshta virus mutexes"
+},
+"neshta_regkeys": {
+"ttps": [
+"T1112"
+],
+"description": "Creates known Neshta virus registry keys"
+},
+"netwire_behavior": {
+"ttps": [
+"T1219"
+],
+"description": "Detects NetWire Behavior"
+},
+"network_anomaly": {
+"ttps": [],
+"description": "Network anomalies occured during the analysis."
+},
+"network_artex_useragent": {
+"ttps": [
+"T1071"
+],
+"description": "ARTEX user-agent, indicates use of an agentic framework"
+},
+"network_bind": {
+"ttps": [],
+"description": "Starts servers listening on {0}"
+},
+"network_cnc_http": {
+"ttps": [
+"T1071"
+],
+"description": "HTTP traffic contains suspicious features which may be indicative of malware related traffic"
+},
+"network_cnc_https_archive": {
+"ttps": [
+"T1032"
+],
+"description": "Establishes an encrypted HTTPS connection to an internet archiving website"
+},
+"network_cnc_https_artex_marker": {
+"ttps": [
+"T1573"
+],
+"description": "ARTEX HTTP request marker detected"
+},
+"network_cnc_https_free_webhosting": {
+"ttps": [
+"T1032"
+],
+"description": "Establishes encrypted HTTPS connection to free web hosting service"
+},
+"network_cnc_https_generic": {
+"ttps": [
+"T1032"
+],
+"description": "Establishes an encrypted HTTPS connection"
+},
+"network_cnc_https_interactsh": {
+"ttps": [
+"T1032"
+],
+"description": "Establishes encrypted HTTPS connection to Interactsh"
+},
+"network_cnc_https_llm_api": {
+"ttps": [
+"T1573"
+],
+"description": "Establishes encrypted HTTPS connection to Large Language Model (LLM) API endpoint"
+},
+"network_cnc_https_opensource": {
+"ttps": [
+"T1032"
+],
+"description": "Establishes an encrypted HTTPS connection to an open-source code-hosting platform"
+},
+"network_cnc_https_pastesite": {
+"ttps": [
+"T1032"
+],
+"description": "Establishes an encrypted HTTPS connection to a paste site"
+},
+"network_cnc_https_payload": {
+"ttps": [
+"T1032"
+],
+"description": "Downloads executable over encrypted HTTPS connection"
+},
+"network_cnc_https_serviceinterface": {
+"ttps": [
+"T1032"
+],
+"description": "Establishes an encrypted HTTPS connection to free service interface platform"
+},
+"network_cnc_https_socialmedia": {
+"ttps": [
+"T1032"
+],
+"description": "Establishes an encrypted HTTPS connection to a social media API"
+},
+"network_cnc_https_telegram": {
+"ttps": [
+"T1032"
+],
+"description": "Detected exfiltration of data via Telegram"
+},
+"network_cnc_https_temp_urldns": {
+"ttps": [
+"T1032"
+],
+"description": "Establishes encrypted HTTPS connection to temporary URL or DNS service"
+},
+"network_cnc_https_tempstorage": {
+"ttps": [
+"T1032"
+],
+"description": "Establishes an encrypted HTTPS connection to a temporary or anonymous storage site"
+},
+"network_cnc_https_urlshortener": {
+"ttps": [
+"T1032"
+],
+"description": "Establishes an encrypted HTTPS connection to a URL shortener site"
+},
+"network_cnc_https_useragent": {
+"ttps": [
+"T1032"
+],
+"description": "Establishes an encrypted HTTPS connection containing a suspicious or fake User Agent"
+},
+"network_cnc_smtps_exfil": {
+"ttps": [
+"T1032"
+],
+"description": "Keylogger detected exfiltrating data via encrypted SMTPS connection"
+},
+"network_cnc_smtps_generic": {
+"ttps": [
+"T1032"
+],
+"description": "Encrypted SMTPS communication was detected"
+},
+"network_connection_via_suspicious_process": {
+"ttps": [
+"T1036",
+"T1055"
+],
+"description": "Attempts to make a network connection via suspicious process"
+},
+"network_country_distribution": {
+"ttps": [],
+"description": "Communicates with IPs located across a large number of unique countries"
+},
+"network_cyberstrikeai_useragent": {
+"ttps": [
+"T1071"
+],
+"description": "CyberStrikeAI user-agent, indicates use of an agentic framework"
+},
+"network_dga": {
+"ttps": [
+"T1483"
+],
+"description": "Likely use of Domain Generation Algorithm (DGA)"
+},
+"network_dga_fraunhofer": {
+"ttps": [
+"T1483"
+],
+"description": "Likely use of Domain Generation Algorithm (DGA) - Fraunhofer"
+},
+"network_dns_blockchain": {
+"ttps": [
+"T1071"
+],
+"description": "Generates DNS query to Blockchain domain or TLD"
+},
+"network_dns_doh_tls": {
+"ttps": [
+"T1071"
+],
+"description": "Queries or connects to DNS-Over-HTTPS/DNS-Over-TLS domain or IP address"
+},
+"network_dns_idn": {
+"ttps": [
+"T1071"
+],
+"description": "Generates a DNS query to IDN/Punycode domain"
+},
+"network_dns_llm_api": {
+"ttps": [
+"T1071"
+],
+"description": "Generates DNS query to Large Language Model (LLM) API endpoint"
+},
+"network_dns_opennic": {
+"ttps": [
+"T1071"
+],
+"description": "Queries OpenNIC server or TLD"
+},
+"network_dns_paste_site": {
+"ttps": [
+"T1071"
+],
+"description": "DNS query to a paste site or service detected"
+},
+"network_dns_reverse_proxy": {
+"ttps": [
+"T1071"
+],
+"description": "DNS query to online reverse proxy detected"
+},
+"network_dns_rmm": {
+"ttps": [
+"T1219"
+],
+"description": "Resolves a known remote access, RMM, or tunnelling service domain"
+},
+"network_dns_suspicious_querytype": {
+"ttps": [
+"T1094"
+],
+"description": "Generates less common DNS request type"
+},
+"network_dns_temp_file_storage": {
+"ttps": [
+"T1071"
+],
+"description": "DNS query to anonymous/temporary file storage service detected"
+},
+"network_dns_temp_urldns": {
+"ttps": [
+"T1071"
+],
+"description": "DNS query to temporary URL or DNS site or service detected"
+},
+"network_dns_tunneling_request": {
+"ttps": [
+"T1094"
+],
+"description": "Generates suspicious DNS queries indicative of DNS tunneling"
+},
+"network_dns_url_shortener": {
+"ttps": [
+"T1071"
+],
+"description": "DNS query to URL Shortener site or service"
+},
+"network_document_file": {
+"ttps": [
+"T1071"
+],
+"description": "A document or script file initiated network communications indicative of a potential exploit or payload download"
+},
+"network_document_http": {
+"ttps": [
+"T1071",
+"T1221"
+],
+"description": "A document file initiated network communications indicative of a potential exploit or payload download"
+},
+"network_downloader_exe": {
+"ttps": [
+"T1129"
+],
+"description": "An executable file was downloaded"
+},
+"network_dyndns": {
+"ttps": [
+"T1568"
+],
+"description": "Connects to a Dynamic DNS Domain"
+},
+"network_excessive_udp": {
+"ttps": [
+"T1095"
+],
+"description": "Creates an excessive number of UDP connection attempts to external IP addresses"
+},
+"network_fake_useragent": {
+"ttps": [
+"T1032"
+],
+"description": "Fake User-Agent detected"
+},
+"network_hexstrike_useragent": {
+"ttps": [
+"T1071"
+],
+"description": "HexStrike user-agent, indicates use of an agentic framework"
+},
+"network_http": {
+"ttps": [
+"T1071",
+"T1071.001"
+],
+"description": "Performs some HTTP requests"
+},
+"network_http_post": {
+"ttps": [],
+"description": "Sends data using the HTTP POST Method"
+},
+"network_http_rmm": {
+"ttps": [
+"T1219"
+],
+"description": "Accesses a known remote access, RMM, or tunnelling service URL"
+},
+"network_icmp": {
+"ttps": [
+"T1095"
+],
+"description": "Generates some ICMP traffic"
+},
+"network_ip_embedded_dns": {
+"ttps": [
+"T1568"
+],
+"description": "Connects to an IP-embedded DNS service."
+},
+"network_ip_exe": {
+"ttps": [],
+"description": "Executable is attempted to be downloaded from an IP"
+},
+"network_irc": {
+"ttps": [],
+"description": "Connects to an IRC server, possibly part of a botnet"
+},
+"network_multiple_direct_ip_connections": {
+"ttps": [],
+"description": "Muliple direct IP connections"
+},
+"network_open_proxy": {
+"ttps": [
+"T1090"
+],
+"description": "Connects to open proxy IP address"
+},
+"network_p2p": {
+"ttps": [],
+"description": "Communication to multiple IPs on high port numbers possibly indicative of a peer-to-peer (P2P) or non-standard command and control protocol"
+},
+"network_questionable_host": {
+"ttps": [],
+"description": "Communicates with a host in a RBL"
+},
+"network_questionable_http_path": {
+"ttps": [],
+"description": "Makes a suspicious HTTP request to a commonly exploitable directory with questionable file ext"
+},
+"network_questionable_https_path": {
+"ttps": [],
+"description": "Makes a suspicious HTTPS request to a commonly exploitable directory with questionable file ext"
+},
+"network_smtp": {
+"ttps": [
+"T1071"
+],
+"description": "Makes SMTP requests, possibly sending spam or exfiltrating data."
+},
+"network_stun_turn": {
+"ttps": [
+"T1095"
+],
+"description": "Sends STUN/TURN protocol traffic"
+},
+"network_tor": {
+"ttps": [
+"T1188"
+],
+"description": "Installs Tor on the infected machine"
+},
+"network_tor_service": {
+"ttps": [
+"T1188"
+],
+"description": "Creates a Tor Hidden Service on the machine"
+},
+"network_torgateway": {
+"ttps": [
+"T1188"
+],
+"description": "Connects to Tor Hidden Services through a Tor gateway"
+},
+"network_webrtc_ice_dtls": {
+"ttps": [
+"T1095"
+],
+"description": "Uses STUN/TURN and DTLS traffic consistent with WebRTC"
+},
+"network_websocket": {
+"ttps": [
+"T1071.001"
+],
+"description": "Creates WebSocket connections over WS or WSS"
+},
+"neutrino_js": {
+"ttps": [
+"T1064"
+],
+"description": "Executes obfuscated JavaScript indicative of Neutrino Exploit Kit"
+},
+"njrat_regkeys": {
+"ttps": [
+"T1112",
+"T1219"
+],
+"description": "Creates known Njrat/Bladabindi RAT registry keys"
+},
+"nuclear_js": {
+"ttps": [
+"T1064"
+],
+"description": "Executes obfuscated JavaScript indicative of Nuclear Exploit Kit"
+},
+"nymaim_behavior": {
+"ttps": [],
+"description": "Exhibits behavior characteristic of Nymaim malware"
+},
+"obliquerat_files": {
+"ttps": [
+"T1219"
+],
+"description": "Creates ObliqueRAT RAT directories and/or files"
+},
+"obliquerat_mutexes": {
+"ttps": [
+"T1219"
+],
+"description": "Creates ObliqueRAT RAT mutexes"
+},
+"obliquerat_network_activity": {
+"ttps": [
+"T1219"
+],
+"description": "Establishes ObliqueRAT RAT network activity"
+},
+"odbcconf_bypass": {
+"ttps": [
+"T1086",
+"T1117"
+],
+"description": "Attempts to bypass application controls using odbcconf"
+},
+"office_addinloading": {
+"ttps": [
+"T1137"
+],
+"description": "Creates add-in (DLL) that automatically loads when launching Word or Excel."
+},
+"office_anomalous_feature": {
+"ttps": [
+"T1137"
+],
+"description": "The Office file contains anomalous features"
+},
+"office_code_page": {
+"ttps": [],
+"description": "The Office file has an unconventional code page"
+},
+"office_com_load": {
+"ttps": [
+"T1059",
+"T1137",
+"T1204"
+],
+"description": "Office loads COM DLLs, indicative of Office Macros spawning CMD process for execution"
+},
+"office_cve2017_11882": {
+"ttps": [
+"T1203"
+],
+"description": "The EQNEDT32 equation process created a child process likely indicative of CVE-2017-11882 Office exploit"
+},
+"office_cve2017_11882_network": {
+"ttps": [
+"T1071",
+"T1203"
+],
+"description": "The EQNEDT32 process established a network connection"
+},
+"office_cve_2021_40444": {
+"ttps": [],
+"description": "Office CVE-2021-40444 Exploit Attempt"
+},
+"office_cve_2021_40444_m2": {
+"ttps": [],
+"description": "Office CVE-2021-40444 Method 2 Exploit Attempt"
+},
+"office_dde_command": {
+"ttps": [
+"T1137"
+],
+"description": "The Office file contains an embedded Dynamic Data Exchange (DDE) command"
+},
+"office_dotnet_load": {
+"ttps": [
+"T1137",
+"T1204"
+],
+"description": "Office loads .NET assembly or DLL, indicative of suspicious Office Macros activities"
+},
+"office_flash_load": {
+"ttps": [
+"T1137",
+"T1203"
+],
+"description": "Flash was loaded by Microsoft Office which could be indicative of an embedded Flash exploit"
+},
+"office_macro": {
+"ttps": [
+"T1137"
+],
+"description": "The Office file contains a macro"
+},
+"office_macro_autoexecution": {
+"ttps": [
+"T1064"
+],
+"description": "The Office file contains a macro with auto execution"
+},
+"office_macro_ioc": {
+"ttps": [
+"T1064"
+],
+"description": "The Office file contains a macro with potential indicators of compromise"
+},
+"office_macro_malicious_prediction": {
+"ttps": [
+"T1064"
+],
+"description": "A machine learning model classified an Office macro as malicious"
+},
+"office_macro_suspicious": {
+"ttps": [
+"T1064"
+],
+"description": "The Office file contains a macro with suspicious strings"
+},
+"office_martian_children": {
+"ttps": [
+"T1059"
+],
+"description": "Martian Subprocess Started By Office Process"
+},
+"office_mshtml_load": {
+"ttps": [
+"T1204"
+],
+"description": "Office loads MSHTML DLL, indicative of ActiveX execution"
+},
+"office_perfkey": {
+"ttps": [
+"T1112",
+"T1137"
+],
+"description": "Creates registry key for persistence which will automatically load when launching any Office application."
+},
+"office_postscript": {
+"ttps": [
+"T1059",
+"T1137",
+"T1203"
+],
+"description": "Microsoft Word created a PostScript file possibly indicative of an exploit"
+},
+"office_security": {
+"ttps": [
+"T1089"
+],
+"description": "Attempts to modify Microsoft Office security settings"
+},
+"office_suspicious_processes": {
+"ttps": [
+"T1064",
+"T1500"
+],
+"description": "Office document spawned a series of suspicious child processes"
+},
+"office_vb_load": {
+"ttps": [
+"T1059",
+"T1137",
+"T1204"
+],
+"description": "Office loads VB DLLs, indicative of Office Macros"
+},
+"office_wmi_load": {
+"ttps": [
+"T1059",
+"T1137",
+"T1204"
+],
+"description": "Office loads WMI DLLs, indicative of Office Macros executing WMI commands"
+},
+"office_write_exe": {
+"ttps": [
+"T1137"
+],
+"description": "An office file wrote an executable file to disk"
+},
+"okrum_mutexes": {
+"ttps": [],
+"description": "Creates known Ke3chang Okrum mutexes"
+},
+"orcusrat_behavior": {
+"ttps": [
+"T1219"
+],
+"description": "Detects OrcusRAT Behavior"
+},
+"origin_langid": {
+"ttps": [],
+"description": "Unconventionial binary language"
+},
+"origin_resource_langid": {
+"ttps": [],
+"description": "Unconventionial language used in binary resources"
+},
+"overlay": {
+"ttps": [],
+"description": "Sample contains Overlay data"
+},
+"overwrites_accessibility_utility": {
+"ttps": [
+"T1015"
+],
+"description": "Overwrites an accessibility feature binary for Windows login bypass, persistence or privilege escalation"
+},
+"overwrites_admin_password": {
+"ttps": [
+"T1098"
+],
+"description": "Overwrites local Administrator password"
+},
+"owa_web_shell_files": {
+"ttps": [
+"T1505"
+],
+"description": "Writes to the Exchange OWA folder, typically seen in Outlook Web Access web shells"
+},
+"packer_armadillo_mutex": {
+"ttps": [
+"T1045"
+],
+"description": "Detected Armadillo packer using a known mutex"
+},
+"packer_armadillo_regkey": {
+"ttps": [
+"T1045"
+],
+"description": "Detected Armadillo packer using a known registry key"
+},
+"packer_aspack": {
+"ttps": [
+"T1045"
+],
+"description": "Executable file is packed/obfuscated with ASPack"
+},
+"packer_aspirecrypt": {
+"ttps": [
+"T1045"
+],
+"description": ".NET executable is packed/obfuscated with AspireCrypt"
+},
+"packer_bedsprotector": {
+"ttps": [
+"T1045"
+],
+"description": ".NET executable is packed/obfuscated with ConfuserExMod BedsProtector"
+},
+"packer_confuser": {
+"ttps": [
+"T1045"
+],
+"description": ".NET file is packed/obfuscated with Confuser"
+},
+"packer_enigma": {
+"ttps": [
+"T1045"
+],
+"description": "Executable file is packed/obfuscated with Enigma"
+},
+"packer_entropy": {
+"ttps": [
+"T1045"
+],
+"description": "The binary likely contains encrypted or compressed data"
+},
+"packer_mpress": {
+"ttps": [
+"T1045"
+],
+"description": "Executable file is packed/obfuscated with MPRESS"
+},
+"packer_nate": {
+"ttps": [
+"T1045"
+],
+"description": "Executable file is packed/obfuscated with Nate"
+},
+"packer_nspack": {
+"ttps": [
+"T1045"
+],
+"description": "Executable file is packed/obfuscated with NsPack"
+},
+"packer_smartassembly": {
+"ttps": [
+"T1045"
+],
+"description": ".NET file is packed/obfuscated with SmartAssembly"
+},
+"packer_spices": {
+"ttps": [
+"T1045"
+],
+"description": ".NET executable is packed/obfuscated with 9Rays.Net Spices.Net Obfuscator"
+},
+"packer_themida": {
+"ttps": [
+"T1045"
+],
+"description": "Executable file is packed/obfuscated with Themida"
+},
+"packer_titan": {
+"ttps": [
+"T1045"
+],
+"description": "Executable file is packed/obfuscated with Titan"
+},
+"packer_unknown_pe_section_name": {
+"ttps": [
+"T1045"
+],
+"description": "The binary contains an unknown PE section name indicative of packing"
+},
+"packer_upx": {
+"ttps": [
+"T1045"
+],
+"description": "The executable is compressed using UPX"
+},
+"packer_vmprotect": {
+"ttps": [
+"T1045"
+],
+"description": "The executable is likely packed with VMProtect"
+},
+"packer_yoda": {
+"ttps": [
+"T1045"
+],
+"description": "Executable file is packed/obfuscated with Y0da"
+},
+"parallax_mutexes": {
+"ttps": [
+"T1219"
+],
+"description": "Creates a known Parallax RAT mutex"
+},
+"pdf_annot_urls_checker": {
+"ttps": [],
+"description": "The PDF contains a Link Annotation"
+},
+"pe_cert_invalid_signature": {
+"ttps": [
+"T1553.002",
+"T1036"
+],
+"description": "PE Authenticode signature failed cryptographic verification (tampered, revoked, or unresolvable chain)"
+},
+"pe_cert_self_signed": {
+"ttps": [
+"T1553.002"
+],
+"description": "PE is signed with a self-signed certificate (no trusted CA chain)"
+},
+"pe_cert_suspicious_issuer": {
+"ttps": [
+"T1553.002"
+],
+"description": ""
+},
+"pe_compile_timestomping": {
+"ttps": [
+"T1099"
+],
+"description": "Binary compilation timestomping detected"
+},
+"pe_deep_entrypoint": {
+"ttps": [
+"T1027"
+],
+"description": "The PE entry point is located unusually far into its section, indicative of an appended packer stub"
+},
+"pe_entrypoint_in_non_code_section": {
+"ttps": [
+"T1027"
+],
+"description": ""
+},
+"pe_entrypoint_outside_sections": {
+"ttps": [
+"T1027"
+],
+"description": ""
+},
+"pe_exports_in_executable": {
+"ttps": [
+"T1027"
+],
+"description": "A PE executable (not DLL) exports symbols, which is unusual and may indicate a dual-mode loader or packer that exposes its own entry points"
+},
+"pe_section_vsize_rsize_anomaly": {
+"ttps": [
+"T1027"
+],
+"description": "A PE section has a virtual size significantly larger than its raw size, consistent with packed code expanding into virtual memory at runtime"
+},
+"pe_tls_callbacks": {
+"ttps": [
+"T1027",
+"T1055"
+],
+"description": "The PE file contains TLS callbacks which execute before the entry point and before debugger attachment, commonly used by packers for anti-analysis or pre-EP decryption"
+},
+"pe_writable_executable_section": {
+"ttps": [
+"T1027"
+],
+"description": "A PE section has both write and execute permissions (W+X), indicating a self-modifying stub or in-place unpacker"
+},
+"pendingfilerenameoperations_Operations": {
+"ttps": [
+"T1112",
+"T1562",
+"T1562.001"
+],
+"description": "Attempts to hijack existing resources for execution and persistence using PendingFileRename operation"
+},
+"per_file_acl_token_check": {
+"ttps": [
+"T1485",
+"T1069"
+],
+"description": "Performs high-volume NtQueryInformationToken calls for TokenUser and TokenGroups, indicative of wiper/ransomware checking whether it has write permission to each file"
+},
+"persistence_ads": {
+"ttps": [
+"T1096"
+],
+"description": "Attempts to interact with an Alternate Data Stream (ADS)"
+},
+"persistence_autorun": {
+"ttps": [
+"T1060"
+],
+"description": "Installs itself for autorun at Windows startup"
+},
+"persistence_autorun_tasks": {
+"ttps": [
+"T1053",
+"T1112"
+],
+"description": "Installs itself for autorun at Windows startup"
+},
+"persistence_bootexecute": {
+"ttps": [
+"T1060"
+],
+"description": "Installs a native executable to run on early Windows boot"
+},
+"persistence_ifeo": {
+"ttps": [
+"T1183"
+],
+"description": "Modifies Image File Execution Options, indicative of process injection or persistence"
+},
+"persistence_rdp_registry": {
+"ttps": [
+"T1021",
+"T1112"
+],
+"description": "Modifies Terminal Server registry keys for persistence"
+},
+"persistence_rdp_shadowing": {
+"ttps": [
+"T1021"
+],
+"description": "Writes to the Terminal Server registry set, potentially for RDP shadowing and persistence."
+},
+"persistence_registry_script": {
+"ttps": [
+"T1059",
+"T1112"
+],
+"description": "Stores JavaScript or a script command in the registry, likely for fileless persistence"
+},
+"persistence_safeboot": {
+"ttps": [
+"T1060"
+],
+"description": "Adds itself to the Safe Mode boot to ensure its start"
+},
+"persistence_service": {
+"ttps": [
+"T1050"
+],
+"description": "Created a service that was not started"
+},
+"persistence_shim_database": {
+"ttps": [
+"T1138"
+],
+"description": "Registers an application compatibility shim database for persistence"
+},
+"persistence_silent_process_exit": {
+"ttps": [
+"T1183"
+],
+"description": "Modifies Silent Process Exit Options, indicative of process injection or persistence"
+},
+"persistence_via_autodial_dll_registry": {
+"ttps": [
+"T1112",
+"T1547"
+],
+"description": "Attempt to load malicious DLL when Winsock library (ws2_32.dll) is loaded"
+},
+"persistence_windows_recovery_resetconfig": {
+"ttps": [
+"T1542"
+],
+"description": "Writes Windows Recovery ResetConfig.xml for persistence across system resets"
+},
+"persistence_windows_setup_autounattend": {
+"ttps": [],
+"description": "Creates autounattend.xml on Windows Setup media after identifying boot.wim"
+},
+"persists_dev_util": {
+"ttps": [
+"T1118"
+],
+"description": "Attempts to bypass application allowlisting by copying and persisting .NET utility"
+},
+"phishing_kit_detected": {
+"ttps": [
+"T1111",
+"T1193",
+"T1140"
+],
+"description": "Phishing Kit Detected, sample is trying to harvest credentials"
+},
+"phorpiex_mutexes": {
+"ttps": [],
+"description": "Creates known Phorpiex mutexes"
+},
+"physical_drive_access": {
+"ttps": [
+"T1067"
+],
+"description": "Attempted to write directly to a physical drive"
+},
+"polymorphic": {
+"ttps": [],
+"description": "Creates a slightly modified copy of itself"
+},
+"pony_behavior": {
+"ttps": [],
+"description": "Exhibits behavior characteristic of Pony malware"
+},
+"potential_WebShell_Via_ScreenConnectServer": {
+"ttps": [
+"T1566",
+"T1218.001"
+],
+"description": "Uses ScreenConnect for executing scripts"
+},
+"potential_location_discovery_via_unusual_process": {
+"ttps": [
+"T1016",
+"T1016.001"
+],
+"description": "Attempts to perform browser or internet location discovery from an unusual process"
+},
+"potential_overwrite_mbr": {
+"ttps": [
+"T1067"
+],
+"description": "Wrote 512 bytes to physical drive potentially indicative of overwriting the Master Boot Record (MBR)"
+},
+"potential_protocol_tunneling_via_legit_utilities": {
+"ttps": [
+"T1572"
+],
+"description": "Attempts to use legit utilities to potentially tunnel network traffic"
+},
+"potential_protocol_tunneling_via_qemu": {
+"ttps": [
+"T1572"
+],
+"description": "Attempts to use legit utilities to potentially tunnel network traffic via QEMU emulator"
+},
+"poullight_files": {
+"ttps": [
+"T1003",
+"T1113",
+"T1115"
+],
+"description": "Poullight infostealer file artifacts detected"
+},
+"powerpool_mutexes": {
+"ttps": [],
+"description": "Creates known PowerPool mutexes"
+},
+"powershell_command_suspicious": {
+"ttps": [
+"T1064",
+"T1086"
+],
+"description": "Attempts to execute suspicious powershell command arguments"
+},
+"powershell_download": {
+"ttps": [
+"T1064",
+"T1086"
+],
+"description": "Data downloaded by powershell script"
+},
+"powershell_history_save_mod": {
+"ttps": [
+"T1562",
+"T1562.003"
+],
+"description": "Attempts to modify or disable PowerShell history logs."
+},
+"powershell_network_connection": {
+"ttps": [
+"T1064",
+"T1086"
+],
+"description": "PowerShell attempted to make a network connection"
+},
+"powershell_renamed": {
+"ttps": [
+"T1064",
+"T1086"
+],
+"description": "Powershell arguments were seen on a command line but powershell.exe was not called. Likely indictive of renamed/obfuscated powershell.exe or defining arguments in variables for later use"
+},
+"powershell_renamed_commandline": {
+"ttps": [
+"T1059"
+],
+"description": "PowerShell has likely been renamed in a command line"
+},
+"powershell_request": {
+"ttps": [
+"T1086",
+"T1071"
+],
+"description": "Powershell is sending data to a remote host"
+},
+"powershell_reversed": {
+"ttps": [
+"T1064",
+"T1086"
+],
+"description": "Possible reversed powershell command arguments detected"
+},
+"powershell_scriptblock_logging": {
+"ttps": [
+"T1064",
+"T1086"
+],
+"description": "Suspicious behavior was detected in a PowerShell process by script block logging"
+},
+"powershell_variable_obfuscation": {
+"ttps": [
+"T1064",
+"T1086"
+],
+"description": "A powershell command using multiple variables was executed possibly indicative of obfuscation"
+},
+"prevents_safeboot": {
+"ttps": [
+"T1112",
+"T1490"
+],
+"description": "Attempts to block SafeBoot use by removing registry keys"
+},
+"privilege_elevation_check": {
+"ttps": [
+"T1033",
+"T1082"
+],
+"description": "Queries process token information to check for Administrator privileges or UAC elevation status"
+},
+"process_creation_suspicious_location": {
+"ttps": [
+"T1106"
+],
+"description": "Created a process from a suspicious location"
+},
+"process_interest": {
+"ttps": [
+"T1057"
+],
+"description": "Expresses interest in specific running processes"
+},
+"process_needed": {
+"ttps": [
+"T1057"
+],
+"description": "Repeatedly searches for a not-found process, may want to run with startbrowser=1 option"
+},
+"procmem_yara": {
+"ttps": [],
+"description": "Yara detections observed in process dumps, payloads or dropped files"
+},
+"protonbot_mutexes": {
+"ttps": [],
+"description": "Creates known ProtonBot loader mutexes"
+},
+"punch_plus_plus_pcres": {
+"ttps": [],
+"description": "Punch++ PCRE hit on an HTTP request"
+},
+"purplewave_mutexes": {
+"ttps": [],
+"description": "PurpleWave infostealer mutexes detected"
+},
+"purplewave_network_activity": {
+"ttps": [
+"T1071"
+],
+"description": "PurpleWave infostealer network activity detected"
+},
+"pysa_mutexes": {
+"ttps": [
+"T1486"
+],
+"description": "Creates known PYSA/Mespinoza ransomware mutexes"
+},
+"queries_computer_name": {
+"ttps": [
+"T1614"
+],
+"description": "Queries computer hostname"
+},
+"queries_keyboard_layout": {
+"ttps": [
+"T1614"
+],
+"description": "Queries the keyboard layout"
+},
+"queries_locale_api": {
+"ttps": [
+"T1614",
+"T1627"
+],
+"description": "Queries the computer locale (possible geofencing)"
+},
+"queries_user_name": {
+"ttps": [
+"T1614"
+],
+"description": "Queries the username"
+},
+"query_fips_reconnaissance": {
+"ttps": [
+"T1082",
+"T1008"
+],
+"description": ""
+},
+"quilclipper_behavior": {
+"ttps": [],
+"description": "QuilClipper infostealer network artifacts detected"
+},
+"quilclipper_mutexes": {
+"ttps": [],
+"description": "QuilClipper infostealer mutex detected"
+},
+"qulab_files": {
+"ttps": [],
+"description": "Creates Qulab/MASAD information stealer files"
+},
+"qulab_mutexes": {
+"ttps": [],
+"description": "Creates Qulab/MASAD information stealer mutexes"
+},
+"raccoon_behavior": {
+"ttps": [],
+"description": "Detects Raccoon Behavior"
+},
+"ransomware_attribute_stripping": {
+"ttps": [
+"T1486"
+],
+"description": "Strips file attributes to bypass read-only restrictions on a large number of files, possibly prior to ransomware/wiper destruction"
+},
+"ransomware_dmalocker": {
+"ttps": [
+"T1486"
+],
+"description": "Exhibits behavior characteristic of DMALocker ransomware"
+},
+"ransomware_extension_hijack": {
+"ttps": [
+"T1486",
+"T1564"
+],
+"description": "Modifies registry keys for file-extension hijacking, possible ransomware behavior"
+},
+"ransomware_extensions_generic": {
+"ttps": [
+"T1486"
+],
+"description": "Appends generic ransomware file extension to files that have been encrypted"
+},
+"ransomware_extensions_known": {
+"ttps": [
+"T1486"
+],
+"description": "Appends known ransomware file extension to files that have been encrypted"
+},
+"ransomware_file_modifications": {
+"ttps": [
+"T1486"
+],
+"description": "Exhibits possible ransomware or wiper file modification behavior"
+},
+"ransomware_files": {
+"ttps": [
+"T1486"
+],
+"description": "Creates a known ransomware decryption instruction / key file."
+},
+"ransomware_iocp_asynchronous_encryption": {
+"ttps": [
+"T1486"
+],
+"description": "Binds a large number of files to I/O Completion Ports (IOCP), possible ransomware asynchronous encryption"
+},
+"ransomware_message": {
+"ttps": [
+"T1486"
+],
+"description": "Writes a potential ransom message to disk"
+},
+"ransomware_radamant": {
+"ttps": [
+"T1486"
+],
+"description": "Exhibits behavior characteristic of Radamant ransomware"
+},
+"ransomware_recyclebin": {
+"ttps": [
+"T1485"
+],
+"description": "Empties the Recycle Bin, indicative of ransomware"
+},
+"ransomware_revil_regkey": {
+"ttps": [
+"T1486"
+],
+"description": "Detects a registry key set by REvil/Sodinokibi."
+},
+"ransomware_stopdjvu": {
+"ttps": [
+"T1486"
+],
+"description": "Exhibits behavior characteristic of STOP/DJVU ransomware"
+},
+"rat_beebus_mutexes": {
+"ttps": [
+"T1219"
+],
+"description": "Creates known Beebus mutexes"
+},
+"rat_fynloski_mutexes": {
+"ttps": [
+"T1219"
+],
+"description": "Creates known Fynloski/DarkComet mutexes"
+},
+"rat_luminosity": {
+"ttps": [
+"T1219"
+],
+"description": "Exhibits behavior characteristic of Luminosity Link RAT"
+},
+"rat_nanocore": {
+"ttps": [
+"T1219"
+],
+"description": "Exhibits behavior characteristic of Nanocore RAT"
+},
+"rat_pcclient": {
+"ttps": [
+"T1219"
+],
+"description": "Creates known PcClient mutex and/or file changes."
+},
+"rat_plugx_mutexes": {
+"ttps": [
+"T1219"
+],
+"description": "Creates known PlugX mutexes"
+},
+"rat_poisonivy_mutexes": {
+"ttps": [],
+"description": "Creates known Poison Ivy mutexes"
+},
+"rat_quasar_mutexes": {
+"ttps": [],
+"description": "Creates known Quasar mutexes"
+},
+"rat_senna_mutexes": {
+"ttps": [],
+"description": "Creates known Senna Spy mutexes"
+},
+"rat_spynet": {
+"ttps": [
+"T1219"
+],
+"description": "Creates known SpyNet mutexes and/or registry changes."
+},
+"rat_xtreme_mutexes": {
+"ttps": [
+"T1219"
+],
+"description": "Creates known XtremeRAT mutexes"
+},
+"ratsnif_mutexes": {
+"ttps": [
+"T1219"
+],
+"description": "Creates known Ratsnif mutexes"
+},
+"rdptcp_key": {
+"ttps": [
+"T1112",
+"T1137"
+],
+"description": "Writes to the RDP-Tcp registry key related to Remote Desktop."
+},
+"read_file_raw_disk_access": {
+"ttps": [
+"T1006",
+"T1561.002",
+"T1542.003"
+],
+"description": "Reads the raw physical disk, bypassing standard file system protections. Used by wipers to parse the MFT, or to prepare to install a bootkit."
+},
+"reads_files": {
+"ttps": [],
+"description": "Reads files from disk"
+},
+"reads_memory_remote_process": {
+"ttps": [],
+"description": "Reads from the memory of another process"
+},
+"reads_password_database": {
+"ttps": [
+"T1555",
+"T1555.005"
+],
+"description": "A file with a password database extension was accessed"
+},
+"reads_self": {
+"ttps": [],
+"description": "Reads data out of its own binary image"
+},
+"recon_ai_software": {
+"ttps": [
+"T1518"
+],
+"description": "Searches for installed AI or machine-learning software"
+},
+"recon_beacon": {
+"ttps": [
+"T1041",
+"T1082"
+],
+"description": "A process sent information about the computer to a remote location."
+},
+"recon_checkip": {
+"ttps": [],
+"description": "Looks up the external IP address"
+},
+"recon_fingerprint": {
+"ttps": [
+"T1012",
+"T1082"
+],
+"description": "Collects information to fingerprint the system"
+},
+"recon_programs": {
+"ttps": [
+"T1012",
+"T1082",
+"T1518"
+],
+"description": "Collects information about installed applications"
+},
+"recon_systeminfo": {
+"ttps": [
+"T1082"
+],
+"description": "Collects information on the system (ipconfig, netstat, systeminfo)"
+},
+"registers_vectored_exception_handler": {
+"ttps": [
+"T1055",
+"T1574"
+],
+"description": "Registers a vectored exception handler (VEH), possibly to hijack execution flow"
+},
+"registry_credential_dumping": {
+"ttps": [
+"T1003"
+],
+"description": "Dumps credentials from the registry using the Windows reg utility"
+},
+"registry_credential_store_access": {
+"ttps": [
+"T1003"
+],
+"description": "Accessed credential storage registry keys"
+},
+"registry_lsa_secrets_access": {
+"ttps": [
+"T1003"
+],
+"description": "Accesses LSA Secrets that are stored in registry"
+},
+"regsvr32_squiblydoo_dll_load": {
+"ttps": [
+"T1086",
+"T1117"
+],
+"description": "RegSvr32 loaded a DLL related the to squiblydoo application control bypass technique"
+},
+"remcos_files": {
+"ttps": [
+"T1219"
+],
+"description": "Creates known Remcos directories and/or files"
+},
+"remcos_mutexes": {
+"ttps": [
+"T1219"
+],
+"description": "Creates known Remcos mutexes"
+},
+"remcos_regkeys": {
+"ttps": [
+"T1112",
+"T1219"
+],
+"description": "Creates known Remcos registry keys"
+},
+"remcos_shell_code_dynamic_wrapper_x": {
+"ttps": [
+"T1059.005",
+"T1059.007"
+],
+"description": "Attempts to load dynwrapx.dll to inject a shellcode"
+},
+"removes_networking_icon": {
+"ttps": [
+"T1112"
+],
+"description": "Removes Networking icon from Start menu, Taskbar and notifications"
+},
+"removes_pinned_programs": {
+"ttps": [
+"T1112"
+],
+"description": "Removes Start menu and Taskbar pinned programs"
+},
+"removes_security_maintenance_icon": {
+"ttps": [
+"T1112"
+],
+"description": "Removes Security and Maintenance icon from Start menu, Taskbar and notifications"
+},
+"removes_startmenu_defaults": {
+"ttps": [
+"T1112"
+],
+"description": "Removes default programs, folders and network connections from Start menu"
+},
+"removes_username_startmenu": {
+"ttps": [
+"T1112"
+],
+"description": "Removes Username from Start menu"
+},
+"removes_windows_defender_contextmenu": {
+"ttps": [
+"T1089"
+],
+"description": "Attempts to remove Windows Defender from context menu"
+},
+"removes_windows_defender_updates": {
+"ttps": [
+"T1562",
+"T1562.001"
+],
+"description": "Attempts to remove Windows Defender definition updates"
+},
+"removes_zoneid_ads": {
+"ttps": [
+"T1096"
+],
+"description": "Attempts to remove evidence of file being downloaded from the Internet"
+},
+"renamer_mutexes": {
+"ttps": [],
+"description": "Creates known Renamer mutexes"
+},
+"resumethread_remote_process": {
+"ttps": [
+"T1055"
+],
+"description": "Resumed a thread in another process"
+},
+"revil_mutexes": {
+"ttps": [
+"T1486"
+],
+"description": "Creates known REvil/Sodinokibi ransomware mutexes"
+},
+"rig_js": {
+"ttps": [
+"T1064"
+],
+"description": "Executes obfuscated JavaScript indicative of RIG Exploit Kit"
+},
+"rmm_artifact_written": {
+"ttps": [
+"T1219"
+],
+"description": "RMM tool installation, configuration, enrollment, state, or log artifact written"
+},
+"rtf_anomaly_characterset": {
+"ttps": [
+"T1137"
+],
+"description": "The RTF file has an unknown character set"
+},
+"rtf_anomaly_version": {
+"ttps": [
+"T1137"
+],
+"description": "The RTF file has an unknown version"
+},
+"rtf_aslr_bypass": {
+"ttps": [
+"T1137",
+"T1203"
+],
+"description": "The RTF file contains a potential ASLR bypass"
+},
+"rtf_embedded_content": {
+"ttps": [
+"T1137"
+],
+"description": "The RTF file contains embedded content"
+},
+"rtf_embedded_office_file": {
+"ttps": [
+"T1137"
+],
+"description": ""
+},
+"rtf_exploit_static": {
+"ttps": [
+"T1137",
+"T1203"
+],
+"description": "The RTF file contains an object with potential exploit code"
+},
+"satan_mutexes": {
+"ttps": [
+"T1486"
+],
+"description": "Creates a known Satan ransomware variant mutex"
+},
+"scrcons_wmi_script_consumer": {
+"ttps": [
+"T1047"
+],
+"description": "Windows Management Instrumentation (WMI) script consumer process was launched indicating script execution or using an event consumer for persistence"
+},
+"script_archive_execution": {
+"ttps": [
+"T1553",
+"T1105"
+],
+"description": "Executes a scipt from within an archive file"
+},
+"script_created_process": {
+"ttps": [
+"T1064"
+],
+"description": "A script process created a new process"
+},
+"script_network_activity": {
+"ttps": [
+"T1064"
+],
+"description": "A script process initiated network activity"
+},
+"script_tool_executed": {
+"ttps": [
+"T1064"
+],
+"description": "A scripting utility was executed"
+},
+"section_mapping_injection": {
+"ttps": [
+"T1055"
+],
+"description": "Maps a shared memory section into both the local and a remote process, possibly to inject code without using WriteProcessMemory"
+},
+"secure_login_phishing": {
+"ttps": [
+"T1192"
+],
+"description": "'{0}' in HTML Title but connection is not HTTPS. Possibly indicative of phishing."
+},
+"securityxploded_modules": {
+"ttps": [
+"T1003"
+],
+"description": "Sample executed known SecurityXploded programs"
+},
+"set_clipboard_data": {
+"ttps": [],
+"description": "Set clipboard data."
+},
+"sets_autoconfig_url": {
+"ttps": [
+"T1090"
+],
+"description": "Sets an Autoconfig URL, likely to hijack browser settings."
+},
+"shifu_behavior": {
+"ttps": [],
+"description": "Exhibits behavior characteristics of Shifu malware."
+},
+"sigma_events": {
+"ttps": [],
+"description": "Sigma rule matches detected in Windows Event Logs"
+},
+"silverlight_js": {
+"ttps": [
+"T1064"
+],
+"description": "Executes obfuscated JavaScript containing a Silverlight object indicative of an exploit attempt"
+},
+"similarity_match": {
+"ttps": [],
+"description": "Code or structural similarity match to a malware family"
+},
+"snake_ransom_mutexes": {
+"ttps": [
+"T1486"
+],
+"description": "Creates a known Snake ransomware mutex"
+},
+"sniffer_winpcap": {
+"ttps": [
+"T1040"
+],
+"description": "Installs WinPCAP"
+},
+"sodinokibi_behavior": {
+"ttps": [
+"T1486"
+],
+"description": "Detects Agent Sodinokibi Behavior"
+},
+"spawns_dev_util": {
+"ttps": [
+"T1118"
+],
+"description": "Application allowlisting bypass and injection detected"
+},
+"spicyhotpot_behavior": {
+"ttps": [
+"T1014"
+],
+"description": "SpicyHotPot browser hijacking rootkit artificats detected"
+},
+"spoofs_procname": {
+"ttps": [
+"T1036"
+],
+"description": "Spoofs its process name and/or associated pathname to appear as a legitimate process"
+},
+"spooler_access": {
+"ttps": [],
+"description": "Writes to the spooler folder, potential exploitation or printer driver install"
+},
+"spooler_svc_start": {
+"ttps": [],
+"description": "Executes the printer spooler process, potential exploitation"
+},
+"spreading_autoruninf": {
+"ttps": [
+"T1091"
+],
+"description": "Creates an autorun.inf file"
+},
+"squiblydoo_bypass": {
+"ttps": [
+"T1086",
+"T1117"
+],
+"description": "Attempts to bypass application controls using the squiblydoo technique"
+},
+"squiblytwo_bypass": {
+"ttps": [
+"T1086",
+"T1117"
+],
+"description": "Attempts to bypass application controls using the squiblytwo technique"
+},
+"stack_pivot": {
+"ttps": [
+"T1203"
+],
+"description": "Stack pivoting was detected when using a critical API"
+},
+"stack_pivot_file_created": {
+"ttps": [
+"T1203"
+],
+"description": "A file was created using stack pivoting"
+},
+"stack_pivot_process_create": {
+"ttps": [
+"T1203"
+],
+"description": "A process was created using stack pivoting"
+},
+"static_authenticode": {
+"ttps": [
+"T1116"
+],
+"description": "Presents an Authenticode digital signature"
+},
+"static_dotnet_anomaly": {
+"ttps": [],
+"description": "Anomalous .NET characteristics"
+},
+"static_java": {
+"ttps": [],
+"description": "JAR file contains suspicious characteristics"
+},
+"static_pdf": {
+"ttps": [
+"T1204"
+],
+"description": "The PDF file contains suspicious characteristics"
+},
+"static_pe_anomaly": {
+"ttps": [],
+"description": "Anomalous binary characteristics"
+},
+"static_pe_pdbpath": {
+"ttps": [],
+"description": "The PE file contains a PDB path"
+},
+"static_versioninfo_anomaly": {
+"ttps": [],
+"description": "Unusual version info supplied for binary"
+},
+"stealth_childproc": {
+"ttps": [],
+"description": "Forces a created process to be the child of an unrelated process"
+},
+"stealth_file": {
+"ttps": [
+"T1158"
+],
+"description": "Creates a hidden or system file"
+},
+"stealth_hidden_extension": {
+"ttps": [
+"T1054",
+"T1158"
+],
+"description": "Attempts to modify Explorer settings to prevent file extensions from being displayed"
+},
+"stealth_hiddenreg": {
+"ttps": [
+"T1054",
+"T1158"
+],
+"description": "Attempts to modify Explorer settings to prevent hidden files from being displayed"
+},
+"stealth_hide_notifications": {
+"ttps": [
+"T1054"
+],
+"description": "Attempts to modify user notification settings"
+},
+"stealth_network": {
+"ttps": [],
+"description": "Network activity detected but not expressed in monitor API logs"
+},
+"stealth_system_procname": {
+"ttps": [
+"T1036"
+],
+"description": "Created a process named as a common system process"
+},
+"stealth_timeout": {
+"ttps": [
+"T1497"
+],
+"description": "Possible date expiration check, exits too soon after checking local time"
+},
+"stealth_webhistory": {
+"ttps": [
+"T1070"
+],
+"description": "Clears web history"
+},
+"stealth_window": {
+"ttps": [
+"T1143"
+],
+"description": "A process created a hidden window"
+},
+"stop_ransom_mutexes": {
+"ttps": [
+"T1486"
+],
+"description": "Creates a known STOP ransomware variant mutex"
+},
+"stop_ransomware_cmd": {
+"ttps": [],
+"description": "STOP ransomware command line behavior detected"
+},
+"stop_ransomware_registry": {
+"ttps": [],
+"description": "STOP ransomware registry artifacts detected"
+},
+"store_executable_registry": {
+"ttps": [
+"T1027"
+],
+"description": "Stores an executable bytes in Registry for possible future loading"
+},
+"sundown_js": {
+"ttps": [
+"T1064"
+],
+"description": "Executes obfuscated JavaScript indicative of Sundown/Nebula Exploit Kit"
+},
+"suricata_alert": {
+"ttps": [],
+"description": "Created network traffic indicative of malicious activity"
+},
+"suspicious_browser_arguments": {
+"ttps": [
+"T1562",
+"T1564",
+"T1218"
+],
+"description": "Executed a browser with suspicious arguments"
+},
+"suspicious_certutil_use": {
+"ttps": [
+"T1130"
+],
+"description": "Suspicious use of certutil was detected"
+},
+"suspicious_command_tools": {
+"ttps": [
+"T1202"
+],
+"description": "Uses suspicious command line tools or Windows utilities"
+},
+"suspicious_communication_trusted_site": {
+"ttps": [
+"T1071"
+],
+"description": "Suspicious communication with abused trusted site"
+},
+"suspicious_execution_via_dotnet_remoting": {
+"ttps": [
+"T1218"
+],
+"description": "Attempts to execute via DotNet system runtime remoting to execute malicious assembly via named pipes"
+},
+"suspicious_html_body": {
+"ttps": [
+"T1566.001"
+],
+"description": "Sample contains suspicious HTML body"
+},
+"suspicious_html_name": {
+"ttps": [
+"T1566.001"
+],
+"description": "Sample contains suspicious HTML name"
+},
+"suspicious_html_title": {
+"ttps": [
+"T1566.001"
+],
+"description": "Sample contains suspicious HTML title"
+},
+"suspicious_http_timeouts": {
+"ttps": [
+"T1071.001"
+],
+"description": ""
+},
+"suspicious_iocontrol_codes": {
+"ttps": [
+"T1067"
+],
+"description": "Uses suspicious IO control codes, indicative of disk enumeration or a bootkit/wiper"
+},
+"suspicious_java_execution_via_win_scripts": {
+"ttps": [
+"T1059"
+],
+"description": "Attempts to execute JAR files via Win Scripts to bypass whitelisting"
+},
+"suspicious_js_script": {
+"ttps": [
+"T1064"
+],
+"description": "Suspicious JavaScript was executed by a script process"
+},
+"suspicious_mpcmdrun_use": {
+"ttps": [
+"T1105"
+],
+"description": "Suspicious use of MpCmdRun was detected"
+},
+"suspicious_ntdll_disk_load": {
+"ttps": [
+"T1562.001",
+"T1055"
+],
+"description": "Loads clean ntdll.dll from disk, possibly for syscall/anti-EDR"
+},
+"suspicious_ping_use": {
+"ttps": [],
+"description": "A ping command was executed with the -n argument possibly to delay analysis"
+},
+"suspicious_tld": {
+"ttps": [],
+"description": "Resolves a suspicious Top Level Domain (TLD)"
+},
+"sysinternals_psexec": {
+"ttps": [
+"T1203"
+],
+"description": "PSExec was executed"
+},
+"sysinternals_tools": {
+"ttps": [],
+"description": "Executed a sysinternals tool"
+},
+"system_account_discovery_cmd": {
+"ttps": [
+"T1059",
+"T1082",
+"T1087"
+],
+"description": "Collects system account information via command line"
+},
+"system_currently_loggedin_user_cmd": {
+"ttps": [
+"T1082",
+"T1059"
+],
+"description": "Queries for the currently logged-in user"
+},
+"system_info_discovery_cmd": {
+"ttps": [
+"T1082",
+"T1059"
+],
+"description": "Collects system information via command line"
+},
+"system_info_discovery_pwsh": {
+"ttps": [
+"T1059",
+"T1082"
+],
+"description": "Collects system information via PowerShell"
+},
+"system_network_discovery_cmd": {
+"ttps": [
+"S0103",
+"S0359"
+],
+"description": "Collects system network information via command line"
+},
+"system_network_discovery_pwsh": {
+"ttps": [
+"T1016",
+"T1059",
+"T1082"
+],
+"description": "Collects system network information via PowerShell"
+},
+"system_user_discovery_cmd": {
+"ttps": [
+"T1033",
+"T1059",
+"T1082"
+],
+"description": "Collects system owner/user information via command line"
+},
+"takeownership_check": {
+"ttps": [
+"T1222.001",
+"T1485"
+],
+"description": "Looks up SeTakeOwnershipPrivilege repeatedly, likely taking file ownership restrictions as preparation for ransomware/wiper destruction or information theft"
+},
+"tamper_chromium_browser_extension": {
+"ttps": [
+"T1176"
+],
+"description": "Non-browser process modifies Chromium extension source files"
+},
+"tampers_etw": {
+"ttps": [
+"T1054"
+],
+"description": "Tampers with ETW"
+},
+"tampers_powershell_logging": {
+"ttps": [
+"T1054"
+],
+"description": "Tampers with PowerShell logging options"
+},
+"targeted_flame": {
+"ttps": [],
+"description": "Shows some indicators associated with the Flame malware"
+},
+"terminates_remote_process": {
+"ttps": [],
+"description": "Terminates another process"
+},
+"territorial_disputes_sigs": {
+"ttps": [],
+"description": "Creates an indicator observed in Territorial Disputes report"
+},
+"thread_unbacked_memory": {
+"ttps": [
+"T1055"
+],
+"description": "Creates a thread executing from dynamically allocated (unbacked) memory rather than a file on disk, likely to execute shellcode"
+},
+"threatfox": {
+"ttps": [],
+"description": "Threatfox indicator matched"
+},
+"tinba_behavior": {
+"ttps": [],
+"description": "Exhibits behavior characteristics of Tinba malware"
+},
+"transient_kernel_driver": {
+"ttps": [
+"T1485",
+"T1014",
+"T1543.003",
+"T1547.006"
+],
+"description": "Installs a kernel driver and deletes it within the same run, indicative of BYOVD to bypass EDR or provide disk access for wipers and then removing forensic traces of the driver"
+},
+"trickbot_mutex": {
+"ttps": [],
+"description": "Attempts to create a known TrickBot mutex."
+},
+"trickbot_task_delete": {
+"ttps": [
+"T1107"
+],
+"description": "Exhibits behavior characteristic of TrickBot banker trojan"
+},
+"trochilusrat_apis": {
+"ttps": [
+"T1219"
+],
+"description": "TrochilusRAT behavior detected"
+},
+"troldesh_behavior": {
+"ttps": [],
+"description": "Exhibits behavior characteristic of Troldesh ransomware"
+},
+"uac_bypass_cmstp": {
+"ttps": [
+"T1088"
+],
+"description": "Uses cmstp.exe sendkeys technique to bypass User Access Control (UAC)"
+},
+"uac_bypass_cmstpcom": {
+"ttps": [
+"T1218"
+],
+"description": "UAC bypass via CMSTP COM interface detected"
+},
+"uac_bypass_delegateexecute_sdclt": {
+"ttps": [
+"T1088"
+],
+"description": "Uses delegate execute sdclt technique to bypass User Access Control (UAC)"
+},
+"uac_bypass_eventvwr": {
+"ttps": [
+"T1088"
+],
+"description": "Uses eventvwr technique to bypass User Access Control (UAC)"
+},
+"uac_bypass_fodhelper": {
+"ttps": [
+"T1548"
+],
+"description": "Uses fodhelper.exe sendkeys technique to bypass User Access Control (UAC)"
+},
+"uac_bypass_windows_Backup": {
+"ttps": [
+"T1548",
+"T1548.002"
+],
+"description": "Attempts to use Windows Backup and Restore (sdclt.exe) to bypass UAC"
+},
+"uiautomationcore_load": {
+"ttps": [],
+"description": "Process loads UIAutomationCore.dll, potentially for evasion or execution."
+},
+"unbacked_amsi_patching": {
+"ttps": [
+"T1562.001"
+],
+"description": "Attempted to patch AMSI (Anti-Malware Scan Interface) by writing into amsi.dll or AmsiScanBuffer from dynamically allocated (unbacked) memory"
+},
+"unbacked_api_resolution": {
+"ttps": [
+"T1129",
+"T1055"
+],
+"description": ""
+},
+"unbacked_bind_shell": {
+"ttps": [
+"T1090",
+"T1570"
+],
+"description": "Bound a network socket to listen for inbound connections from dynamically allocated (unbacked) memory, indicating a fileless TCP bind shell or P2P"
+},
+"unbacked_com_instantiation": {
+"ttps": [
+"T1047",
+"T1559"
+],
+"description": "Attempted to use a COM object (CoCreateInstance) from dynamically allocated (unbacked) memory, possibly for WMI reconnaissance or DCOM lateral movement"
+},
+"unbacked_crypto_operations": {
+"ttps": [
+"T1027",
+"T1573"
+],
+"description": "Invoked native Windows cryptographic APIs from dynamically allocated (unbacked) memory, possible encryption/decryption of payloads, c2, files or data"
+},
+"unbacked_debug_object_query": {
+"ttps": [
+"T1622"
+],
+"description": "Queried process debug port or debug object handle via NtQueryInformationProcess from dynamically allocated (unbacked) memory, indicative of shellcode performing debugger detection"
+},
+"unbacked_delay_execution": {
+"ttps": [
+"T1027",
+"T1497"
+],
+"description": "Paused execution (sleep/delay) in a thread executing in dynamically allocated (unbacked) memory, indicative of sandbox evasion or C2 sleeping between callbacks"
+},
+"unbacked_dns_resolution": {
+"ttps": [
+"T1071",
+"T1568"
+],
+"description": "Attempted to resolve a domain name from dynamically allocated (unbacked) memory"
+},
+"unbacked_dotnet_execution": {
+"ttps": [
+"T1055",
+"T1564"
+],
+"description": ""
+},
+"unbacked_etw_patching": {
+"ttps": [
+"T1562.006"
+],
+"description": "Attempted to blind ETW telemetry by writing into ntdll!EtwEventWrite from dynamically allocated (unbacked) memory — a technique used by Brute Ratel, Havoc C2, and similar offensive frameworks to suppress event-tracing visibility"
+},
+"unbacked_exception_filter": {
+"ttps": [
+"T1622",
+"T1562"
+],
+"description": "Modified exception handling mechanisms (UEF/VEH) from dynamically allocated (unbacked) memory, indicative of fileless anti-debugging or silent crash suppression"
+},
+"unbacked_file_dropping": {
+"ttps": [
+"T1105",
+"T1074"
+],
+"description": "Writes data to the filesystem from dynamically allocated (unbacked) memory"
+},
+"unbacked_hardware_breakpoint_set": {
+"ttps": [
+"T1622",
+"T1562.001"
+],
+"description": "Set hardware debug registers (Dr0-Dr3) via NtSetContextThread from dynamically allocated (unbacked) memory, indicative of HWBP-based syscall hooking used by evasive C2 frameworks (Sliver, SilentMoonwalk)"
+},
+"unbacked_library_load": {
+"ttps": [
+"T1129",
+"T1059"
+],
+"description": "Loads a new DLL where the caller address originates from dynamically allocated (unbacked) memory"
+},
+"unbacked_memory_apc_execution": {
+"ttps": [
+"T1055"
+],
+"description": "Queues an Asynchronous Procedure Call (APC) where the routine points to dynamically allocated (unbacked) memory, possibly to execute shellcode"
+},
+"unbacked_memory_network_connection": {
+"ttps": [
+"T1071",
+"T1055"
+],
+"description": "Network connection initiated from dynamically allocated (unbacked) memory, indicative of fileless C2 activity"
+},
+"unbacked_memory_protection_alteration": {
+"ttps": [
+"T1055"
+],
+"description": "Altered memory protections from dynamically allocated (unbacked) memory, indicative of self-modifying shellcode or memory patching"
+},
+"unbacked_mutex_creation": {
+"ttps": [
+"T1055",
+"T1480"
+],
+"description": "Created or queried a mutex from dynamically allocated (unbacked) memory, indicative of a fileless payload checking or creating an infection marker"
+},
+"unbacked_named_pipe_creation": {
+"ttps": [
+"T1090",
+"T1570"
+],
+"description": "Attempted to create a named pipe from dynamically allocated (unbacked) memory, possibly indicative of fileless Peer-to-Peer (P2P) SMB beacon"
+},
+"unbacked_ntdll_unhooking": {
+"ttps": [
+"T1562.001"
+],
+"description": "Read a clean copy of ntdll.dll or kernel32.dll from disk then altered memory protections and wrote into the loaded module from dynamically allocated (unbacked) memory — the canonical EDR unhooking technique"
+},
+"unbacked_privilege_escalation": {
+"ttps": [
+"T1134.001"
+],
+"description": "Enabled sensitive privileges (e.g. SeDebugPrivilege, SeTcbPrivilege) via token adjustment from dynamically allocated (unbacked) memory, indicative of shellcode preparing for privileged operations"
+},
+"unbacked_process_creation": {
+"ttps": [
+"T1055",
+"T1106"
+],
+"description": "Attempted to spawn a new child process from dynamically allocated (unbacked) memory"
+},
+"unbacked_process_enumeration": {
+"ttps": [
+"T1057"
+],
+"description": "Attempted to enumerate running processes from dynamically allocated (unbacked) memory"
+},
+"unbacked_process_mitigation_alteration": {
+"ttps": [
+"T1562"
+],
+"description": "Manipulated process mitigation policies (CFG/DEP) from dynamically allocated (unbacked) memory"
+},
+"unbacked_registry_modification": {
+"ttps": [
+"T1112",
+"T1547"
+],
+"description": "Attempted to modify the Windows registry from dynamically allocated (unbacked) memory"
+},
+"unbacked_scheduled_task_creation": {
+"ttps": [
+"T1053.005"
+],
+"description": "Created or registered a scheduled task from dynamically allocated (unbacked) memory via the Task Scheduler COM interface or SchRpcRegisterTask RPC, indicative of fileless persistence or lateral movement"
+},
+"unbacked_service_manipulation": {
+"ttps": [
+"T1543",
+"T1569"
+],
+"description": "Attempted to interact with the Service Control Manager from dynamically allocated (unbacked) memory"
+},
+"unbacked_syscall_execution": {
+"ttps": [
+"T1055",
+"T1106"
+],
+"description": "Executes syscalls where the return address or caller points to dynamically allocated (unbacked) memory"
+},
+"unbacked_token_manipulation": {
+"ttps": [
+"T1134"
+],
+"description": "Attempted to open, duplicate, or impersonate an access token from dynamically allocated (unbacked) memory, indicative of credential theft or lateral movement"
+},
+"unbacked_useragent_retrieval": {
+"ttps": [
+"T1071"
+],
+"description": "Queried the system's user-agent string from dynamically allocated (unbacked) memory, likely to use in C2 to avoid a hardcoded user-agent"
+},
+"unbacked_veh_registration": {
+"ttps": [
+"T1562",
+"T1055"
+],
+"description": "Registers a Vectored Exception Handler (VEH) where the callback function points to unbacked memory, indicating hardware breakpoint hooking or obfuscation"
+},
+"unbacked_wmi_execution": {
+"ttps": [
+"T1047"
+],
+"description": "Invoked a WMI method from a thread executing in dynamically allocated (unbacked) memory"
+},
+"upatre_behavior": {
+"ttps": [],
+"description": "Exhibits behavior characteristic of Upatre downloader"
+},
+"upatre_files": {
+"ttps": [],
+"description": "Creates known Upatre files"
+},
+"ursnif_behavior": {
+"ttps": [],
+"description": "Exhibits behavior characteristics of Ursnif spyware"
+},
+"user_enum": {
+"ttps": [
+"T1033"
+],
+"description": "Enumerates user accounts on the system"
+},
+"uses_Microsoft_HTML_Help_Executable": {
+"ttps": [
+"T1566",
+"T1218.001"
+],
+"description": "Uses Microsoft HTML Help Executable for executing PE files"
+},
+"uses_adfind": {
+"ttps": [
+"S0552"
+],
+"description": "Queries the Active Directory using AdFind"
+},
+"uses_ms_protocol": {
+"ttps": [],
+"description": "Uses a Microsoft default handler or protocol."
+},
+"uses_powershell_copyitem": {
+"ttps": [],
+"description": "Uses PowerShell for copying files"
+},
+"uses_rdp_clip": {
+"ttps": [
+"T1021"
+],
+"description": "Accesses the RDP Clip Monitor (RDP clipboard)"
+},
+"uses_remote_desktop_session": {
+"ttps": [
+"T1021"
+],
+"description": "Connects to/from or queries a remote desktop session"
+},
+"uses_restart_manager_for_suspicious_activities": {
+"ttps": [
+"T1057",
+"T1486"
+],
+"description": "Uses Restart Manager Sessions for either process discovery or file encryption"
+},
+"uses_windows_utilities": {
+"ttps": [
+"T1202"
+],
+"description": "Uses Windows utilities for basic functionality"
+},
+"uses_windows_utilities_appcmd": {
+"ttps": [
+"T1202"
+],
+"description": "Uses the IIS Command Line Tool, likely for installing a service or loading a file"
+},
+"uses_windows_utilities_cipher": {
+"ttps": [
+"T1485"
+],
+"description": "Uses cipher.exe to wipe the free space, as seen in some ransomware"
+},
+"uses_windows_utilities_clickonce": {
+"ttps": [
+"T1218"
+],
+"description": "Uses ClickOnce Deployment Manifests for download or installation"
+},
+"uses_windows_utilities_csvde_ldifde": {
+"ttps": [
+"T1087"
+],
+"description": "Attempts to Import or Export Active Directory data to a file"
+},
+"uses_windows_utilities_curl": {
+"ttps": [
+"T1202"
+],
+"description": "Uses the cURL utility, most likely to download a file"
+},
+"uses_windows_utilities_dsquery": {
+"ttps": [
+"S0105"
+],
+"description": "Searches for an Active Directory object"
+},
+"uses_windows_utilities_esentutl": {
+"ttps": [],
+"description": "Uses esentutl for copying files"
+},
+"uses_windows_utilities_finger": {
+"ttps": [
+"T1202"
+],
+"description": "Uses the TCPIP Finger Command for downloading files or connecting to a remote server"
+},
+"uses_windows_utilities_mode": {
+"ttps": [],
+"description": "Uses MODE to configure a system device or change the code page"
+},
+"uses_windows_utilities_nltest": {
+"ttps": [
+"S0359"
+],
+"description": "Uses nltest to query the Domain Controller"
+},
+"uses_windows_utilities_ntdsutil": {
+"ttps": [
+"T1003"
+],
+"description": "Uses ntdsutil to potentially dump ntds.dit, dump the Active Directory or other actions"
+},
+"uses_windows_utilities_setx": {
+"ttps": [],
+"description": "Uses setx to set an environment variable, likely to read or load data from"
+},
+"uses_windows_utilities_to_create_scheduled_task": {
+"ttps": [
+"T1053"
+],
+"description": "Uses Windows utilities to create a scheduled task"
+},
+"uses_windows_utilities_xcopy": {
+"ttps": [],
+"description": "Uses XCOPY for copying files"
+},
+"vaultcmd_credentialaccess": {
+"ttps": [
+"T1555"
+],
+"description": "Lists credentials using VaultCmd"
+},
+"vawtrak_behavior": {
+"ttps": [],
+"description": "Exhibits behavior characteristics of Vawtrak / Neverquest malware."
+},
+"venomrat_mutexes": {
+"ttps": [
+"T1219"
+],
+"description": "Creates VenomRAT mutexes"
+},
+"vidar_behavior": {
+"ttps": [],
+"description": "Detects Vidar Behavior"
+},
+"virtualcheck_js": {
+"ttps": [
+"T1064"
+],
+"description": "Executes obfuscated JavaScript checking for analysis tools or sandbox/VM environment"
+},
+"virus": {
+"ttps": [],
+"description": "Likely virus infection of existing binary"
+},
+"volatility_devicetree_1": {
+"ttps": [],
+"description": "Device driver without name"
+},
+"volatility_handles_1": {
+"ttps": [
+"T1055"
+],
+"description": "Lots of threads in other processes"
+},
+"volatility_ldrmodules_1": {
+"ttps": [
+"T1055"
+],
+"description": ""
+},
+"volatility_ldrmodules_2": {
+"ttps": [
+"T1055"
+],
+"description": ""
+},
+"volatility_malfind_1": {
+"ttps": [
+"T1055"
+],
+"description": "Malfind detects an injected process"
+},
+"volatility_malfind_2": {
+"ttps": [
+"T1055"
+],
+"description": "Malfind detects more than 3 injected processes"
+},
+"volatility_modscan_1": {
+"ttps": [
+"T1055"
+],
+"description": "Kernel module without a name"
+},
+"volatility_svcscan_1": {
+"ttps": [
+"T1031",
+"T1050",
+"T1089"
+],
+"description": "Stopped Firewall service"
+},
+"volatility_svcscan_2": {
+"ttps": [
+"T1031",
+"T1050",
+"T1089"
+],
+"description": "Stopped Security Center service"
+},
+"volatility_svcscan_3": {
+"ttps": [
+"T1031",
+"T1050"
+],
+"description": "Stopped Application Layer Gateway service"
+},
+"warzonerat_files": {
+"ttps": [
+"T1219"
+],
+"description": "Accesses or creates Warzone RAT directories and/or files"
+},
+"warzonerat_regkeys": {
+"ttps": [
+"T1112",
+"T1219"
+],
+"description": "Creates WarzoneRAT registry keys"
+},
+"web_shell_files": {
+"ttps": [
+"T1505"
+],
+"description": "Writes to the inetpub or inetsrv default path, typically seen in web shells"
+},
+"web_shell_processes": {
+"ttps": [
+"T1505"
+],
+"description": "Creates or executes process commonly used for running web applications, used by web shells"
+},
+"webmail_phish": {
+"ttps": [
+"T1503"
+],
+"description": "Network activity contains known webmail credential phishing indicators."
+},
+"webshell_file_write": {
+"ttps": [
+"T1505"
+],
+"description": "Writes a potential webshell or script to disk."
+},
+"whois_create": {
+"ttps": [],
+"description": "The target URL domain was recently created. ({0} days ago)"
+},
+"win32_process_create": {
+"ttps": [
+"T1047"
+],
+"description": "Uses WMI to create a new process"
+},
+"windows_defender_powershell": {
+"ttps": [
+"T1089"
+],
+"description": "Attempts to modify Windows Defender using PowerShell"
+},
+"wiper_activity_log": {
+"ttps": [
+"T1485"
+],
+"description": "Writes a human-readable disk destruction activity log to a file, a technique used by some wipers to record wiping progress and failure states"
+},
+"wiper_commandline_disk_destruction": {
+"ttps": [
+"T1485",
+"T1561.001"
+],
+"description": "Executes commands associated with disk or filesystem destruction including format, cipher overwrite, or direct disk manipulation utilities"
+},
+"wiper_disk_fill_attack": {
+"ttps": [
+"T1485",
+"T1561"
+],
+"description": "Writes large amounts of data to a file at the root of a drive letter, potential wiper destruction"
+},
+"wiper_epmntdrv_rawdisk": {
+"ttps": [
+"T1485",
+"T1561.002",
+"T1542.003"
+],
+"description": "Writes directly to the EldoS RawDisk partition driver device (EPMNTDRV), the sector-level wiping technique used by some wipers to destroy disk partitions without standard filesystem access"
+},
+"wiper_file_eof_truncation": {
+"ttps": [
+"T1485",
+"T1561"
+],
+"description": "Truncates files to zero bytes, indicative of wiper file destruction"
+},
+"wiper_recycle_bin_destruction": {
+"ttps": [
+"T1485",
+"T1070"
+],
+"description": "Deletes the Recycle Bin directory structure, preventing recovery of previously deleted files"
+},
+"wiper_rmdir_drive": {
+"ttps": [
+"T1485",
+"T1561"
+],
+"description": "Executes rmdir recursively against an entire drive root, indicative of wipers deleting all files on the system drive via a single command"
+},
+"wiper_zeroedbytes": {
+"ttps": [
+"T1485",
+"T1561",
+"T1561.001"
+],
+"description": "Overwrites files with zeroed bytes indicative of a wiper"
+},
+"wiper_zeroedbytes_large_file": {
+"ttps": [
+"T1485",
+"T1495",
+"T1561.001"
+],
+"description": "Writes a large zero-byte payload to a single file, consistent with staging a corrupt firmware image or destroying a large data file"
+},
+"wm_copydata_ipc": {
+"ttps": [
+"T1559"
+],
+"description": "Possible Inter-Process Communication (IPC) via WM_COPYDATA messages"
+},
+"wmi_create_process": {
+"ttps": [
+"T1047"
+],
+"description": "Windows Management Instrumentation (WMI) attempted to create a process"
+},
+"wmi_script_process": {
+"ttps": [
+"T1064"
+],
+"description": "Windows Management Instrumentation (WMI) attempted to execute a command or scripting utility"
+},
+"wmic_command_suspicious": {
+"ttps": [
+"T1047"
+],
+"description": "Suspicious wmic.exe use was detected"
+},
+"writes_files": {
+"ttps": [],
+"description": "Writes to files on disk"
+},
+"writes_sysvol": {
+"ttps": [
+"T1552"
+],
+"description": "Writes files to the SYSVOL folder, possibly to spread laterally"
+},
+"xpertrat_files": {
+"ttps": [
+"T1219"
+],
+"description": "XpertRAT RAT files detected"
+},
+"xpertrat_mutexes": {
+"ttps": [
+"T1219"
+],
+"description": "XpertRAT RAT mutexes detected"
+}
+}
+}

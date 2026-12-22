@@ -1,0 +1,1510 @@
+{
+ "synthetic": true,
+ "info": {
+  "version": "synthetic",
+  "package": "exe"
+ },
+ "target": {
+  "file": {
+   "name": "invoice_scan.exe",
+   "sha256": "706dea774c4a4c65cab78ee9aa8c3797f93e85dbc3957ff2a34e309f200df88e"
+  }
+ },
+ "behavior": {
+  "processes": [
+   {
+    "process_id": 2100,
+    "process_name": "invoice_scan.exe",
+    "parent_id": 4,
+    "module_path": "C:\\Users\\analyst\\Downloads\\invoice_scan.exe",
+    "first_seen": "2026-01-01 10:00:00,000",
+    "calls": [
+     {
+      "timestamp": "2026-01-01 10:00:00,000",
+      "category": "system",
+      "api": "CreateProcessInternalW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ApplicationName",
+        "value": ""
+       },
+       {
+        "name": "CommandLine",
+        "value": "cmd.exe /c vssadmin.exe delete shadows /all /quiet"
+       },
+       {
+        "name": "CreationFlags",
+        "value": "0x08000000"
+       },
+       {
+        "name": "ProcessId",
+        "value": "2210"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,001",
+      "category": "system",
+      "api": "OpenServiceW",
+      "return": "0x00a1",
+      "arguments": [
+       {
+        "name": "ServiceName",
+        "value": "VSS"
+       },
+       {
+        "name": "DesiredAccess",
+        "value": "0x00000020"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,002",
+      "category": "system",
+      "api": "ControlService",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ServiceHandle",
+        "value": "0x00a1"
+       },
+       {
+        "name": "ControlCode",
+        "value": "SERVICE_CONTROL_STOP"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,003",
+      "category": "filesystem",
+      "api": "NtReadFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Documents\\report_01.docx"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,004",
+      "category": "crypto",
+      "api": "CryptEncrypt",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,005",
+      "category": "filesystem",
+      "api": "NtWriteFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Documents\\report_01.docx"
+       },
+       {
+        "name": "Buffer",
+        "value": "\\x8f\\x02\\xd1\\x5c"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,006",
+      "category": "filesystem",
+      "api": "MoveFileWithProgressW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ExistingFileName",
+        "value": "C:\\Users\\analyst\\Documents\\report_01.docx"
+       },
+       {
+        "name": "NewFileName",
+        "value": "C:\\Users\\analyst\\Documents\\report_01.docx.locked"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,007",
+      "category": "filesystem",
+      "api": "NtReadFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Documents\\report_02.docx"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,008",
+      "category": "crypto",
+      "api": "CryptEncrypt",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,009",
+      "category": "filesystem",
+      "api": "NtWriteFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Documents\\report_02.docx"
+       },
+       {
+        "name": "Buffer",
+        "value": "\\x8f\\x02\\xd1\\x5c"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,010",
+      "category": "filesystem",
+      "api": "MoveFileWithProgressW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ExistingFileName",
+        "value": "C:\\Users\\analyst\\Documents\\report_02.docx"
+       },
+       {
+        "name": "NewFileName",
+        "value": "C:\\Users\\analyst\\Documents\\report_02.docx.locked"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,011",
+      "category": "filesystem",
+      "api": "NtReadFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Documents\\report_03.docx"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,012",
+      "category": "crypto",
+      "api": "CryptEncrypt",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,013",
+      "category": "filesystem",
+      "api": "NtWriteFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Documents\\report_03.docx"
+       },
+       {
+        "name": "Buffer",
+        "value": "\\x8f\\x02\\xd1\\x5c"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,014",
+      "category": "filesystem",
+      "api": "MoveFileWithProgressW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ExistingFileName",
+        "value": "C:\\Users\\analyst\\Documents\\report_03.docx"
+       },
+       {
+        "name": "NewFileName",
+        "value": "C:\\Users\\analyst\\Documents\\report_03.docx.locked"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,015",
+      "category": "filesystem",
+      "api": "NtReadFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Documents\\report_04.docx"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,016",
+      "category": "crypto",
+      "api": "CryptEncrypt",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,017",
+      "category": "filesystem",
+      "api": "NtWriteFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Documents\\report_04.docx"
+       },
+       {
+        "name": "Buffer",
+        "value": "\\x8f\\x02\\xd1\\x5c"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,018",
+      "category": "filesystem",
+      "api": "MoveFileWithProgressW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ExistingFileName",
+        "value": "C:\\Users\\analyst\\Documents\\report_04.docx"
+       },
+       {
+        "name": "NewFileName",
+        "value": "C:\\Users\\analyst\\Documents\\report_04.docx.locked"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,019",
+      "category": "filesystem",
+      "api": "NtReadFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Documents\\report_05.docx"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,020",
+      "category": "crypto",
+      "api": "CryptEncrypt",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,021",
+      "category": "filesystem",
+      "api": "NtWriteFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Documents\\report_05.docx"
+       },
+       {
+        "name": "Buffer",
+        "value": "\\x8f\\x02\\xd1\\x5c"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,022",
+      "category": "filesystem",
+      "api": "MoveFileWithProgressW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ExistingFileName",
+        "value": "C:\\Users\\analyst\\Documents\\report_05.docx"
+       },
+       {
+        "name": "NewFileName",
+        "value": "C:\\Users\\analyst\\Documents\\report_05.docx.locked"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,023",
+      "category": "filesystem",
+      "api": "NtReadFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Documents\\report_06.docx"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,024",
+      "category": "crypto",
+      "api": "CryptEncrypt",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,025",
+      "category": "filesystem",
+      "api": "NtWriteFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Documents\\report_06.docx"
+       },
+       {
+        "name": "Buffer",
+        "value": "\\x8f\\x02\\xd1\\x5c"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,026",
+      "category": "filesystem",
+      "api": "MoveFileWithProgressW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ExistingFileName",
+        "value": "C:\\Users\\analyst\\Documents\\report_06.docx"
+       },
+       {
+        "name": "NewFileName",
+        "value": "C:\\Users\\analyst\\Documents\\report_06.docx.locked"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,027",
+      "category": "filesystem",
+      "api": "NtReadFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Documents\\report_07.docx"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,028",
+      "category": "crypto",
+      "api": "CryptEncrypt",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,029",
+      "category": "filesystem",
+      "api": "NtWriteFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Documents\\report_07.docx"
+       },
+       {
+        "name": "Buffer",
+        "value": "\\x8f\\x02\\xd1\\x5c"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,030",
+      "category": "filesystem",
+      "api": "MoveFileWithProgressW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ExistingFileName",
+        "value": "C:\\Users\\analyst\\Documents\\report_07.docx"
+       },
+       {
+        "name": "NewFileName",
+        "value": "C:\\Users\\analyst\\Documents\\report_07.docx.locked"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,031",
+      "category": "filesystem",
+      "api": "NtReadFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Documents\\report_08.docx"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,032",
+      "category": "crypto",
+      "api": "CryptEncrypt",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,033",
+      "category": "filesystem",
+      "api": "NtWriteFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Documents\\report_08.docx"
+       },
+       {
+        "name": "Buffer",
+        "value": "\\x8f\\x02\\xd1\\x5c"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,034",
+      "category": "filesystem",
+      "api": "MoveFileWithProgressW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ExistingFileName",
+        "value": "C:\\Users\\analyst\\Documents\\report_08.docx"
+       },
+       {
+        "name": "NewFileName",
+        "value": "C:\\Users\\analyst\\Documents\\report_08.docx.locked"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,035",
+      "category": "filesystem",
+      "api": "NtReadFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Documents\\report_09.docx"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,036",
+      "category": "crypto",
+      "api": "CryptEncrypt",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,037",
+      "category": "filesystem",
+      "api": "NtWriteFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Documents\\report_09.docx"
+       },
+       {
+        "name": "Buffer",
+        "value": "\\x8f\\x02\\xd1\\x5c"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,038",
+      "category": "filesystem",
+      "api": "MoveFileWithProgressW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ExistingFileName",
+        "value": "C:\\Users\\analyst\\Documents\\report_09.docx"
+       },
+       {
+        "name": "NewFileName",
+        "value": "C:\\Users\\analyst\\Documents\\report_09.docx.locked"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,039",
+      "category": "filesystem",
+      "api": "NtReadFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Documents\\report_10.docx"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,040",
+      "category": "crypto",
+      "api": "CryptEncrypt",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,041",
+      "category": "filesystem",
+      "api": "NtWriteFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Documents\\report_10.docx"
+       },
+       {
+        "name": "Buffer",
+        "value": "\\x8f\\x02\\xd1\\x5c"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,042",
+      "category": "filesystem",
+      "api": "MoveFileWithProgressW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ExistingFileName",
+        "value": "C:\\Users\\analyst\\Documents\\report_10.docx"
+       },
+       {
+        "name": "NewFileName",
+        "value": "C:\\Users\\analyst\\Documents\\report_10.docx.locked"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,043",
+      "category": "filesystem",
+      "api": "NtReadFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Documents\\report_11.docx"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,044",
+      "category": "crypto",
+      "api": "CryptEncrypt",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,045",
+      "category": "filesystem",
+      "api": "NtWriteFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Documents\\report_11.docx"
+       },
+       {
+        "name": "Buffer",
+        "value": "\\x8f\\x02\\xd1\\x5c"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,046",
+      "category": "filesystem",
+      "api": "MoveFileWithProgressW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ExistingFileName",
+        "value": "C:\\Users\\analyst\\Documents\\report_11.docx"
+       },
+       {
+        "name": "NewFileName",
+        "value": "C:\\Users\\analyst\\Documents\\report_11.docx.locked"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,047",
+      "category": "filesystem",
+      "api": "NtReadFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Documents\\report_12.docx"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,048",
+      "category": "crypto",
+      "api": "CryptEncrypt",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,049",
+      "category": "filesystem",
+      "api": "NtWriteFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Documents\\report_12.docx"
+       },
+       {
+        "name": "Buffer",
+        "value": "\\x8f\\x02\\xd1\\x5c"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,050",
+      "category": "filesystem",
+      "api": "MoveFileWithProgressW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ExistingFileName",
+        "value": "C:\\Users\\analyst\\Documents\\report_12.docx"
+       },
+       {
+        "name": "NewFileName",
+        "value": "C:\\Users\\analyst\\Documents\\report_12.docx.locked"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,051",
+      "category": "filesystem",
+      "api": "NtReadFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Pictures\\holiday_01.jpg"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,052",
+      "category": "crypto",
+      "api": "CryptEncrypt",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,053",
+      "category": "filesystem",
+      "api": "NtWriteFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Pictures\\holiday_01.jpg"
+       },
+       {
+        "name": "Buffer",
+        "value": "\\x8f\\x02\\xd1\\x5c"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,054",
+      "category": "filesystem",
+      "api": "MoveFileWithProgressW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ExistingFileName",
+        "value": "C:\\Users\\analyst\\Pictures\\holiday_01.jpg"
+       },
+       {
+        "name": "NewFileName",
+        "value": "C:\\Users\\analyst\\Pictures\\holiday_01.jpg.locked"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,055",
+      "category": "filesystem",
+      "api": "NtReadFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Pictures\\holiday_02.jpg"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,056",
+      "category": "crypto",
+      "api": "CryptEncrypt",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,057",
+      "category": "filesystem",
+      "api": "NtWriteFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Pictures\\holiday_02.jpg"
+       },
+       {
+        "name": "Buffer",
+        "value": "\\x8f\\x02\\xd1\\x5c"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,058",
+      "category": "filesystem",
+      "api": "MoveFileWithProgressW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ExistingFileName",
+        "value": "C:\\Users\\analyst\\Pictures\\holiday_02.jpg"
+       },
+       {
+        "name": "NewFileName",
+        "value": "C:\\Users\\analyst\\Pictures\\holiday_02.jpg.locked"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,059",
+      "category": "filesystem",
+      "api": "NtReadFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Pictures\\holiday_03.jpg"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,060",
+      "category": "crypto",
+      "api": "CryptEncrypt",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,061",
+      "category": "filesystem",
+      "api": "NtWriteFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Pictures\\holiday_03.jpg"
+       },
+       {
+        "name": "Buffer",
+        "value": "\\x8f\\x02\\xd1\\x5c"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,062",
+      "category": "filesystem",
+      "api": "MoveFileWithProgressW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ExistingFileName",
+        "value": "C:\\Users\\analyst\\Pictures\\holiday_03.jpg"
+       },
+       {
+        "name": "NewFileName",
+        "value": "C:\\Users\\analyst\\Pictures\\holiday_03.jpg.locked"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,063",
+      "category": "filesystem",
+      "api": "NtReadFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Pictures\\holiday_04.jpg"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,064",
+      "category": "crypto",
+      "api": "CryptEncrypt",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,065",
+      "category": "filesystem",
+      "api": "NtWriteFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Pictures\\holiday_04.jpg"
+       },
+       {
+        "name": "Buffer",
+        "value": "\\x8f\\x02\\xd1\\x5c"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,066",
+      "category": "filesystem",
+      "api": "MoveFileWithProgressW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ExistingFileName",
+        "value": "C:\\Users\\analyst\\Pictures\\holiday_04.jpg"
+       },
+       {
+        "name": "NewFileName",
+        "value": "C:\\Users\\analyst\\Pictures\\holiday_04.jpg.locked"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,067",
+      "category": "filesystem",
+      "api": "NtReadFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Pictures\\holiday_05.jpg"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,068",
+      "category": "crypto",
+      "api": "CryptEncrypt",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,069",
+      "category": "filesystem",
+      "api": "NtWriteFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Pictures\\holiday_05.jpg"
+       },
+       {
+        "name": "Buffer",
+        "value": "\\x8f\\x02\\xd1\\x5c"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,070",
+      "category": "filesystem",
+      "api": "MoveFileWithProgressW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ExistingFileName",
+        "value": "C:\\Users\\analyst\\Pictures\\holiday_05.jpg"
+       },
+       {
+        "name": "NewFileName",
+        "value": "C:\\Users\\analyst\\Pictures\\holiday_05.jpg.locked"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,071",
+      "category": "filesystem",
+      "api": "NtReadFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Pictures\\holiday_06.jpg"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,072",
+      "category": "crypto",
+      "api": "CryptEncrypt",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,073",
+      "category": "filesystem",
+      "api": "NtWriteFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Pictures\\holiday_06.jpg"
+       },
+       {
+        "name": "Buffer",
+        "value": "\\x8f\\x02\\xd1\\x5c"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,074",
+      "category": "filesystem",
+      "api": "MoveFileWithProgressW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ExistingFileName",
+        "value": "C:\\Users\\analyst\\Pictures\\holiday_06.jpg"
+       },
+       {
+        "name": "NewFileName",
+        "value": "C:\\Users\\analyst\\Pictures\\holiday_06.jpg.locked"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,075",
+      "category": "filesystem",
+      "api": "NtReadFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Pictures\\holiday_07.jpg"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,076",
+      "category": "crypto",
+      "api": "CryptEncrypt",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,077",
+      "category": "filesystem",
+      "api": "NtWriteFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Pictures\\holiday_07.jpg"
+       },
+       {
+        "name": "Buffer",
+        "value": "\\x8f\\x02\\xd1\\x5c"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,078",
+      "category": "filesystem",
+      "api": "MoveFileWithProgressW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ExistingFileName",
+        "value": "C:\\Users\\analyst\\Pictures\\holiday_07.jpg"
+       },
+       {
+        "name": "NewFileName",
+        "value": "C:\\Users\\analyst\\Pictures\\holiday_07.jpg.locked"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,079",
+      "category": "filesystem",
+      "api": "NtReadFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Pictures\\holiday_08.jpg"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,080",
+      "category": "crypto",
+      "api": "CryptEncrypt",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,081",
+      "category": "filesystem",
+      "api": "NtWriteFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Pictures\\holiday_08.jpg"
+       },
+       {
+        "name": "Buffer",
+        "value": "\\x8f\\x02\\xd1\\x5c"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,082",
+      "category": "filesystem",
+      "api": "MoveFileWithProgressW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ExistingFileName",
+        "value": "C:\\Users\\analyst\\Pictures\\holiday_08.jpg"
+       },
+       {
+        "name": "NewFileName",
+        "value": "C:\\Users\\analyst\\Pictures\\holiday_08.jpg.locked"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,083",
+      "category": "filesystem",
+      "api": "NtReadFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Desktop\\budget_1.xlsx"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,084",
+      "category": "crypto",
+      "api": "CryptEncrypt",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,085",
+      "category": "filesystem",
+      "api": "NtWriteFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Desktop\\budget_1.xlsx"
+       },
+       {
+        "name": "Buffer",
+        "value": "\\x8f\\x02\\xd1\\x5c"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,086",
+      "category": "filesystem",
+      "api": "MoveFileWithProgressW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ExistingFileName",
+        "value": "C:\\Users\\analyst\\Desktop\\budget_1.xlsx"
+       },
+       {
+        "name": "NewFileName",
+        "value": "C:\\Users\\analyst\\Desktop\\budget_1.xlsx.locked"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,087",
+      "category": "filesystem",
+      "api": "NtReadFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Desktop\\budget_2.xlsx"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,088",
+      "category": "crypto",
+      "api": "CryptEncrypt",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,089",
+      "category": "filesystem",
+      "api": "NtWriteFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Desktop\\budget_2.xlsx"
+       },
+       {
+        "name": "Buffer",
+        "value": "\\x8f\\x02\\xd1\\x5c"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,090",
+      "category": "filesystem",
+      "api": "MoveFileWithProgressW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ExistingFileName",
+        "value": "C:\\Users\\analyst\\Desktop\\budget_2.xlsx"
+       },
+       {
+        "name": "NewFileName",
+        "value": "C:\\Users\\analyst\\Desktop\\budget_2.xlsx.locked"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,091",
+      "category": "filesystem",
+      "api": "NtReadFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Desktop\\budget_3.xlsx"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,092",
+      "category": "crypto",
+      "api": "CryptEncrypt",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,093",
+      "category": "filesystem",
+      "api": "NtWriteFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Desktop\\budget_3.xlsx"
+       },
+       {
+        "name": "Buffer",
+        "value": "\\x8f\\x02\\xd1\\x5c"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,094",
+      "category": "filesystem",
+      "api": "MoveFileWithProgressW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ExistingFileName",
+        "value": "C:\\Users\\analyst\\Desktop\\budget_3.xlsx"
+       },
+       {
+        "name": "NewFileName",
+        "value": "C:\\Users\\analyst\\Desktop\\budget_3.xlsx.locked"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,095",
+      "category": "filesystem",
+      "api": "NtReadFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Desktop\\budget_4.xlsx"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,096",
+      "category": "crypto",
+      "api": "CryptEncrypt",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,097",
+      "category": "filesystem",
+      "api": "NtWriteFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Desktop\\budget_4.xlsx"
+       },
+       {
+        "name": "Buffer",
+        "value": "\\x8f\\x02\\xd1\\x5c"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,098",
+      "category": "filesystem",
+      "api": "MoveFileWithProgressW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ExistingFileName",
+        "value": "C:\\Users\\analyst\\Desktop\\budget_4.xlsx"
+       },
+       {
+        "name": "NewFileName",
+        "value": "C:\\Users\\analyst\\Desktop\\budget_4.xlsx.locked"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,099",
+      "category": "filesystem",
+      "api": "NtReadFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Desktop\\budget_5.xlsx"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,100",
+      "category": "crypto",
+      "api": "CryptEncrypt",
+      "return": "0x00000000",
+      "arguments": []
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,101",
+      "category": "filesystem",
+      "api": "NtWriteFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Desktop\\budget_5.xlsx"
+       },
+       {
+        "name": "Buffer",
+        "value": "\\x8f\\x02\\xd1\\x5c"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,102",
+      "category": "filesystem",
+      "api": "MoveFileWithProgressW",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "ExistingFileName",
+        "value": "C:\\Users\\analyst\\Desktop\\budget_5.xlsx"
+       },
+       {
+        "name": "NewFileName",
+        "value": "C:\\Users\\analyst\\Desktop\\budget_5.xlsx.locked"
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,103",
+      "category": "filesystem",
+      "api": "NtWriteFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Documents\\HOW_TO_RECOVER_FILES.txt"
+       },
+       {
+        "name": "Buffer",
+        "value": "Your files are encrypted."
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,104",
+      "category": "filesystem",
+      "api": "NtWriteFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Pictures\\HOW_TO_RECOVER_FILES.txt"
+       },
+       {
+        "name": "Buffer",
+        "value": "Your files are encrypted."
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,105",
+      "category": "filesystem",
+      "api": "NtWriteFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Desktop\\HOW_TO_RECOVER_FILES.txt"
+       },
+       {
+        "name": "Buffer",
+        "value": "Your files are encrypted."
+       }
+      ]
+     },
+     {
+      "timestamp": "2026-01-01 10:00:00,106",
+      "category": "filesystem",
+      "api": "NtWriteFile",
+      "return": "0x00000000",
+      "arguments": [
+       {
+        "name": "HandleName",
+        "value": "C:\\Users\\analyst\\Downloads\\HOW_TO_RECOVER_FILES.txt"
+       },
+       {
+        "name": "Buffer",
+        "value": "Your files are encrypted."
+       }
+      ]
+     }
+    ],
+    "threads": [],
+    "environ": {
+     "CommandLine": "\"C:\\Users\\analyst\\Downloads\\invoice_scan.exe\""
+    }
+   }
+  ],
+  "summary": {
+   "write_files": [
+    "C:\\Users\\analyst\\Documents\\report_01.docx.locked",
+    "C:\\Users\\analyst\\Documents\\report_02.docx.locked",
+    "C:\\Users\\analyst\\Documents\\report_03.docx.locked",
+    "C:\\Users\\analyst\\Documents\\report_04.docx.locked",
+    "C:\\Users\\analyst\\Documents\\report_05.docx.locked",
+    "C:\\Users\\analyst\\Documents\\report_06.docx.locked",
+    "C:\\Users\\analyst\\Documents\\report_07.docx.locked",
+    "C:\\Users\\analyst\\Documents\\report_08.docx.locked",
+    "C:\\Users\\analyst\\Documents\\report_09.docx.locked",
+    "C:\\Users\\analyst\\Documents\\report_10.docx.locked",
+    "C:\\Users\\analyst\\Documents\\report_11.docx.locked",
+    "C:\\Users\\analyst\\Documents\\report_12.docx.locked",
+    "C:\\Users\\analyst\\Pictures\\holiday_01.jpg.locked",
+    "C:\\Users\\analyst\\Pictures\\holiday_02.jpg.locked",
+    "C:\\Users\\analyst\\Pictures\\holiday_03.jpg.locked",
+    "C:\\Users\\analyst\\Pictures\\holiday_04.jpg.locked",
+    "C:\\Users\\analyst\\Pictures\\holiday_05.jpg.locked",
+    "C:\\Users\\analyst\\Pictures\\holiday_06.jpg.locked",
+    "C:\\Users\\analyst\\Pictures\\holiday_07.jpg.locked",
+    "C:\\Users\\analyst\\Pictures\\holiday_08.jpg.locked",
+    "C:\\Users\\analyst\\Desktop\\budget_1.xlsx.locked",
+    "C:\\Users\\analyst\\Desktop\\budget_2.xlsx.locked",
+    "C:\\Users\\analyst\\Desktop\\budget_3.xlsx.locked",
+    "C:\\Users\\analyst\\Desktop\\budget_4.xlsx.locked",
+    "C:\\Users\\analyst\\Desktop\\budget_5.xlsx.locked",
+    "C:\\Users\\analyst\\Documents\\HOW_TO_RECOVER_FILES.txt",
+    "C:\\Users\\analyst\\Pictures\\HOW_TO_RECOVER_FILES.txt",
+    "C:\\Users\\analyst\\Desktop\\HOW_TO_RECOVER_FILES.txt",
+    "C:\\Users\\analyst\\Downloads\\HOW_TO_RECOVER_FILES.txt"
+   ],
+   "read_files": [
+    "C:\\Users\\analyst\\Documents\\report_01.docx",
+    "C:\\Users\\analyst\\Documents\\report_02.docx",
+    "C:\\Users\\analyst\\Documents\\report_03.docx",
+    "C:\\Users\\analyst\\Documents\\report_04.docx",
+    "C:\\Users\\analyst\\Documents\\report_05.docx",
+    "C:\\Users\\analyst\\Documents\\report_06.docx",
+    "C:\\Users\\analyst\\Documents\\report_07.docx",
+    "C:\\Users\\analyst\\Documents\\report_08.docx",
+    "C:\\Users\\analyst\\Documents\\report_09.docx",
+    "C:\\Users\\analyst\\Documents\\report_10.docx",
+    "C:\\Users\\analyst\\Documents\\report_11.docx",
+    "C:\\Users\\analyst\\Documents\\report_12.docx",
+    "C:\\Users\\analyst\\Pictures\\holiday_01.jpg",
+    "C:\\Users\\analyst\\Pictures\\holiday_02.jpg",
+    "C:\\Users\\analyst\\Pictures\\holiday_03.jpg",
+    "C:\\Users\\analyst\\Pictures\\holiday_04.jpg",
+    "C:\\Users\\analyst\\Pictures\\holiday_05.jpg",
+    "C:\\Users\\analyst\\Pictures\\holiday_06.jpg",
+    "C:\\Users\\analyst\\Pictures\\holiday_07.jpg",
+    "C:\\Users\\analyst\\Pictures\\holiday_08.jpg",
+    "C:\\Users\\analyst\\Desktop\\budget_1.xlsx",
+    "C:\\Users\\analyst\\Desktop\\budget_2.xlsx",
+    "C:\\Users\\analyst\\Desktop\\budget_3.xlsx",
+    "C:\\Users\\analyst\\Desktop\\budget_4.xlsx",
+    "C:\\Users\\analyst\\Desktop\\budget_5.xlsx"
+   ],
+   "executed_commands": [
+    "cmd.exe /c vssadmin.exe delete shadows /all /quiet"
+   ]
+  }
+ },
+ "signatures": [
+  {
+   "name": "ransomware_file_modifications",
+   "description": "Exhibits possible ransomware file modification behavior",
+   "severity": 3,
+   "data": [
+    {
+     "file": "C:\\Users\\analyst\\Documents\\report_01.docx.locked"
+    }
+   ]
+  },
+  {
+   "name": "deletes_shadow_copies",
+   "description": "Attempts to delete or modify volume shadow copies",
+   "severity": 3,
+   "data": [
+    {
+     "command": "cmd.exe /c vssadmin.exe delete shadows /all /quiet"
+    }
+   ]
+  }
+ ]
+}

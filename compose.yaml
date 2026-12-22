@@ -1,0 +1,71 @@
+# MARS as four containers: web (nginx), backend (FastAPI), db (PostgreSQL), cache (Redis).
+#
+#   1. cp .env.example .env    and set DB_PASSWORD (and, if wanted, MARS_USERS, MARS_SECRET, LLM_MODEL)
+#   2. docker compose up --build -d
+#   3. open http://127.0.0.1:8088        (another port: MARS_PORT in .env)
+#   4. docker compose down               (add -v to delete the stored analyses as well)
+#
+# The model runs in Ollama on the host, outside the containers, so that it can use the host's
+# graphics processor. The backend reaches it at host.docker.internal:11434.
+
+name: mars
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: mars
+      POSTGRES_PASSWORD: "${DB_PASSWORD:?Set DB_PASSWORD in .env}"
+      POSTGRES_DB: mars
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mars -d mars"]
+      interval: 5s
+      retries: 12
+    restart: unless-stopped
+
+  cache:
+    image: redis:7
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 12
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: "postgresql://mars:${DB_PASSWORD:?Set DB_PASSWORD in .env}@db:5432/mars"
+      REDIS_URL: redis://cache:6379/0
+      OLLAMA_API_BASE: http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data/reports:/srv/data/reports:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+    ports:
+      - "127.0.0.1:${MARS_PORT:-8088}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pgdata: {}
